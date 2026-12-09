@@ -1,0 +1,383 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="app_variant_unavailable">Denne funksjonen er ikke tilgjengelig på %s.  <i>Søk etter Lightning Launcher på GitHub for mer informasjon.</i></string>
+    <string name="add_group">Legg til gruppe</string>
+    <string name="apps_hidden">- Skjult</string>
+    <string name="migrated">Gamle innstillinger har blitt migrert</string>
+    <string name="force_untranslated">Bruk engelsk språk</string>
+    <string name="force_untranslated_tip">Tving Lightning Launcher til å være på engelsk.\\n(Ikke oversett til språket ditt.)</string>
+    <string name="edit_mode">Redigeringsmodus</string>
+    <string name="edit_mode_tip">Endre grupper, legg til nettsteder og mye mer.</string>
+    <string name="new_multitasking">Lukk Launcher-vinduet etter åpning av apper</string>
+    <string name="new_multitasking_tip">Hvis denne funksjonen er aktivert, lukker Lightning Launcher seg selv når du åpner en app.</string>
+    <string name="allow_chain_launch">Bruk Quest Native Launching</string>
+    <string name="allow_chain_launch_tip">Starter apper med en metode som ligner på Quests standardoppstarter.
+        \Hvis du slår av denne funksjonen, endres organiseringen av vinduer, noe som kan føre til problemer.</string>
+    <string name="icon_size">Skala</string>
+    <string name="icon_size_tip">Målstørrelse for ikoner/bannere. Kan variere med vindusstørrelsen.</string>
+    <string name="icon_margin">Margin</string>
+    <string name="icon_margin_tip">Målavstanden mellom ikoner/bannere kan variere med vindusstørrelsen.</string>
+    <string name="icon_corners">Hjørner</string>
+    <string name="icon_corners_tip">Rundhet i appens hjørner</string>
+
+    <string name="icon_horizontal_tip">List opp apper vertikalt eller horisontalt</string>
+
+    <string name="apps_vr">VR-apper</string>
+    <string name="apps_phone">Telefonapper</string>
+    <string name="apps_tv">TV-apper</string>
+    <string name="apps_panel">Panel-apper</string>
+    <string name="apps_web">Nettsteder</string>
+    <string name="default_group">Bruk gruppe som standard for nye:</string>
+    <string name="app_name_icon">Nedenfor App-ikoner</string>
+    <string name="app_name_wide">Under App-bannere</string>
+    <string name="settings_main">Lightning Launcher</string>
+    <string name="settings_addons_attract">Snarveier</string>
+    <string name="settings_addons">Snarveier</string>
+    <string name="settings_addons_tip">Gjør Lightning Launcher lettere tilgjengelig.</string>
+    <string name="settings_update">Last ned og installer siste oppdatering</string>
+    <string name="settings_enable_updates">Varsle meg om nye oppdateringer</string>
+    <string name="settings_enable_updates_tip">Klikk for å vise varsler om nye oppdateringer.
+    \nDu har tidligere slått av denne funksjonen når du hoppet over en oppdatering.</string>
+    <string name="behavior_header">Oppførsel</string>
+    <string name="background_header">Tapet &amp; Stil</string>
+    <string name="disp_wide">Vis som banner</string>
+    <string name="disp_icon">Vises som ikon</string>
+    <string name="disp_name">Vis alltid navn</string>
+    <string name="more_options">Flere alternativer</string>
+    <string name="favorite_enable">Merk som favoritt</string>
+    <string name="favorite_disable">Fjern merking som favoritt</string>
+    <string name="advanced_header">Avanserte innstillinger</string>
+    <string name="refresh_button">Oppdater</string>
+    <string name="advanced_interface">Grensesnitt</string>
+    <string name="advanced_reset">Oppdater og tilbakestill</string>
+    <string name="advanced_launching">Lanseringsinnstillinger</string>
+    <string name="advanced_search">Søkeinnstillinger</string>
+    <string name="advanced_backup">Sikkerhetskopiering av innstillinger</string>
+    <string name="advanced_alpha">Gjennomsiktighet i bakgrunnen</string>
+    <string name="advanced_alpha_preserve">Ta vare på detaljer</string>
+    <string name="advanced_alpha_preserve_tip">Ta vare på bakgrunnsdetaljer når passthrough er av, og bruk</string>
+    <string name="advanced_alpha_tip">seksjonsgjennomskinnelighet når den er på.</string>
+    <string name="advanced_alpha_clamp">Uskarphet i gjennomsiktighet i Quest 3</string>
+    <string name="advanced_alpha_clamp_tip">Tillater en uskarp bakgrunn mens du passerer. <i>Begrenser mengden gjennomskinnelighet.</i></string>
+    <string name="advanced_alpha_blocked_message">Her kan du justere de avanserte innstillingene for gjennomsiktighet hvis du har valgt en annen bakgrunn.</string>
+
+    <string name="dark_mode">Mørk modus</string>
+    <string name="dark_mode_tip">Hvis den er på, vises etikettene hvite på en mørk bakgrunn.</string>
+    <string name="enable_groups">Aktiver grupper</string>
+    <string name="enable_groups_tip">Slå av denne funksjonen for å vise alle apper samtidig, uten gruppering.</string>
+    <string name="group_wider">Større grupper</string>
+    <string name="group_wider_tip">Øker bredden på gruppeknappene</string>
+    <string name="clear_labels">Tilbakestill alle appetiketter til standard</string>
+    <string name="group_defaults_button">Standardgrupper</string>
+    <string name="icons_settings_button">Oppdater ikoner</string>
+    <string name="show_playtimes">Vis spilletider</string>
+    <string name="show_playtimes_desc">Vis spilletid på app-bannere.
+    \Krever tilgang til bruksdata</string>
+    <string name="open_usage">Tilgang til bruksdata</string>
+    <string name="open_usage_desc">Åpne en innstillingsside der du kan slå av eller på muligheten for at apper som Lighting Launcher kan vise spilletid og bruksdata.</string>
+    <string name="close_fully">Fullstendig lukket Lightning Launcher</string>
+    <string name="close_fully_desc">Lukker Lightning Launcher helt.  (Du kan deretter åpne den på nytt)
+        \Dette lar deg feilsøke problemer uten å starte på nytt.</string>
+    <string name="playtime_charts_warn">Installer Quest Game Tuner for å se spilletidsdiagrammer</string>
+    <string name="request_playtime_title">Nødvendig tilgang til bruksdata</string>
+    <string name="request_playtime_msg">For å se spilletiden din i Lighting Launcher,
+        \må du gi den tilgang til appbruksdata.
+        \n
+        \Hvis Quest Game Tuner også er installert, kan du klikke på spilletiden for å åpne et daglig eller månedlig diagram.
+        \n
+        \Du kan skjule spilletidsknappen i Avanserte innstillinger.</string>
+    <string name="long_press">Langt trykk for å redigere</string>
+    <string name="long_press_tip">Når den er på, vil et langt trykk på en app åpne redigeringsmodus og velge den.
+    \nNNår den er av, vil et langt trykk på en app vise detaljer.</string>
+    <string name="reduce_motion">Reduser bevegelse</string>
+    <string name="reduce_motion_tip">Deaktiverer animasjoner i applisten.</string>
+    
+    <string name="search_web">Vis websøkemotorer i søk</string>
+    <string name="search_hidden">Vis skjulte apper i søk</string>
+    <string name="settings_save">Eksporter innstillinger</string>
+    <string name="settings_load">Importinnstillinger</string>
+    <string name="groupings_save">Eksportgrupperinger</string>
+    <string name="groupings_load">Importer grupperinger</string>
+    <string name="reload_icon">Tilbakestillingsikon</string>
+    <string name="open_tuning">Still inn med</string>
+    <string name="open_tuning_tip">Med Quest Game Tuner kan du justere oppløsning, FPS og mye mer!</string>
+    <string name="tuner_options">⚙</string>
+    <string name="hidden_groups_message">Hvis du slår av dette alternativet, skjules den øverste linjen når du ikke er i redigeringsmodus. \n
+        \nInnstillingsknappen vil også være skjult når du ikke er i redigeringsmodus. \n
+        \nI stedet kan du trykke på tilbake-knappen for å åpne innstillingene.</string>
+    <string name="custom_window_size_message">Tilpassede vindusstørrelser fungerer ikke riktig for alle apper.  Hvis en app ikke åpnes med en tilpasset størrelse,  tilbakestill denne innstillingen til Appens eget vindu.</string>
+    <string name="download_browser_message">For å få den beste opplevelsen må du installere Lightning Browser for å åpne nettsteder i Lightning Launcher
+        \(Alternativt kan du prøve å endre nettleseren i Innstillinger -&gt; Avanserte innstillinger)</string>
+    <string name="change_browser_message">Den valgte standardleseren er ikke tilgjengelig.
+\n        
+\n<i>Endre nettleser i Innstillinger &gt; Avanserte innstillinger.</i></string>
+    <string name="update_browser_message">For å få den beste opplevelsen må du oppdatere Lightning Browser.</string>
+    <string name="download_browser_toast_main">Åpne nettstedet igjen</string>
+    <string name="download_browser_toast_bold">etter at installasjonen er fullført</string>
+    <string name="website_title">Nettsteder i Lightning Launcher</string>
+    <string name="website_subtitle1">Enkel tilgang til nettsteder og webapper</string>
+    <string name="website_info1">Nettsteder vises som apper i startprogrammet
+        \nDu kan også søke på nettet fra søkefeltet.</string>
+    <string name="website_subtitle2">Lyd i bakgrunnen</string>
+    <string name="website_info2">Etter at de er minimert, kan nettsteder som er lagt til, fortsette å kjøre, spille av og ta opp lyd til de er helt lukket. (Lydforsinkelse kan forekomme.) \n</string>
+    <string name="website_subtitle3">Valg av nettleser</string>
+    <string name="website_info3">På Quest-enheter kan du starte i Meta Quest Browser, som støtter VR-nettinnhold.
+        \nStandardinnstillingen kan angis i Avanserte innstillinger.</string>
+    <string name="add_website">Legg til et nettsted</string>
+    <string name="add_website_url_label">Skriv inn hvilken som helst nettadresse</string>
+    <string name="add_website_bad_url">Skriv inn en gyldig URL</string>
+    <string name="add_website_used_url">Dette nettstedet er allerede i %1$s</string>
+    <string name="add_website_audio_info">Lagt til nettsteder kan spille av bakgrunnslyd</string>
+    <string name="add_website_group">Legg til i %s</string>
+    <string name="service_title">Snarveier Tjenester</string>
+    <string name="service_info_section_1_title">Enkel tilgang til Lightning Launcher</string>
+    <string name="addon_dock_infoline">Når du aktiverer snarveitjenesten, åpnes Lightning Launcher når du holder musepekeren over det valgte ikonet på dokkingstasjonen.</string>
+    <string name="service_info_section_2_title">Aktivere snarveistjenesten</string>
+    <string name="service_info_section_2_content">1. Bruk knappen nedenfor for å åpne tilgjengelighetsinnstillingene i Android.
+        \n2. Velg tjenesten du ønsker å aktivere.
+        \n3. Slå på tjenesten med den øvre bryteren.
+        \n4. Klikk på "Tillat" når du blir bedt om det.</string>
+    <string name="service_info_section_3_title">Ser du et <b>Begrensede innstillinger</b>-popup-vindu?</string>
+    <string name="service_info_section_3_content"><b>ETTER</b> at du har klikket på OK i popup-vinduet:
+    \n5. Klikk på «Appinfo» nedenfor.
+    \n6. Klikk på <b>(⋮)</b>, og deretter på <i>Tillat begrensede innstillinger</i>.
+    \n7. Lukk innstillingsvinduet, og prøv igjen fra trinn 1.
+    </string>
+    <string name="service_open_accessibility">Fortsett til Tilgjengelighetsinnstillinger</string>
+    <string name="warning">Viktig informasjon</string>
+    <string name="cancel">Avbryt</string>
+    <string name="understood">Jeg har den!</string>
+    <string name="understood_long">Jeg forstår, fortsett.</string>
+    <string name="confirm">Bekreft</string>
+    <string name="size_own">Åpne i App\'s eget vindu</string>
+    <string name="size_phone">Åpne i telefonlignende vindu</string>
+    <string name="size_small">Åpne i et lite 4:3-vindu</string>
+    <string name="size_medium">Åpne i mellomstort vindu</string>
+    <string name="size_large">Åpne i stort 16:9-vindu</string>
+    <string name="size_huge">Åpne i et stort 16:9-vindu</string>
+    <string name="size_wide">Åpne i bredt 21:9-vindu</string>
+    <string name="browser_default_setting">Standard for nettsteder:</string>
+    <string name="browser_default_in">Åpne i Lightning Browser</string>
+    <string name="browser_quest">Åpne i Quest Browser-fanen</string>
+    <string name="browser_quest_shortcut">Åpne som Quest Browser Web App</string>
+    <string name="browser_system">Prøv å åpne i systemstandard</string>
+    <string name="browser_default_tip">Velg appen som åpner nettsteder du har lagt til i Lightning Launcher.</string>
+    <string name="new_label_duration_setting">Angi ►Apper:</string>
+    <string name="new_label_duration_tip">Vis en midlertidig \ \ ► indikator på nylig lagt til apper, og flytt dem foran i standardsorteringen.</string>
+    <string name="new_label_duration_zero">Ikke vis</string>
+    <string name="new_label_duration_template">I %d minutter</string>
+    <string name="edit_move">Flytte</string>
+    <string name="edit_copy">Kopi</string>
+    <string name="selection_hint_none">Klikk på en app for å velge den, eller klikk her for å velge alle</string>
+    <string name="selection_hint_single_move">1 app valgt, klikk på en gruppe for å flytte den</string>
+    <string name="selection_hint_single_copy">1 app valgt, klikk på en gruppe for å lage en kopi</string>
+    <string name="selection_hint_multiple_move">%d apper valgt, klikk på en gruppe for å flytte dem</string>
+    <string name="selection_hint_multiple_copy">%d apper valgt, klikk på en gruppe for å lage kopier</string>
+    <string name="selection_moved_single">Flyttet en app til %1$s</string>
+    <string name="selection_copied_single">Kopierte en app til %1$s</string>
+    <string name="selection_moved_multiple">Flyttet %1$d apper til %2$s</string>
+    <string name="selection_copied_multiple">Kopierte %1$d apper til %2$s</string>
+    <string name="selection_hint_cleared">Klarert valg</string>
+    <string name="selection_hint_all">Valgte alle synlige apper</string>
+    <string name="update_title">En oppdatering er tilgjengelig!</string>
+    <string name="update_content">Du kan oppdatere fra versjon %1$s til %2$s, helt på enheten.</string>
+    <string name="update_button">Fortsett</string>
+    <string name="update_skip_button">Hopp over denne oppdateringen</string>
+    <string name="update_skip_toast">Hoppet over versjon</string>
+    <string name="update_skip_all_toast">Alle oppdateringer skjult</string>
+    <string name="update_downloading_title">Laster ned siste versjon av %s</string>
+    <string name="update_downloading_content">Du bør snart få en melding om å installere
+    \Hvis du ved et uhell avviste den, ikke ga tillatelse eller fikk en feilmelding,
+    kan du prøve igjen fra innstillingene.</string>
+    <string name="update_hide_button">Skjul</string>
+    <string name="update_failed_title">Kunne ikke laste ned pakken!</string>
+    <string name="update_failed_content">Sørg for at du har en god internettforbindelse, og prøv igjen senere.</string>
+    <string name="update_skip_title">Hopp over oppdatering til versjon %1$s?</string>
+    <string name="update_skip_content">Oppdateringer anbefales på det sterkeste og kan inneholde viktige feilrettinger.
+        \n
+        \nHvis du unngår denne oppdateringen på grunn av et problem, kan du rapportere det på github.com/threethan/LightningLauncher
+        \n
+        \nUavhengig av hva du velger, kan du oppdatere senere fra innstillingene.</string>
+    <string name="update_skip_all_button">Hopp over denne og fremtidige oppdateringer</string>
+    <string name="update_skip_confirm_button">Hopp over denne oppdateringen</string>
+    <string name="update_skip_cancel_button">Avskjed</string>
+    <string name="saved_settings">Lagret konfigurasjon til</string>
+    <string name="saved_settings_loading">Importerer, vennligst vent..</string>
+    <string name="saved_settings_error">Feil under kopiering av fil!</string>
+    <string name="default_groups_title">Standard gruppeinnstillinger</string>
+    <string name="default_groups_info">Gjeldende standardgrupper:\n
+        \n%1$s\n
+        \Du kan endre disse ved å redigere en gruppe i redigeringsmodus.
+        \n
+        \nHva vil du gjøre nå?</string>
+    <string name="default_groups_reset_groups">Tilbakestill alle grupper og sortering til standard</string>
+    <string name="default_groups_resort_only">Flytt alt til standardgruppen</string>
+    <string name="default_groups_cancel">Gå tilbake, ikke gjør noe</string>
+    <string name="default_groups_reset_groups_toast_main">Tilbakestill grupper</string>
+    <string name="default_groups_reset_groups_toast_bold">fullt ut!</string>
+    <string name="default_groups_resort_only_toast_main">Apper har blitt flyttet til</string>
+    <string name="default_groups_resort_only_toast_bold">dine valgte standardgrupper</string>
+    <string name="toast_cant_unset_group">Angi en annen gruppe som standard for å fjerne denne</string>
+    <string name="clear_icons_title">Standard ikoninnstillinger</string>
+    <string name="clear_icons_info">Lightning Launcher lagrer ikoner og bannere for apper for raskere lasting.</string>
+    <string name="clear_icons_info_quest">Lightning Launcher laster ned ikoner for Quest-apper og -spill fra Internett.
+        \Ved å tømme ikonbufferen laster du også ned disse på nytt.</string>
+    <string name="clear_icons_info_custom">Du kan angi egendefinerte ikoner for apper ved å klikke på ikonet i appens informasjonsvindu.
+        \nOm du vil, kan du også tilbakestille disse.</string>
+    <string name="clear_icons_clear_cache">Tøm ikonbufferen</string>
+    <string name="clear_icons_clear_all">Fjern egendefinerte ikoner</string>
+    <string name="clear_icons_cancel">Gå tilbake, ikke gjør noe</string>
+    <string name="toast_cleared_icon_cache">Ikonbufferen har blitt tømt</string>
+    <string name="toast_cleared_icon_all">Alle ikonene er tilbakestilt til standardinnstillingene</string>
+    <string name="tip_info_website">Om å legge til nettsteder</string>
+    <string name="tip_uninstall">Avinstaller / fjern</string>
+    <string name="tip_info">Android-app-info</string>
+    <string name="tip_charts">Se spilletidsdiagrammer\nin Quest Game Tuner</string>
+    <string name="tip_save_settings">Sikkerhetskopier alle innstillinger og grupperinger</string>
+    <string name="tip_load_settings">Gjenopprett alle innstillinger og grupperinger</string>
+    <string name="tip_hide">Skjul denne appen</string>
+    <string name="tip_show">Fjern skjulingen av denne appen</string>
+    <string name="moved_hidden">Flyttet til</string>
+    <string name="moved_hidden_bold">Skjult gruppe</string>
+    <string name="moved_shown">Flyttet til</string>
+    <string name="addons_main_vr">Snarveier</string>
+    <string name="addons_main_tv">Alternativer for snarveier</string>
+    <string name="addons_tv_info">Dessverre begrenser Android TV funksjonaliteten til tilgjengelighetstjenester og tredjeparts launchers.</string>
+    <string name="addons_exit">Gå tilbake til innstillinger</string>
+    <string name="addons_androidtv">Android TV Launcher Manager</string>
+    <string name="addons_androidtv_desc">Installer en tredjepartsapplikasjon som kan gjøre det mulig å endre standard startside på Android TV.
+    \Dette krever at ADB-feilsøking er aktivert, og fungerer kanskje ikke på alle enheter.
+    \n
+    \Hvis det ikke installeres her, kan du søke opp "Android TV Launcher Manager XDA", og deretter laste ned og installere manuelt. (Fungerer ikke på Fire TV)</string>
+    <string name="addons_androidtv_alt">Eller… bare bruk tilbake-knappen!</string>
+    <string name="addons_androidtv_alt_desc">Hvis du bare bruker tilbake-knappen på fjernkontrollen i stedet for hjem-knappen, vil du alltid komme tilbake til Lightning Launcher.
+    \n
+    \Hvis du trykker på tilbake-knappen når du kommer til startprogrammet, vil du bare veksle mellom redigeringsmodus, slik at du ikke ved et uhell kommer tilbake til standardstartprogrammet.</string>
+    <string name="addons_preamble">Omdirigerer åpne Lighting Launcher når du holder musepekeren over et dock-ikon.
+        \nHver viderekobling må installeres individuelt og deretter aktiveres.</string>
+    <string name="addons_preamble_dock">Du kan legge til Lighting Launcher direkte i dokkingstasjonen!</string>
+    <string name="addons_dock_button">Slik legger du til Lightning Launcher i Quest Dock</string>
+    <string name="addons_dock_title">Legge til LL i dokkingstasjonen</string>
+    <string name="addons_dock_section_1_title">Fjern et eksisterende ikon</string>
+    <string name="addons_dock_section_1_content">1. Lukk alle andre 2D- og VR-apper.
+        \n2. Velg et ikon du vil fjerne. (Kamera eller Nettleser)
+        \n3. Klikk på ikonet og hold det nede.
+        \n4. Dra det nedover til det står "Unpin", og slipp det deretter.</string>
+    <string name="addons_dock_section_1_below">Feed, Store og People kan ikke fjernes.</string>
+    <string name="addons_dock_section_2_title">Legg til Lightning Launchers ikon</string>
+    <string name="addons_dock_section_2_content">1. Finn Lightning Launcher i de siste appene.
+        \(høyre side av dokkingstasjonen)
+        \n2. Dra Lightning Launcher til venstre side.
+        \n3. Slipp for å feste den til dokkingstasjonen.</string>
+    <string name="addons_dock_section_2_below">Du kan ikke ha mer enn fem apper festet.</string>
+    <string name="addons_add">Legg til Dock-ikon</string>
+    <string name="addons_redirect">Omdirigere innebygde ikoner</string>
+    <string name="addons_explore">Feed-omdirigering</string>
+    <string name="addons_explore_desc">Installer og aktiver deretter for å åpne Lightning Launcher når du trykker på Horizon Feed-knappen på dokkingstasjonen.</string>
+    <string name="addons_library">Omdirigering av bibliotek</string>
+    <string name="addons_library_desc">Installer og aktiver deretter for å åpne Lightning Launcher når du holder App Library-knappen på dokkingstasjonen.</string>
+    <string name="addons_store">Omdirigering av butikk</string>
+    <string name="addons_store_desc">Installer og aktiver deretter for å åpne Lightning Launcher når du holder Store-knappen på dokkingstasjonen.</string>
+    <string name="addons_people">Omdirigering av personer</string>
+    <string name="addons_people_desc">Installer og aktiver deretter for å åpne Lightning Launcher når du holder People-knappen på dokkingstasjonen.</string>
+    <string name="addons_dock_suggest_title">Snarveier for Dock-grensesnittet</string>
+    <string name="addons_dock_suggest_0">Dock er en linje med klokkeslett og en rad med appikoner – <b>som alltid er til stede under 2D-vinduer</b>.</string>
+    <string name="addons_dock_suggest_1">Dock har vært en del av Quest-grensesnittet siden starten, men den erstattes av Navigator.</string>
+    <string name="addons_dock_goto_button">Jeg har Dock</string>
+    <string name="addons_navigator_suggest_title">Snarveier for Navigator-grensesnittet</string>
+    <string name="addons_navigator_suggest_0">Navigator er et spesielt overlegg som åpnes foran 2D-vinduene dine og lar deg starte offisielle apper.</string>
+    <string name="addons_navigator_suggest_1">Meta ruller ut dette nye brukergrensesnittet til noen Quest-enheter.</string>
+    <string name="addons_navigator_suggest_2">Hvis du har Navigator, <b>vil du ikke ha en Dock.</b></string>
+    <string name="addons_navigator_goto_button">Jeg har Navigator</string>
+    <string name="addons_navigator_title">Åpne Lightning Launcher med Navigator-knappen</string>
+    <string name="addons_navigator_preamble">Du må installere tjenesteapplikasjonen, <b>og deretter aktivere den.</b></string>
+    <string name="addons_navigator">Omdirigeringstjeneste for navigatorknapp</string>
+    <string name="addons_navigator_desc">Installer, og aktiver deretter, for å åpne Lightning Launcher når du trykker på <b>Meta / Navigator</b>-knappen.</string>
+    <string name="addons_navigator_postamble">Du vil fortsatt kunne åpne Navigator ved å trykke på knappen igjen – etter at Lightning Launcher er åpen.</string>
+    <string name="addons_install">Installere</string>
+    <string name="addons_update">Oppdatering</string>
+    <string name="addons_activate">Aktiver</string>
+    <string name="addons_open">Lansering</string>
+    <string name="addons_deactivate">Deaktiver</string>
+    <string name="addons_uninstall">Avinstaller</string>
+    <string name="installing">Installere..</string>
+    <string name="installed_successfully">Vellykket installert</string>
+    <string name="tuner_info_desc">Meta begrenser ytelsen til apper.
+        Quest Game Tuner bryter disse grensene, slik at du kan få mest mulig ut av maskinvaren du allerede har.
+        Du kan også ta opp bedre videoer, blokkere annonser, slå deg av automatisk og mye mer.
+        \n
+        \Quest Game Tuner er resultatet av hundrevis av timer med utvikling, forskning og testing av den samme utvikleren som skapte Lightning Launcher.</string>
+    <string name="tuner_info_desc_mqs_n"><b>Quest Game Tuner</b> lar deg få mest mulig ut av maskinvaren du allerede har, med ytelsesprofiler for hver enkelt app og mange ekstrafunksjoner.        
+\n        
+\n<b>Quest Game Tuner</b> aktiverer noen funksjoner som du får tilgang til i Lightning Launcher.    </string>
+
+    <string name="tuner_info_get">Få Quest Game Tuner på itch.io!</string>
+    <string name="apk_installer_tip">Velg en APK-fil som skal installeres</string>
+    <string name="settings_workaround">Klikk på Åpne i informasjonsvinduet for å åpne Android-innstillinger.</string>
+<string name="shortcuts_open_this_variant">Snarveier åpner denne varianten av Lightning Launcher</string>
+    <string name="shortcuts_open_this_variant_details">Hvis du slår av denne funksjonen, vil snarveistjenestene forsøke å åpne den andre installasjonen av Lighning Launcher.</string>
+    <string name="manage_variants">Administrere installerte varianter og overføre innstillinger</string>
+    <string name="customize_top_bar">Tilpass verktøylinjen</string>
+    <string name="quest_settings">Quest-innstillinger</string>
+    <string name="quest_people">Mennesker</string>
+    <string name="quest_chats">Chatter</string>
+    <string name="quest_files">Quest Files</string>
+    <string name="quest_events">Hendelser</string>
+    <string name="quest_camera">Kamera</string>
+    <string name="util_apk_installer">APK-installasjonsprogram</string>
+    <string name="util_tv_smart_home">Smart Home</string>
+    <string name="launcher_settings">Startinnstillinger</string>
+    <string name="android_settings">Android-innstillinger</string>
+    <string name="quest_browser">Quest Browser</string>
+    <string name="variant_sideload">LL: Sideladet versjon</string>
+    <string name="variant_metastore">LL: Quest Store-versjon</string>
+    <string name="variant_playstore">LL: Google Play-versjon</string>
+    <string name="transfer_to_variant">Overfør lanseringsinnstillinger til denne varianten</string>
+    <string name="variant_metastore_details">Denne versjonen vises i Quests opprinnelige appbibliotek, men mangler noen få spesialfunksjoner.</string>
+    <string name="variant_playstore_details">Denne versjonen kan installeres og oppdateres via Google Play på Google TV-enheter.</string>
+    <string name="variant_sideload_details">Denne versjonen ble installert fra en APK eller SideQuest. Den vises kanskje bare under \"Uoffisielle kilder\".</string>
+    <string name="manage_variants_details">Du har flere varianter av Lightning Launcher installert. Du kan administrere dem fra denne menyen.</string>
+
+    
+    <string name="transfer_dialog_title">Overfør lanseringsinnstillinger</string>
+    <string name="transfer_dialog_details">Alle innstillinger, <u>inkludert grupper og sortering</u>, kopieres fra kilden <i>(øverst)</i> til destinasjonen <i>(nederst)</i>.        
+\n<b>Dette kan ikke angres!</b></string>
+    <string name="transfer_dialog_destination_disclaimer">⚠️ Denne variantens nåværende innstillinger vil gå tapt!</string>
+    <string name="transfer_dialog_confirm">⚠️ Overføringsinnstillinger</string>
+
+    <string name="transfer_issue_generic">Et problem oppstod, og innstillingene kunne ikke overføres!</string>
+    <string name="transfer_issue_other_older">Oppdater målvarianten først!</string>
+    <string name="transfer_issue_other_newer">Oppdater denne varianten først!</string>
+
+    
+    <string name="default_group_2d">Apper</string>
+    <string name="default_group_vr">Spill</string>
+    <string name="default_group_media">Medier</string>
+
+    
+    <string name="sort_standard">Standardsortering</string>
+    <string name="sort_recently_used">Sortering etter nylig brukt</string>
+    <string name="sort_recently_installed">Sortering etter nylig installert</string>
+    <string name="sort_recently_used_no_perm">Sortering etter nylig lansert</string>
+    <string name="sort_recently_installed_no_perm">Sortering etter nylig lagt til</string>
+    <string name="current">★ Strøm</string>
+<string name="shortcuts_promo">bKortkommandoer gjør Lightning Launcher enklere å åpne, /b uten at du trenger å lete gjennom \"ukjente kilder</string>
+
+<string name="dmqs_0">Forstå hva denne appen (Lightning Launcher) kan og ikke kan gjøre før du fortsetter</string>
+
+    <string name="dmqs_can_0">Start apper som allerede er installert på enheten din</string>
+    <string name="dmqs_can_1">Kategoriser og juster utseendet til apper <i>innenfor Lightning Launcher</i></string>
+    <string name="dmqs_can_2">Juster hvordan apper åpnes <i>fra Lightning Launcher</i></string>
+    <string name="dmqs_can_3">Legg til snarveier til nettsteder <i>i Lightning Launcher</i></string>
+
+    <string name="dmqs_cant_0">vise eller installere programmer som du ikke har installert på lovlig vis</string>
+    <string name="dmqs_cant_1">Start programmer du eier, men som du ikke har installert</string>
+    <string name="dmqs_cant_2">Kategoriser eller juster alt <i>utenfor Lightning Launcher-appen</i></string>
+    <string name="dmqs_cant_3">Endre eller erstatte systemfunksjoner, <i>for eksempel det innebygde appbiblioteket/navigatoren</i>.</string>
+    <string name="dmqs_can">Lightning Launcher <b>kan</b>:</string>
+    <string name="dmqs_cant">Lightning Launcher kan <b>ikke</b>:</string>
+<string name="narrow_window_message">Lightning Launcher er utviklet for store skjermer.        
+\n
+\nDen vil fungere på enheten din, men kan føles litt trang.        
+\n
+\nHvis du bruker en telefon, kan det være bedre å bruke en av de mange telefonfokuserte lanseringsprogrammene som er tilgjengelige på Google Play.</string>
+</resources>

@@ -1,0 +1,380 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="app_variant_unavailable">Cette fonctionnalité n\'est pas disponible sur %s.  <i>Pour plus d\'informations, consultez Lightning Launcher sur GitHub.</i></string>
+    <string name="add_group">Ajouter un groupe</string>
+    <string name="apps_hidden">- Caché</string>
+    <string name="migrated">Les anciens paramètres ont été transférés</string>
+    <string name="force_untranslated">Utiliser la langue anglaise</string>
+    <string name="force_untranslated_tip">Force Lightning Launcher à être en anglais.\\n(Ne pas traduire dans votre langue.)</string>
+    <string name="edit_mode">Mode édition</string>
+    <string name="edit_mode_tip">Modifiez les groupes, ajoutez des sites web, etc.</string>
+    <string name="new_multitasking">Fermer la fenêtre du Launcher après l\'ouverture d\'une application</string>
+    <string name="new_multitasking_tip">Si cette option est activée, Lightning Launcher se fermera de lui-même lorsque vous ouvrirez une application.</string>
+    <string name="allow_chain_launch">Utiliser le lancement natif de Quest</string>
+    <string name="allow_chain_launch_tip">Lance les applications avec une méthode similaire au lanceur par défaut de Quest.
+        \nLa désactivation de cette fonction modifie l\'organisation des fenêtres et peut entraîner des problèmes.</string>
+    <string name="icon_size">Échelle</string>
+    <string name="icon_size_tip">Taille cible des icônes/bannières. Peut varier en fonction de la taille de la fenêtre.</string>
+    <string name="icon_margin">Marge</string>
+    <string name="icon_margin_tip">Espacement cible entre les icônes/bannières. Peut varier en fonction de la taille de la fenêtre.</string>
+    <string name="icon_corners">Coins</string>
+    <string name="icon_corners_tip">Arrondissement des coins de l\'application</string>
+
+    <string name="icon_horizontal_tip">Lister les applications verticalement ou horizontalement</string>
+
+    <string name="apps_vr">Applications VR</string>
+    <string name="apps_phone">Applications pour téléphone</string>
+    <string name="apps_tv">Applications TV</string>
+    <string name="apps_panel">Applications du panel</string>
+    <string name="apps_web">Sites web</string>
+    <string name="default_group">Utiliser le groupe par défaut pour les nouveaux :</string>
+    <string name="app_name_icon">Icônes de l\'application ci-dessous</string>
+    <string name="app_name_wide">Bannières d\'application ci-dessous</string>
+    <string name="settings_main">Lanceur de foudre</string>
+    <string name="settings_addons_attract">Raccourcis</string>
+    <string name="settings_addons">Raccourcis</string>
+    <string name="settings_addons_tip">Faciliter l\'accès au Lightning Launcher.</string>
+    <string name="settings_update">Télécharger et installer la dernière mise à jour</string>
+    <string name="settings_enable_updates">Me prévenir des nouvelles mises à jour</string>
+    <string name="settings_enable_updates_tip">Cliquez pour afficher les notifications de nouvelles mises à jour.
+    \NVous avez précédemment désactivé cette fonction lorsque vous avez ignoré une mise à jour.</string>
+    <string name="behavior_header">Comportement</string>
+    <string name="background_header">Papier peint et style</string>
+    <string name="disp_wide">Afficher comme bannière</string>
+    <string name="disp_icon">Affichage sous forme d\'icône</string>
+    <string name="disp_name">Toujours montrer les noms</string>
+    <string name="more_options">Plus d\'options</string>
+    <string name="favorite_enable">Marquer comme favori</string>
+    <string name="favorite_disable">Annuler le marquage comme favori</string>
+    <string name="advanced_header">Paramètres avancés</string>
+    <string name="refresh_button">Rafraîchir</string>
+    <string name="advanced_interface">Interface</string>
+    <string name="advanced_reset">Rafraîchir et réinitialiser</string>
+    <string name="advanced_launching">Préférences de lancement</string>
+    <string name="advanced_search">Paramètres de recherche</string>
+    <string name="advanced_backup">Sauvegarde des paramètres</string>
+    <string name="advanced_alpha">Translucidité de l\'arrière-plan</string>
+    <string name="advanced_alpha_preserve">Conserver les détails</string>
+    <string name="advanced_alpha_preserve_tip">Conservez les détails de l\'arrière-plan lorsque le passage est désactivé et utilisez la translucidité sectionnelle lorsqu\'il est activé.</string>
+    <string name="advanced_alpha_tip">Rend l\'arrière-plan du Lightning Launcher translucide en transparence.</string>
+    <string name="advanced_alpha_clamp">Flou de transparence du passage Quest 3</string>
+    <string name="advanced_alpha_clamp_tip">Permet un arrière-plan flou lors du passage. <i>Limite la translucidité.</i></string>
+    <string name="advanced_alpha_blocked_message">Vous pouvez ajuster les paramètres de transparence avancés ici si vous avez choisi un autre fond d\'écran.</string>
+
+    <string name="dark_mode">Mode sombre</string>
+    <string name="dark_mode_tip">Si cette option est activée, les étiquettes apparaîtront en blanc sur un fond sombre.</string>
+    <string name="enable_groups">Activer les groupes</string>
+    <string name="enable_groups_tip">Désactivez cette option pour afficher toutes les applications en même temps, sans les regrouper.
+        \Les icônes de recherche et de paramètres seront également masquées.
+        \n
+        \NUtilisez le bouton retour de votre télécommande/contrôleur pour ouvrir les paramètres.</string>
+    <string name="group_wider">Groupes élargis</string>
+    <string name="group_wider_tip">Augmente la largeur des boutons de groupe</string>
+    <string name="clear_labels">Réinitialiser les étiquettes de toutes les applications par défaut</string>
+    <string name="group_defaults_button">Groupes par défaut</string>
+    <string name="icons_settings_button">Rafraîchir les icônes</string>
+    <string name="show_playtimes">Horaires des spectacles</string>
+    <string name="show_playtimes_desc">Afficher le temps de jeu sur les bannières des applications.
+    \Nécessite l\'accès aux données d\'utilisation</string>
+    <string name="open_usage">Utilisation Données Accès</string>
+    <string name="open_usage_desc">Ouvrez une page de paramètres dans laquelle vous pouvez activer ou désactiver la possibilité pour des applications telles que Lighting Launcher d\'afficher votre temps de lecture et vos données d\'utilisation.</string>
+    <string name="close_fully">Fermer complètement le lance-foudre</string>
+    <string name="close_fully_desc">Ferme complètement le Lightning Launcher.  (Vous pouvez ensuite le rouvrir)
+        \Cela vous permet de résoudre les problèmes sans redémarrer.</string>
+    <string name="playtime_charts_warn">Installer Quest Game Tuner pour visualiser les tableaux de temps de jeu</string>
+    <string name="request_playtime_title">Données d\'utilisation Accès requis</string>
+    <string name="request_playtime_msg">Pour voir votre temps d\'utilisation dans Lighting Launcher,
+        \Nvous devez lui donner accès aux données d\'utilisation de l\'application.
+        \n
+        \NSi Quest Game Tuner est également installé, cliquer sur le temps de jeu ouvrira un graphique quotidien ou mensuel.
+        \n
+        \NVous pouvez masquer le bouton du temps de jeu dans les Paramètres avancés.</string>
+    <string name="long_press">Appui long pour modifier</string>
+    <string name="long_press_tip">Lorsqu\'elle est activée, un appui long sur une application permet d\'accéder au mode édition et de la sélectionner.
+    \Lorsqu\'elle est éteinte, un appui long sur une application permet d\'afficher les détails.</string>
+    <string name="reduce_motion">Réduire le mouvement</string>
+    <string name="reduce_motion_tip">Désactive les animations dans la liste des applications.</string>
+    
+    <string name="search_web">Afficher les moteurs de recherche Web dans les recherches</string>
+    <string name="search_hidden">Afficher les applications cachées dans les recherches</string>
+    <string name="settings_save">Paramètres d\'exportation</string>
+    <string name="settings_load">Paramètres d\'importation</string>
+    <string name="groupings_save">Groupements d\'exportation</string>
+    <string name="groupings_load">Importer des groupes</string>
+    <string name="reload_icon">Icône de réinitialisation</string>
+    <string name="open_tuning">Accorder avec</string>
+    <string name="open_tuning_tip">Quest Game Tuner vous permet d\'ajuster la résolution, le FPS et bien plus encore !</string>
+    <string name="tuner_options">⚙</string>
+    <string name="hidden_groups_message">La désactivation de cette option permet de masquer la barre supérieure lorsque l\'on n\'est pas en mode édition. \n
+        \NLe bouton des paramètres sera également masqué lorsque vous n\'êtes pas en mode édition. \N
+        \NA la place, appuyez sur le bouton retour pour ouvrir les paramètres.</string>
+    <string name="custom_window_size_message">Les tailles de fenêtre personnalisées ne fonctionnent pas correctement pour toutes les applications.  Si une application ne s\'ouvre pas avec une taille personnalisée,  restaurez ce paramètre sur « Fenêtre de l\'application ».</string>
+    <string name="download_browser_message">Pour une meilleure expérience, vous devez installer Lightning Browser pour ouvrir les sites web dans Lightning Launcher
+        \N(Vous pouvez également essayer de changer le navigateur dans Paramètres -&gt; Paramètres avancés)</string>
+    <string name="change_browser_message">Le navigateur par défaut sélectionné n\'est pas disponible.
+\n        
+\n<i>Changer le navigateur dans Paramètres &gt; Paramètres avancés.</i></string>
+    <string name="update_browser_message">Pour une expérience optimale, vous devez mettre à jour le navigateur Lightning.</string>
+    <string name="download_browser_toast_main">Ouvrir à nouveau le site web</string>
+    <string name="download_browser_toast_bold">une fois l\'installation terminée</string>
+    <string name="website_title">Sites web dans Lightning Launcher</string>
+    <string name="website_subtitle1">Accéder facilement aux sites web et aux applications web</string>
+    <string name="website_info1">Les sites web apparaîtront comme des applications dans le lanceur
+        \NVous pouvez également effectuer des recherches sur le web à partir de la barre de recherche.</string>
+    <string name="website_subtitle2">Audio en arrière-plan</string>
+    <string name="website_info2">Après avoir été réduits, les sites web ajoutés peuvent continuer à fonctionner, à jouer et à enregistrer du son jusqu\'à ce qu\'ils soient complètement fermés. (Une latence audio peut se produire)</string>
+    <string name="website_subtitle3">Sélection du navigateur</string>
+    <string name="website_info3">Sur les appareils Quest, vous pouvez lancer Meta Quest Browser, qui prend en charge le contenu web VR.
+        \nLa valeur par défaut peut être définie dans les paramètres avancés.</string>
+    <string name="add_website">Ajouter un site web</string>
+    <string name="add_website_url_label">Entrez l\'URL de n\'importe quel site web</string>
+    <string name="add_website_bad_url">Saisir une URL valide</string>
+    <string name="add_website_used_url">Ce site est déjà dans %1$s</string>
+    <string name="add_website_audio_info">Les sites web ajoutés peuvent diffuser un son en arrière-plan</string>
+    <string name="add_website_group">Ajouter à %s</string>
+    <string name="service_title">Services de raccourcis</string>
+    <string name="service_info_section_1_title">Accéder facilement au lanceur Lightning</string>
+    <string name="addon_dock_infoline">En activant le service de raccourci, Lightning Launcher s\'ouvrira lorsque vous survolerez l\'icône choisie sur le dock.</string>
+    <string name="service_info_section_2_title">Activer le service de raccourcis</string>
+    <string name="service_info_section_2_content">1. Utilisez le bouton ci-dessous pour ouvrir les paramètres d\'accessibilité d\'Android\.
+        \n2. Sélectionnez le service que vous souhaitez activer.
+        \n3. Activez le service à l\'aide de l\'interrupteur supérieur.
+        \n4. Cliquez sur "Autoriser" lorsque vous y êtes invité.</string>
+    <string name="service_info_section_3_title">Vous voyez un message <b>Paramètres restreints</b> ?</string>
+    <string name="service_info_section_3_content"><b>APRÈS</b> avoir cliqué sur OK sur le message :
+    \n5. Cliquez sur « Infos sur l\'appli » ci-dessous.
+    \n6. Cliquez sur <b>(⋮)</b>, puis sur <i>Autoriser les paramètres restreints</i>.
+    \n7. Fermez la fenêtre des paramètres, puis réessayez à partir de l\'étape 1.
+    </string>
+    <string name="service_open_accessibility">Continuer vers Paramètres d\'accessibilité</string>
+    <string name="warning">Informations importantes</string>
+    <string name="cancel">Annuler</string>
+    <string name="understood">Je l\'ai !</string>
+    <string name="understood_long">Je comprends, continuez.</string>
+    <string name="confirm">Confirmer</string>
+    <string name="size_own">Ouvrir dans la fenêtre de l\'application</string>
+    <string name="size_phone">Ouvrir dans une fenêtre de type téléphone</string>
+    <string name="size_small">Ouvrir dans une petite fenêtre 4:3</string>
+    <string name="size_medium">Ouvrir dans une fenêtre de taille moyenne</string>
+    <string name="size_large">Ouvrir dans une grande fenêtre 16:9</string>
+    <string name="size_huge">Ouvrir dans une immense fenêtre 16:9</string>
+    <string name="size_wide">Ouverture en fenêtre 21:9</string>
+    <string name="browser_default_setting">Défaut pour les sites web :</string>
+    <string name="browser_default_in">Ouvrir dans le navigateur Lightning</string>
+    <string name="browser_quest">Ouvrir dans l\'onglet du navigateur Quest</string>
+    <string name="browser_quest_shortcut">Ouvrir en tant qu\'application Web du navigateur Quest</string>
+    <string name="browser_system">Essayer d\'ouvrir le système par défaut</string>
+    <string name="browser_default_tip">Sélectionnez l\'application qui ouvrira les sites Web que vous avez ajoutés à Lightning Launcher.</string>
+    <string name="new_label_duration_setting">Indiquer ►Applications :</string>
+    <string name="new_label_duration_tip">Afficher un indicateur temporaire \ ► sur les applications nouvellement ajoutées et les placer en tête du tri standard.</string>
+    <string name="new_label_duration_zero">Ne pas afficher</string>
+    <string name="new_label_duration_template">Pendant %d minutes</string>
+    <string name="edit_move">Déplacer</string>
+    <string name="edit_copy">Copie</string>
+    <string name="selection_hint_none">Cliquez sur une application pour la sélectionner ou cliquez ici pour tout sélectionner</string>
+    <string name="selection_hint_single_move">1 application sélectionnée, cliquez sur un groupe pour le déplacer</string>
+    <string name="selection_hint_single_copy">1 application sélectionnée, cliquez sur un groupe pour faire une copie</string>
+    <string name="selection_hint_multiple_move">%d apps sélectionnées, cliquez sur un groupe pour les déplacer</string>
+    <string name="selection_hint_multiple_copy">%d apps sélectionnées, cliquez sur un groupe pour faire des copies</string>
+    <string name="selection_moved_single">Déplacement d\'une application vers %1$s</string>
+    <string name="selection_copied_single">Copie d\'une application sur %1$s</string>
+    <string name="selection_moved_multiple">Déplacement de %1$d applications vers %2$s</string>
+    <string name="selection_copied_multiple">Copié %1$d apps vers %2$s</string>
+    <string name="selection_hint_cleared">Sélection effacée</string>
+    <string name="selection_hint_all">Sélection de toutes les applications visibles</string>
+    <string name="update_title">Une mise à jour est disponible !</string>
+    <string name="update_content">Vous pouvez passer de la version %1$s à la version %2$s, entièrement sur l\'appareil.</string>
+    <string name="update_button">Continuer</string>
+    <string name="update_skip_button">Sauter cette mise à jour</string>
+    <string name="update_skip_toast">Version sautée</string>
+    <string name="update_skip_all_toast">Toutes les mises à jour sont cachées</string>
+    <string name="update_downloading_title">Téléchargement de la dernière version de %s</string>
+    <string name="update_downloading_content">Vous devriez recevoir un message d\'invite à l\'installation dans les plus brefs délais
+    \nSi vous l\'avez accidentellement rejeté, si vous n\'avez pas donné la permission, ou si vous avez obtenu une erreur, vous pouvez réessayer à partir des paramètres,
+    vous pouvez réessayer à partir des paramètres.</string>
+    <string name="update_hide_button">Cacher</string>
+    <string name="update_failed_title">Le téléchargement du paquet a échoué !</string>
+    <string name="update_failed_content">Assurez-vous d\'avoir une bonne connexion internet et réessayez plus tard.</string>
+    <string name="update_skip_title">Sauter la mise à jour vers la version %1$s ?</string>
+    <string name="update_skip_content">Les mises à jour sont fortement recommandées et peuvent inclure des correctifs importants.
+        \n
+        \nSi vous évitez cette mise à jour en raison d\'un problème, veuillez le signaler à github.com/threethan/LightningLauncher
+        \n
+        \NQuelle que soit votre sélection, vous pouvez mettre à jour plus tard à partir des paramètres.</string>
+    <string name="update_skip_all_button">Sauter cette mise à jour et les futures mises à jour</string>
+    <string name="update_skip_confirm_button">Sauter cette mise à jour</string>
+    <string name="update_skip_cancel_button">Rejeter</string>
+    <string name="saved_settings">Configuration sauvegardée dans</string>
+    <string name="saved_settings_loading">Importation, veuillez patienter..</string>
+    <string name="saved_settings_error">Erreur lors de la copie d\'un fichier !</string>
+    <string name="default_groups_title">Paramètres de groupe par défaut</string>
+    <string name="default_groups_info">Groupes actuels par défaut:\\n         \\n%1$s\\n   Vous pouvez les modifier en éditant un groupe en mode édition.                    Que voulez-vous faire maintenant ?</string>
+    <string name="default_groups_reset_groups">Réinitialiser tous les groupes et les tris par défaut</string>
+    <string name="default_groups_resort_only">Déplacer tout vers le groupe par défaut</string>
+    <string name="default_groups_cancel">Revenir en arrière, ne rien faire</string>
+    <string name="default_groups_reset_groups_toast_main">Réinitialiser les groupes</string>
+    <string name="default_groups_reset_groups_toast_bold">entièrement !</string>
+    <string name="default_groups_resort_only_toast_main">Les applications ont été déplacées vers</string>
+    <string name="default_groups_resort_only_toast_bold">les groupes par défaut que vous avez sélectionnés</string>
+    <string name="toast_cant_unset_group">Définir un autre groupe par défaut pour désactiver celui-ci</string>
+    <string name="clear_icons_title">Paramètres par défaut des icônes</string>
+    <string name="clear_icons_info">Lightning Launcher met en cache les icônes et les bannières des applications pour un chargement plus rapide.</string>
+    <string name="clear_icons_info_quest">Lightning Launcher télécharge les icônes des applications et jeux Quest sur Internet.
+        \En vidant le cache des icônes, vous les retéléchargez également.</string>
+    <string name="clear_icons_info_custom">Vous pouvez définir des icônes personnalisées pour les applications en cliquant sur l\'icône dans la fenêtre d\'information de l\'application.
+        \Si vous le souhaitez, vous pouvez également les réinitialiser.</string>
+    <string name="clear_icons_clear_cache">Effacer le cache des icônes</string>
+    <string name="clear_icons_clear_all">Icônes personnalisées claires</string>
+    <string name="clear_icons_cancel">Revenir en arrière, ne rien faire</string>
+    <string name="toast_cleared_icon_cache">Le cache des icônes a été vidé</string>
+    <string name="toast_cleared_icon_all">Toutes les icônes ont été remises à leur valeur par défaut</string>
+    <string name="tip_info_website">À propos de l\'ajout de sites web</string>
+    <string name="tip_uninstall">Désinstaller / Supprimer</string>
+    <string name="tip_info">Informations sur l\'application Android</string>
+    <string name="tip_charts">Voir les graphiques de temps de jeu\Nin Quest Game Tuner</string>
+    <string name="tip_save_settings">Sauvegarde de tous les paramètres et groupements</string>
+    <string name="tip_load_settings">Restaurer tous les paramètres et regroupements</string>
+    <string name="tip_hide">Masquer cette application</string>
+    <string name="tip_show">Désactiver cette application</string>
+    <string name="moved_hidden">Déplacé vers</string>
+    <string name="moved_hidden_bold">Groupe caché</string>
+    <string name="moved_shown">Déplacé vers</string>
+    <string name="addons_main_vr">Raccourcis</string>
+    <string name="addons_main_tv">Options de raccourci</string>
+    <string name="addons_tv_info">Malheureusement, Android TV limite la fonctionnalité des services d\'accessibilité et des lanceurs tiers.</string>
+    <string name="addons_exit">Retourner aux paramètres</string>
+    <string name="addons_androidtv">Gestionnaire du lanceur Android TV</string>
+    <string name="addons_androidtv_desc">Installez une application tierce qui peut vous permettre de changer la maison par défaut sur Android TV.
+    \nCeci nécessite l\'activation du débogage ADB et peut ne pas fonctionner sur tous les appareils.
+    \n
+    \NSi l\'application ne s\'installe pas ici, recherchez "Android TV Launcher Manager XDA", puis téléchargez et installez-la manuellement (ne fonctionne pas sur Fire TV)</string>
+    <string name="addons_androidtv_alt">Ou… Utilisez simplement le bouton "Précédent" !</string>
+    <string name="addons_androidtv_alt_desc">Si vous utilisez le bouton Retour de votre télécommande au lieu du bouton Accueil, vous reviendrez toujours à Lightning Launcher.
+    \n
+    \Si vous appuyez sur le bouton Retour une fois que vous avez accédé au lanceur, vous basculerez simplement en mode édition, ce qui vous évitera de revenir accidentellement au lanceur par défaut.</string>
+    <string name="addons_preamble">Redirige vers le Lighting Launcher lors du survol d\'une icône du dock.
+        \Chaque redirection doit être installée individuellement, puis activée.</string>
+    <string name="addons_preamble_dock">Vous pouvez ajouter Lighting Launcher directement à votre dock !</string>
+    <string name="addons_dock_button">Comment ajouter Lightning Launcher au Quest Dock ?</string>
+    <string name="addons_dock_title">Ajouter LL à la station d\'accueil</string>
+    <string name="addons_dock_section_1_title">Supprimer une icône existante</string>
+    <string name="addons_dock_section_1_content">1. Fermez toutes les autres applications 2D et VR.
+        \n2. Choisissez une icône à supprimer. (Appareil photo ou Navigateur)
+        \n3. Cliquer et maintenir l\'icône.
+        \n4. Faites-la glisser vers le bas jusqu\'à ce qu\'elle indique "Unpin", puis relâchez-la.</string>
+    <string name="addons_dock_section_1_below">Feed, Store et People ne peuvent pas être supprimés.</string>
+    <string name="addons_dock_section_2_title">Ajouter l\'icône de Lightning Launcher\</string>
+    <string name="addons_dock_section_2_content">1. Trouvez Lightning Launcher dans les applications récentes.
+        \N- (côté droit du dock)
+        \n2. Faire glisser Lightning Launcher sur le côté gauche.
+        \n3. Relâcher pour l\'épingler au dock.</string>
+    <string name="addons_dock_section_2_below">Vous ne pouvez pas avoir plus de cinq applications épinglées.</string>
+    <string name="addons_add">Ajouter une icône de dock</string>
+    <string name="addons_redirect">Icônes de redirection intégrées</string>
+    <string name="addons_explore">Redirection des flux</string>
+    <string name="addons_explore_desc">Installez puis activez l\'ouverture du Lightning Launcher lorsque vous appuyez sur le bouton Horizon Feed sur le dock.</string>
+    <string name="addons_library">Redirection de la bibliothèque</string>
+    <string name="addons_library_desc">Installez puis activez pour ouvrir Lightning Launcher lorsque vous survolez le bouton App Library sur le dock.</string>
+    <string name="addons_store">Redirection des magasins</string>
+    <string name="addons_store_desc">Installez puis activez pour ouvrir Lightning Launcher lorsque vous survolez le bouton Store sur le dock.</string>
+    <string name="addons_people">Redirection des personnes</string>
+    <string name="addons_people_desc">Installez puis activez pour ouvrir Lightning Launcher lorsque vous survolez le bouton Personnes sur le dock.</string>
+    <string name="addons_dock_suggest_title">Raccourcis pour l\'interface du Dock</string>
+    <string name="addons_dock_suggest_0">Le Dock est une barre avec l\'heure et une rangée d\'icônes d\'applications, toujours présente sous les fenêtres 2D.</string>
+    <string name="addons_dock_suggest_1">Le Dock fait partie de l\'interface Quest depuis le début, mais il est remplacé par le Navigateur.</string>
+    <string name="addons_dock_goto_button">J\'ai le Dock</string>
+    <string name="addons_navigator_suggest_title">Raccourcis pour l\'interface du Navigateur</string>
+    <string name="addons_navigator_suggest_0">Le Navigateur est une superposition spéciale qui s\'ouvre devant vos fenêtres 2D et vous permet de lancer des applications officielles.</string>
+    <string name="addons_navigator_suggest_1">Meta déploie cette nouvelle interface sur certains appareils Quest.</string>
+    <string name="addons_navigator_suggest_2">Si vous avez le Navigator, <b>vous n\'aurez pas de Dock.</b></string>
+    <string name="addons_navigator_goto_button">J\'ai le Navigateur</string>
+    <string name="addons_navigator_title">Ouvrir Lightning Launcher avec le bouton Navigateur</string>
+    <string name="addons_navigator_preamble">Vous devez installer l\'application de service, puis l\'activer.</string>
+    <string name="addons_navigator">Service de redirection du bouton Navigateur</string>
+    <string name="addons_navigator_desc">Installez-la, puis activez-la pour ouvrir Lightning Launcher en appuyant sur le bouton <b>Meta / Navigateur</b>.</string>
+    <string name="addons_navigator_postamble">Vous pourrez toujours ouvrir le Navigateur en appuyant à nouveau sur le bouton, une fois Lightning Launcher ouvert.</string>
+    <string name="addons_install">Installer</string>
+    <string name="addons_update">Mise à jour</string>
+    <string name="addons_activate">Activer</string>
+    <string name="addons_open">Lancement</string>
+    <string name="addons_deactivate">Désactiver</string>
+    <string name="addons_uninstall">Désinstaller</string>
+    <string name="installing">Installer..</string>
+    <string name="installed_successfully">Installation réussie</string>
+    <string name="tuner_info_desc">Meta limite les performances des applications.
+        Quest Game Tuner s\'affranchit de ces limites et vous permet de tirer le meilleur parti du matériel que vous possédez déjà.
+        Vous pouvez également capturer de meilleures vidéos, bloquer les publicités, éteindre automatiquement votre ordinateur, et bien plus encore.
+        \n
+        \Quest Game Tuner est le résultat de centaines d\'heures de développement, de recherche et de test par le même développeur qui a créé Lightning Launcher.</string>
+    <string name="tuner_info_desc_mqs_n">bQuest Game Tuner/b vous permet de tirer le meilleur parti du matériel que vous possédez déjà grâce à des profils de performance par application et à de nombreuses fonctions supplémentaires.                bQuest Game Tuner/b active certaines fonctions qui sont accessibles dans Lightning Launcher.    </string>
+
+    <string name="tuner_info_get">Obtenez Quest Game Tuner sur itch.io !</string>
+    <string name="apk_installer_tip">Sélectionnez un fichier APK à installer</string>
+    <string name="settings_workaround">Cliquez sur Ouvrir dans la fenêtre d’informations pour ouvrir les paramètres Android.</string>
+<string name="shortcuts_open_this_variant">Raccourcis pour ouvrir cette variante de Lightning Launcher</string>
+    <string name="shortcuts_open_this_variant_details">Si vous désactivez cette option, les services de raccourcis tenteront d\'ouvrir votre autre installation de Lighning Launcher.</string>
+    <string name="manage_variants">Gérer les variantes installées et transférer les paramètres</string>
+    <string name="customize_top_bar">Personnaliser la barre d\'outils</string>
+    <string name="quest_settings">Paramètres de la quête</string>
+    <string name="quest_people">Les personnes</string>
+    <string name="quest_chats">Chats</string>
+    <string name="quest_files">Dossiers de la quête</string>
+    <string name="quest_events">Evénements</string>
+    <string name="quest_camera">Appareil photo</string>
+    <string name="util_apk_installer">Installateur APK</string>
+    <string name="util_tv_smart_home">Maison intelligente</string>
+    <string name="launcher_settings">Paramètres du lanceur</string>
+    <string name="android_settings">Paramètres Android</string>
+    <string name="quest_browser">Navigateur Quest</string>
+    <string name="variant_sideload">LL : Version Sideloadée</string>
+    <string name="variant_metastore">LL : Version Quest Store</string>
+    <string name="variant_playstore">LL : Version Google Play</string>
+    <string name="transfer_to_variant">Transférer les paramètres du lanceur vers cette variante</string>
+    <string name="variant_metastore_details">Cette version apparaîtra dans la bibliothèque d\'applications natives de votre Quest\, mais il lui manque quelques fonctions spéciales.</string>
+    <string name="variant_playstore_details">Cette version peut être installée et mise à jour sur les appareils Google TV via Google Play.</string>
+    <string name="variant_sideload_details">Cette version a été installée à partir d\'un APK ou de SideQuest. Il se peut qu\'elle n\'apparaisse que sous la rubrique \"Unofficial Sources.\".</string>
+    <string name="manage_variants_details">Vous avez installé plusieurs variantes de Lightning Launcher. Vous pouvez les gérer à partir de ce menu.</string>
+
+    
+    <string name="transfer_dialog_title">Transférer les paramètres du lanceur</string>
+    <string name="transfer_dialog_details">Tous les paramètres, <u>y compris les groupes et le tri</u>, seront copiés de la source <i>(en haut)</i> vers la destination <i>(en bas)</i>.        
+\n<b>Cette opération ne peut être annulée!</b></string>
+    <string name="transfer_dialog_destination_disclaimer">⚠️ Les réglages actuels de cette variante seront perdus !</string>
+    <string name="transfer_dialog_confirm">⚠️ Paramètres de transfert</string>
+
+    <string name="transfer_issue_generic">Un problème s\'est produit et les paramètres n\'ont pas pu être transférés !</string>
+    <string name="transfer_issue_other_older">Mettez d\'abord à jour la variante cible !</string>
+    <string name="transfer_issue_other_newer">Mettez d\'abord à jour cette variante !</string>
+
+    
+    <string name="default_group_2d">Applications</string>
+    <string name="default_group_vr">Jeux</string>
+    <string name="default_group_media">Médias</string>
+
+    
+    <string name="sort_standard">Tri standard</string>
+    <string name="sort_recently_used">Tri par utilisation récente</string>
+    <string name="sort_recently_installed">Tri par installation récente</string>
+    <string name="sort_recently_used_no_perm">Tri par lancement récent</string>
+    <string name="sort_recently_installed_no_perm">Tri par ajout récent</string>
+    <string name="current">★ Courant</string>
+<string name="shortcuts_promo"><b>Les raccourcis facilitent l\'ouverture du Lightning Launcher,</b> <i>sans</i> avoir à chercher dans les \"sources inconnues\".</string>
+
+<string name="dmqs_0">Comprendre ce que cette application (Lightning Launcher) peut et ne peut pas faire avant de continuer</string>
+
+    <string name="dmqs_can_0">Lancer des applications déjà installées sur votre appareil</string>
+    <string name="dmqs_can_1">Catégoriser et ajuster l\'apparence des applications <i>dans le Lightning Launcher</i></string>
+    <string name="dmqs_can_2">Ajuster la façon dont les applications sont ouvertes <i>à partir du Lightning Launcher</i></string>
+    <string name="dmqs_can_3">Ajouter des raccourcis vers des sites web <i>à Lightning Launcher</i></string>
+
+    <string name="dmqs_cant_0">afficher ou installer des applications que vous n\'avez pas légitimement installées</string>
+    <string name="dmqs_cant_1">Lancer des applications que vous possédez mais qui ne sont pas installées</string>
+    <string name="dmqs_cant_2">Catégoriser ou ajuster tout ce qui se trouve <i>en dehors de l\'application Lightning Launcher</i></string>
+    <string name="dmqs_cant_3">Modifier ou remplacer des éléments du système, <i>tels que la bibliothèque d\'applications intégrée ou le navigateur</i>.</string>
+    <string name="dmqs_can">Le lanceur de foudre <b>peut</b> :</string>
+    <string name="dmqs_cant">Le Lightning Launcher ne peut <b>pas</b> :</string>
+<string name="narrow_window_message">Lightning Launcher est conçu pour les grands écrans.        
+\n
+\nIl fonctionnera sur votre appareil, mais vous risquez de vous sentir un peu à l\'étroit.        
+\n
+\nSi vous utilisez un téléphone, il est préférable d\'utiliser l\'un des nombreux lanceurs dédiés aux téléphones disponibles sur Google Play.</string>
+</resources>

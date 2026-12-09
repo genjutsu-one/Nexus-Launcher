@@ -1,0 +1,16 @@
+*.DS_Store
+*.idea
+*.iml
+*.apk
+*.ap_
+*bin/
+*.class
+*.dex
+*.*/
+!/.github/
+!/.github/**
+new/google-services.json
+*build/
+*gen/
+*release/
+*local.properties
