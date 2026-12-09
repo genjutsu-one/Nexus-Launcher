@@ -8,7 +8,7 @@
     <uses-permission android:name="com.oculus.permission.HAND_TRACKING"/>
 
     <queries>
-        <package android:name="com.threethan.launcher" />
+        <package android:name="com.nexuslauncher.quest" />
     </queries>
     <application
         android:icon="@drawable/icon"

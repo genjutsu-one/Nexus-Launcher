@@ -84,12 +84,12 @@ public class ShortcutAccessibilityService extends AccessibilityService {
         }, LAUNCH_COOLDOWN_MS);
     }
 
-    /** Launches a wrapped instance of Lightning Launcher using the appropriate intent */
+    /** Launches a wrapped instance of Nexus Launcher using the appropriate intent */
     private void doLaunch() {
         Intent launchIntent = new Intent(this, MainActivity.class);
         launchIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
 
-        Log.i("LightningLauncherService", "Opening launcher activity from accessibility event");
+        Log.i("NexusLauncherService", "Opening launcher activity from accessibility event");
         startActivity(launchIntent);
     }
 

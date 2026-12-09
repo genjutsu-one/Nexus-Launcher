@@ -1,5 +1,5 @@
-# Lightning Launcher
-[![Github Release Downloads](https://img.shields.io/github/downloads/threethan/LightningLauncher/total?style=for-the-badge&logo=GitHub&label=GitHub%20Downloads)](https://github.com/threethan/LightningLauncher/releases)
+# Nexus Launcher
+[![Github Release Downloads](https://img.shields.io/github/downloads/genjutsu-one/Nexus-Launcher/total?style=for-the-badge&logo=GitHub&label=GitHub%20Downloads)](https://github.com/genjutsu-one/Nexus-Launcher/releases)
 [![SideQuest Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.sidequestvr.com%2Fv2%2Fapps%2F21783&query=downloads&style=for-the-badge&logo=SideQuest&label=SideQuest%20Downloads&color=%23bd5ba7)](https://sidequestvr.com/app/21783)
 
 A lightning-fast app launcher designed for big screens. Fully compatible with Meta Quest & Android TV.
@@ -12,7 +12,7 @@ A lightning-fast app launcher designed for big screens. Fully compatible with Me
 <td>
 <h2>Unlock the Full Power of Your Quest.</h2><div class="button_row">
 
- Quest Game Tuner is a tool I made to help you get the most out of your Meta Quest headset. It can automatically adjust resolution, framerate, and more for every game you have installed. It works great with Lightning Launcher, and lets you auto-open it on boot or game close.
+ Quest Game Tuner is a tool I made to help you get the most out of your Meta Quest headset. It can automatically adjust resolution, framerate, and more for every game you have installed. It works great with Nexus Launcher, and lets you auto-open it on boot or game close.
 
 **[Get Quest Game Tuner at on itch.io](https://threethan.itch.io/quest-game-tuner)**
 </td>
@@ -30,7 +30,7 @@ A lightning-fast app launcher designed for big screens. Fully compatible with Me
 </table>
 
 # Sort, Search, and Launch Anything
-Lightning Launcher is a launcher designed for Oculus Quest that supports both official and sideloaded apps and games.
+Nexus Launcher is a launcher designed for Oculus Quest that supports both official and sideloaded apps and games.
 
 It has been built with a focus on speed, flexiblity, and convenience.
 
@@ -40,9 +40,9 @@ It can run on any Android device, but has been tailored for the lastest updates 
 ![Screenshot2](https://github.com/user-attachments/assets/4804027e-ac74-41aa-b6e4-fab3de65da74)
 
 # Setup Guide
-**[Get Lightning Launcher on SideQuest](https://sidequestvr.com/app/21783)**, or:
-1. Download Lightning Launcher from [releases](https://github.com/threethan/LightningLauncher/releases/latest).
-2. Install the Lightning Launcher apk to your Quest. If you don't know how, you can follow [this guide](https://web.archive.org/web/20240512232356/https://innovate.it.miami.edu/_assets/pdf/tutorial-for-installing-app.pdf).
+**[Get Nexus Launcher on SideQuest](https://sidequestvr.com/app/21783)**, or:
+1. Download Nexus Launcher from [releases](https://github.com/genjutsu-one/Nexus-Launcher/releases/latest).
+2. Install the Nexus Launcher apk to your Quest. If you don't know how, you can follow [this guide](https://web.archive.org/web/20240512232356/https://innovate.it.miami.edu/_assets/pdf/tutorial-for-installing-app.pdf).
 3. *(Recommended)* Set up a shortcut option in `Settings -> Shortcut Settings`
 
 # Features
@@ -84,15 +84,15 @@ It can run on any Android device, but has been tailored for the lastest updates 
 - Playtime will be shown when hovering over an app banner
 
 ### 🔗 **Shortcuts** _(Quest)_
-- Configure in `Settings -> Shortcut Settings` to open Lightning Launcher when you hover certain icons on the dock
-- You can also add Lightning Launcher directly to the dock on most Quest versions
+- Configure in `Settings -> Shortcut Settings` to open Nexus Launcher when you hover certain icons on the dock
+- You can also add Nexus Launcher directly to the dock on most Quest versions
 
 ### 🏅 **Quest Game Tuner integration** _(Quest)_
 - If you have Quest Game Tuner installed, you can tune games straight from the launcher
 - If you also have playtime tracking on, you can view detailed playtime charts 
 
 ## Relevant Projects
-[Quest Game Tuner](https://github.com/threethan/Quest-Game-Tuner) provides access to graphics settings and more on Meta Quest, integrates with LL. *(Paid)*
+[Quest Game Tuner](https://github.com/threethan/Quest-Game-Tuner) provides access to graphics settings and more on Meta Quest, and integrates with Nexus Launcher. *(Paid)*
 
 [QuestAudioPatcher](https://github.com/threethan/QuestAudioPatcher) patches native apps to support background audio on Quest 2. 
 

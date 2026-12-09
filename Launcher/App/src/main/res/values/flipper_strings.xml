@@ -6,7 +6,7 @@
 
     <string name="flipper_page_1_title" translatable="false">Updates &amp; Changes</string>
     <string name="flipper_page_1_desc" translatable="false">View the full change log and update history on GitHub.</string>
-    <string name="flipper_page_1_link" translatable="false">https://github.com/threethan/LightningLauncher/releases</string>
+    <string name="flipper_page_1_link" translatable="false">https://github.com/genjutsu-one/Nexus-Launcher/releases</string>
 
     <string name="flipper_page_tuner_title" translatable="false">Get Quest Game Tuner</string>
     <string name="flipper_page_tuner_desc" translatable="false">Support development &amp; unlock the full power of your quest by tuning resolution, FPS and more.</string>

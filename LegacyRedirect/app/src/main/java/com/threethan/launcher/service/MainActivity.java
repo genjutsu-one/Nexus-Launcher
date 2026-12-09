@@ -6,7 +6,7 @@ import android.os.Bundle;
 
 public class MainActivity extends Activity {
     private void launch() {
-        Intent launchIntent = getPackageManager().getLaunchIntentForPackage("com.threethan.launcher");
+        Intent launchIntent = getPackageManager().getLaunchIntentForPackage("com.nexuslauncher.quest");
         if (launchIntent != null) launchIt(launchIntent);
     }
     private void launchIt(Intent launchIntent) {

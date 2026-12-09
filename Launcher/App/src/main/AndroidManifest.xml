@@ -64,7 +64,7 @@
 
         <!-- Main activity -->
         <activity
-            android:name="com.threethan.LightningLauncher"
+            android:name="com.threethan.NexusLauncher"
             android:configChanges="density|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|uiMode"
             android:windowSoftInputMode="adjustNothing"
             android:resizeableActivity="true"

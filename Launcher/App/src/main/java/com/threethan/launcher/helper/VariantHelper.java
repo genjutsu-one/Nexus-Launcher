@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public abstract class VariantHelper {
-    public static final String VARIANT_SIDELOAD = "com.threethan.launcher";
+    public static final String VARIANT_SIDELOAD = "com.nexuslauncher.quest";
     public static final String VARIANT_METASTORE = "com.threethan.launcher.metastore";
     public static final String VARIANT_PLAYSTORE = "com.threethan.launcher.playstore";
     public static final String SOURCE_EXTRA = "source_package";

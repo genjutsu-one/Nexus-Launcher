@@ -1,15 +1,15 @@
-## Lightning Launcher
-Lightning Launcher does not collect **any** data on its users.
+## Nexus Launcher
+Nexus Launcher does not collect **any** data on its users.
 
 **Online connectivity is used for the following purposes only:**
 - Downloading public content from GitHub
 - Downloading public images and metadata from the Meta Horizon Store
 - Downloading favicons for downloaded websites from Google or the site itself
 
-If enabled, playtime statistics are retrieve from built-in Android usage stats, and are never stored by Lightning Launcher.
+If enabled, playtime statistics are retrieve from built-in Android usage stats, and are never stored by Nexus Launcher.
 
 ## Automatic Crash Reports
-Some versions of Lightning Launcher use Crashlytics, a crash reporting tool provided by Firebase, a business division of Google Inc., 
+Some versions of Nexus Launcher use Crashlytics, a crash reporting tool provided by Firebase, a business division of Google Inc., 
 to send the developer information about bugs and crashes if and when they occur. 
 _Crashlytics is NOT included in binaries downloaded from SideQuest or GitHub._
 
