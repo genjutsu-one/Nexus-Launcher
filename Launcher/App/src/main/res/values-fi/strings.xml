@@ -1,14 +1,14 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="app_variant_unavailable">Tämä ominaisuus ei ole käytettävissä %s:ssä.  <i>Lisätietoja saat Lightning Launcherista GitHubissa.</i></string>
+<resources><string name="app_variant_unavailable">Tämä ominaisuus ei ole käytettävissä %s:ssä.  <i>Lisätietoja saat Nexus Launcherista GitHubissa.</i></string>
     <string name="add_group">Lisää ryhmä</string>
     <string name="apps_hidden">- Piilotettu</string>
     <string name="migrated">Vanhat asetukset on siirretty</string>
     <string name="force_untranslated">Käytä englannin kieltä</string>
-    <string name="force_untranslated_tip">Pakota Lightning Launcher olemaan englanniksi.\\n(Älä käännä kielellesi.)</string>
+    <string name="force_untranslated_tip">Pakota Nexus Launcher olemaan englanniksi.\\n(Älä käännä kielellesi.)</string>
     <string name="edit_mode">Muokkaustila</string>
     <string name="edit_mode_tip">Vaihda ryhmiä, lisää verkkosivustoja ja paljon muuta.</string>
     <string name="new_multitasking">Sulje Launcher-ikkuna sovellusten avaamisen jälkeen</string>
-    <string name="new_multitasking_tip">Jos Lightning Launcher on käytössä, se sulkeutuu, kun avaat sovelluksen.</string>
+    <string name="new_multitasking_tip">Jos Nexus Launcher on käytössä, se sulkeutuu, kun avaat sovelluksen.</string>
     <string name="allow_chain_launch">Käytä Quest Native Launchingia</string>
     <string name="allow_chain_launch_tip">Käynnistää sovellukset menetelmällä, joka on samanlainen kuin Quest\:n oletuskäynnistin.
         \nTämän pois päältä kytkeminen muuttaa ikkunoiden järjestämistä ja voi aiheuttaa ongelmia.</string>
@@ -29,10 +29,10 @@
     <string name="default_group">Käytä ryhmää oletusarvona uusille:</string>
     <string name="app_name_icon">Alla sovelluksen kuvakkeet</string>
     <string name="app_name_wide">Sovelluksen alla olevat bannerit</string>
-    <string name="settings_main">Lightning Launcher</string>
+    <string name="settings_main">Nexus Launcher</string>
     <string name="settings_addons_attract">Shortcuts</string>
     <string name="settings_addons">Shortcuts</string>
-    <string name="settings_addons_tip">Lightning Launcherin käyttö helpottuu.</string>
+    <string name="settings_addons_tip">Nexus Launcherin käyttö helpottuu.</string>
     <string name="settings_update">Lataa ja asenna uusin päivitys</string>
     <string name="settings_enable_updates">Ilmoita minulle uusista päivityksistä</string>
     <string name="settings_enable_updates_tip">Näytä ilmoitukset uusista päivityksistä napsauttamalla tätä.
@@ -73,13 +73,13 @@
     <string name="show_playtimes_desc">Näytä peliaika sovelluksen bannereissa.
     \n\nTarvitaan käyttötietojen käyttöoikeus</string>
     <string name="open_usage">Käyttötietojen käyttö</string>
-    <string name="open_usage_desc">Avaa asetussivu, jossa voit ottaa käyttöön tai poistaa käytöstä sen, että sovellukset, kuten Lighting Launcher, voivat tarkastella peliaika- ja käyttötietoja.</string>
-    <string name="close_fully">Täysin lähellä Lightning Launcher</string>
-    <string name="close_fully_desc">Sulkee Lightning Launcherin kokonaan.  (Sen jälkeen voit avata sen uudelleen)
+    <string name="open_usage_desc">Avaa asetussivu, jossa voit ottaa käyttöön tai poistaa käytöstä sen, että sovellukset, kuten Nexus Launcher, voivat tarkastella peliaika- ja käyttötietoja.</string>
+    <string name="close_fully">Täysin lähellä Nexus Launcher</string>
+    <string name="close_fully_desc">Sulkee Nexus Launcherin kokonaan.  (Sen jälkeen voit avata sen uudelleen)
         \n\nTämän avulla voit etsiä vikoja ilman uudelleenkäynnistystä.</string>
     <string name="playtime_charts_warn">Asenna Quest Game Tuner nähdäksesi peliaikataulukot</string>
     <string name="request_playtime_title">Käyttötietojen käyttöoikeus vaaditaan</string>
-    <string name="request_playtime_msg">Näet peliaikasi Lighting Launcherissa,
+    <string name="request_playtime_msg">Näet peliaikasi Nexus Launcherissa,
         \ny sinun on annettava sille pääsy sovelluksen käyttötietoihin.
         \n
         \nJos myös Quest Game Tuner on asennettu, peliaikaa napsauttamalla voit avata päivittäisen tai kuukausittaisen kaavion.
@@ -105,7 +105,7 @@
         \nSäätöpainike piilotetaan myös silloin, kun se ei ole muokkaustilassa.\n
         \nAvaa sen sijaan asetukset painamalla takaisin-painiketta.</string>
     <string name="custom_window_size_message">Mukautetut ikkunakoot eivät toimi oikein kaikissa sovelluksissa.  Jos sovellus ei avaudu mukautetulla koolla,  palauta tämä asetus asetukseksi Sovelluksen oma ikkuna.</string>
-    <string name="download_browser_message">Parhaan käyttökokemuksen saamiseksi sinun on asennettava Lightning Browser, jotta voit avata verkkosivustoja Lightning Launcherissa.\n
+    <string name="download_browser_message">Parhaan käyttökokemuksen saamiseksi sinun on asennettava Lightning Browser, jotta voit avata verkkosivustoja Nexus Launcherissa.\n
         \n(Vaihtoehtoisesti voit yrittää vaihtaa selaimen Asetukset -&gt; Lisäasetukset)</string>
     <string name="change_browser_message">Valittu oletusselain ei ole käytettävissä.
 \n        
@@ -113,7 +113,7 @@
     <string name="update_browser_message">Parhaan käyttökokemuksen saat päivittämällä Lightning Browserin.</string>
     <string name="download_browser_toast_main">Avaa verkkosivusto uudelleen</string>
     <string name="download_browser_toast_bold">asennuksen päätyttyä</string>
-    <string name="website_title">Lightning Launcherin verkkosivustot</string>
+    <string name="website_title">Nexus Launcherin verkkosivustot</string>
     <string name="website_subtitle1">Helppo pääsy verkkosivustoihin ja verkkosovelluksiin</string>
     <string name="website_info1">Verkkosivustot näkyvät sovelluksina käynnistysohjelmassa.\n
         \nVoit myös etsiä verkosta hakupalkista.</string>
@@ -129,8 +129,8 @@
     <string name="add_website_audio_info">Lisätyt verkkosivustot voivat toistaa taustaääntä</string>
     <string name="add_website_group">Lisää %s:ään</string>
     <string name="service_title">Oikotiet Palvelut</string>
-    <string name="service_info_section_1_title">Helppo pääsy Lightning Launcheriin</string>
-    <string name="addon_dock_infoline">Kun otat pikakuvakepalvelun käyttöön, Lightning Launcher avautuu, kun viet hiiren hiiren valitsemasi kuvakkeen päälle telakalla.</string>
+    <string name="service_info_section_1_title">Helppo pääsy Nexus Launcheriin</string>
+    <string name="addon_dock_infoline">Kun otat pikakuvakepalvelun käyttöön, Nexus Launcher avautuu, kun viet hiiren hiiren valitsemasi kuvakkeen päälle telakalla.</string>
     <string name="service_info_section_2_title">Ota pikakuvakepalvelu käyttöön</string>
     <string name="service_info_section_2_content">1. Avaa Android\:n saavutettavuusasetukset alla olevalla painikkeella.
         \n2. Valitse palvelu, jonka haluat ottaa käyttöön.
@@ -160,7 +160,7 @@
     <string name="browser_quest">Avaa Quest-selaimen välilehti</string>
     <string name="browser_quest_shortcut">Avaa Quest-selaimen verkkosovelluksena</string>
     <string name="browser_system">Yritä avata järjestelmän oletusasetuksissa</string>
-    <string name="browser_default_tip">Valitse sovellus, joka avaa Lightning Launcheriin lisäämäsi verkkosivustot.</string>
+    <string name="browser_default_tip">Valitse sovellus, joka avaa Nexus Launcheriin lisäämäsi verkkosivustot.</string>
     <string name="new_label_duration_setting">Osoita ►Sovellukset:</string>
     <string name="new_label_duration_tip">Näytä tilapäinen \ \ ► ilmaisin äskettäin lisätyissä sovelluksissa ja siirrä ne vakiolajittelun etualalle.</string>
     <string name="new_label_duration_zero">Älä näytä</string>
@@ -194,7 +194,7 @@
     <string name="update_skip_title">Ohita päivitys versioon %1$s?</string>
     <string name="update_skip_content">Päivitykset ovat erittäin suositeltavia, ja ne voivat sisältää tärkeitä korjauksia.
         \n
-        \nJos vältät tätä päivitystä ongelman vuoksi, ilmoita siitä osoitteessa github.com/threethan/LightningLauncher
+        \nJos vältät tätä päivitystä ongelman vuoksi, ilmoita siitä osoitteessa github.com/genjutsu-one/Nexus-Launcher
         \n
         \nValinnastasi riippumatta voit päivittää myöhemmin asetuksista.</string>
     <string name="update_skip_all_button">Ohita tämä &amp; tulevat päivitykset</string>
@@ -218,8 +218,8 @@
     <string name="default_groups_resort_only_toast_bold">valitut oletusryhmät</string>
     <string name="toast_cant_unset_group">Aseta toinen ryhmä oletusarvoksi tämän ryhmän poistamiseksi käytöstä</string>
     <string name="clear_icons_title">Kuvakkeen oletusasetukset</string>
-    <string name="clear_icons_info">Lightning Launcher tallentaa sovellusten kuvakkeet ja bannerit välimuistiin latautumisen nopeuttamiseksi.</string>
-    <string name="clear_icons_info_quest">Lightning Launcher lataa Quest-sovellusten ja -pelien kuvakkeet internetistä.
+    <string name="clear_icons_info">Nexus Launcher tallentaa sovellusten kuvakkeet ja bannerit välimuistiin latautumisen nopeuttamiseksi.</string>
+    <string name="clear_icons_info_quest">Nexus Launcher lataa Quest-sovellusten ja -pelien kuvakkeet internetistä.
         \nTyhjentämällä kuvakkeiden välimuistin lataat myös nämä uudelleen.</string>
     <string name="clear_icons_info_custom">Voit asettaa sovelluksille mukautettuja kuvakkeita napsauttamalla kuvaketta sovelluksen ponnahdusikkunassa.
         \nVoit halutessasi myös nollata nämä.</string>
@@ -249,13 +249,13 @@
     \n
     \nJos se ei asennu tämän kautta, etsi "Android TV Launcher Manager XDA" ja lataa ja asenna se manuaalisesti (ei toimi Fire TV:ssä)</string>
     <string name="addons_androidtv_alt">Tai… Käytä vain Takaisin-painiketta!</string>
-    <string name="addons_androidtv_alt_desc">Jos käytät kaukosäätimen takaisin-painiketta kotipainikkeen sijasta, pääset aina takaisin Lightning Launcheriin.
+    <string name="addons_androidtv_alt_desc">Jos käytät kaukosäätimen takaisin-painiketta kotipainikkeen sijasta, pääset aina takaisin Nexus Launcheriin.
     \n
     \n Kun painat takaisin, kun olet päässyt launcheriin, vaihdat vain muokkaustilan, jolloin et pääse vahingossa palaamaan oletuslauncheriin.</string>
-    <string name="addons_preamble">Uudelleenohjaus avaa Lighting Launcherin, kun telakkakuvaketta siirretään.
+    <string name="addons_preamble">Uudelleenohjaus avaa Nexus Launcherin, kun telakkakuvaketta siirretään.
         \nJokainen uudelleenohjaus on asennettava erikseen ja aktivoitava.</string>
-    <string name="addons_preamble_dock">Voit lisätä Lighting Launcherin suoraan telakkaan!</string>
-    <string name="addons_dock_button">Lightning Launcherin lisääminen Quest Dock -telakkaan</string>
+    <string name="addons_preamble_dock">Voit lisätä Nexus Launcherin suoraan telakkaan!</string>
+    <string name="addons_dock_button">Nexus Launcherin lisääminen Quest Dock -telakkaan</string>
     <string name="addons_dock_title">LL:n lisääminen telakkaan</string>
     <string name="addons_dock_section_1_title">Olemassa olevan kuvakkeen poistaminen</string>
     <string name="addons_dock_section_1_content">1. Sulje kaikki muut 2D- ja VR-sovellukset.
@@ -263,22 +263,22 @@
         \n3. Napsauta kuvaketta ja pidä sitä painettuna.
         \n4. Vedä sitä alaspäin, kunnes siinä lukee \'Poista\', ja vapauta sitten.</string>
     <string name="addons_dock_section_1_below">Feed-, Store- ja People-toimintoja ei voi poistaa.</string>
-    <string name="addons_dock_section_2_title">Lisää Lightning Launcher\:n kuvake</string>
-    <string name="addons_dock_section_2_content">1. Etsi Lightning Launcher viimeisimmistä sovelluksista.
+    <string name="addons_dock_section_2_title">Lisää Nexus Launcher\:n kuvake</string>
+    <string name="addons_dock_section_2_content">1. Etsi Nexus Launcher viimeisimmistä sovelluksista.
         \n\t\t(Telakan oikealla puolella)
-        \n2. Vedä Lightning Launcher vasemmalle puolelle.
+        \n2. Vedä Nexus Launcher vasemmalle puolelle.
         \n3. Vapauta se kiinnittämällä se telakkaan.</string>
     <string name="addons_dock_section_2_below">Sinulla voi olla enintään viisi sovellusta kiinnitettynä.</string>
     <string name="addons_add">Lisää telakkakuvake</string>
     <string name="addons_redirect">Uudelleenohjaus Sisäänrakennetut kuvakkeet</string>
     <string name="addons_explore">Syötteen uudelleenohjaus</string>
-    <string name="addons_explore_desc">Asenna ja aktivoi sitten Lightning Launcher, kun painat telakan Horizon Feed -painiketta.</string>
+    <string name="addons_explore_desc">Asenna ja aktivoi sitten Nexus Launcher, kun painat telakan Horizon Feed -painiketta.</string>
     <string name="addons_library">Kirjaston uudelleenohjaus</string>
-    <string name="addons_library_desc">Asenna ja aktivoi sitten Lightning Launcher, kun viet App Library -painikkeen telakalle.</string>
+    <string name="addons_library_desc">Asenna ja aktivoi sitten Nexus Launcher, kun viet App Library -painikkeen telakalle.</string>
     <string name="addons_store">Kaupan uudelleenohjaus</string>
-    <string name="addons_store_desc">Asenna ja aktivoi sitten Lightning Launcher, kun viet Store-painikkeen telakalle.</string>
+    <string name="addons_store_desc">Asenna ja aktivoi sitten Nexus Launcher, kun viet Store-painikkeen telakalle.</string>
     <string name="addons_people">Ihmiset uudelleenohjaus</string>
-    <string name="addons_people_desc">Asenna ja aktivoi sitten Lightning Launcher, kun viet Ihmiset-painiketta telakalle.</string>
+    <string name="addons_people_desc">Asenna ja aktivoi sitten Nexus Launcher, kun viet Ihmiset-painiketta telakalle.</string>
     <string name="addons_dock_suggest_title">Dock-käyttöliittymän pikavalinnat</string>
     <string name="addons_dock_suggest_0">Dock on palkki, jossa on aika ja rivi sovelluskuvakkeita - <b>joka on aina läsnä 2D-ikkunoiden alapuolella</b>.</string>
     <string name="addons_dock_suggest_1">Dock on ollut osa Quest-käyttöliittymää alusta asti, mutta se korvataan Navigatorilla.</string>
@@ -288,11 +288,11 @@
     <string name="addons_navigator_suggest_1">Meta julkaisee tätä uutta käyttöliittymää joihinkin Quest-laitteisiin.</string>
     <string name="addons_navigator_suggest_2">Jos sinulla on Navigator, <b>sinulla ei ole Dockia.</b></string>
     <string name="addons_navigator_goto_button">Minulla on Navigator</string>
-    <string name="addons_navigator_title">Avaa Lightning Launcher Navigator-painikkeella</string>
+    <string name="addons_navigator_title">Avaa Nexus Launcher Navigator-painikkeella</string>
     <string name="addons_navigator_preamble">Sinun on asennettava palvelusovellus ja <b>aktivoitava se.</b></string>
     <string name="addons_navigator">Navigator-painikkeen uudelleenohjauspalvelu</string>
-    <string name="addons_navigator_desc">Asenna ja aktivoi, jotta Lightning Launcher avautuu, kun painat <b>Meta / Navigator</b>-painiketta.</string>
-    <string name="addons_navigator_postamble">Voit edelleen avata Navigatorin painamalla painiketta uudelleen - sen jälkeen, kun Lightning Launcher on avattu.</string>
+    <string name="addons_navigator_desc">Asenna ja aktivoi, jotta Nexus Launcher avautuu, kun painat <b>Meta / Navigator</b>-painiketta.</string>
+    <string name="addons_navigator_postamble">Voit edelleen avata Navigatorin painamalla painiketta uudelleen - sen jälkeen, kun Nexus Launcher on avattu.</string>
     <string name="addons_install">Asenna</string>
     <string name="addons_update">Päivitys</string>
     <string name="addons_activate">Aktivoi</string>
@@ -305,15 +305,15 @@
         Quest Game Tuner rikkoo nämä rajoitukset, ja saat kaiken irti jo omistamastasi laitteistosta.
         Voit myös kuvata parempia videoita, estää mainoksia, sammuttaa virran automaattisesti ja paljon muuta.
         \n
-        \nQuest Game Tuner on satojen tuntien kehitystyön, tutkimuksen ja testauksen tulos samalta kehittäjältä, joka teki Lightning Launcherin.</string>
+        \nQuest Game Tuner on satojen tuntien kehitystyön, tutkimuksen ja testauksen tulos samalta kehittäjältä, joka teki Nexus Launcherin.</string>
     <string name="tuner_info_desc_mqs_n"><b>Quest Game Tuner</b> antaa sinulle mahdollisuuden ottaa kaiken irti jo omistamastasi laitteistosta sovelluskohtaisten suorituskykyprofiilien ja lukuisten lisäominaisuuksien avulla.        
 \n        
-\n<b>Quest Game Tuner</b> mahdollistaa joitakin ominaisuuksia, joita voi käyttää Lightning Launcherissa.    </string>
+\n<b>Quest Game Tuner</b> mahdollistaa joitakin ominaisuuksia, joita voi käyttää Nexus Launcherissa.    </string>
 
     <string name="tuner_info_get">Hanki Quest Game Tuner itch.iosta!</string>
     <string name="apk_installer_tip">Valitse asennettava APK-tiedosto</string>
     <string name="settings_workaround">Avaa Android-asetukset napsauttamalla tietoikkunassa Avaa.</string>
-<string name="shortcuts_open_this_variant">Lightning Launcherin tämän muunnelman avaaminen pikanäppäimillä</string>
+<string name="shortcuts_open_this_variant">Nexus Launcherin tämän muunnelman avaaminen pikanäppäimillä</string>
     <string name="shortcuts_open_this_variant_details">Jos kytket tämän pois päältä, pikakuvakepalvelut yrittävät avata toisen Lighning Launcherin asennuksen.</string>
     <string name="manage_variants">Asennettujen varianttien hallinta &amp; asetusten siirto</string>
     <string name="customize_top_bar">Työkalurivin mukauttaminen</string>
@@ -335,7 +335,7 @@
     <string name="variant_metastore_details">Tämä versio näkyy Quest\:n natiivissa sovelluskirjastossa, mutta siitä puuttuu muutama erikoisominaisuus.</string>
     <string name="variant_playstore_details">Tämä versio voidaan asentaa ja päivittää Google Playn kautta Google TV -laitteisiin.</string>
     <string name="variant_sideload_details">Tämä versio asennettiin APK:sta tai SideQuestista. Se voi näkyä vain kohdassa \"Epäviralliset lähteet.\"</string>
-    <string name="manage_variants_details">Sinulla on asennettuna useita Lightning Launcher -versioita. Voit hallita niitä tästä valikosta.</string>
+    <string name="manage_variants_details">Sinulla on asennettuna useita Nexus Launcher -versioita. Voit hallita niitä tästä valikosta.</string>
 
     
     <string name="transfer_dialog_title">Siirrä Launcher-asetukset</string>
@@ -360,22 +360,22 @@
     <string name="sort_recently_used_no_perm">Lajittelu äskettäin käynnistettyjen mukaan</string>
     <string name="sort_recently_installed_no_perm">Lajittelu äskettäin lisättyjen mukaan</string>
     <string name="current">★ Virta</string>
-<string name="shortcuts_promo"><b>Lääkekuvakkeet helpottavat Lightning Launcherin avaamista,</b> <i>ilman</i>, että \'tuntemattomia lähteitä\'\' ei tarvitse tutkia.</string>
+<string name="shortcuts_promo"><b>Lääkekuvakkeet helpottavat Nexus Launcherin avaamista,</b> <i>ilman</i>, että \'tuntemattomia lähteitä\'\' ei tarvitse tutkia.</string>
 
-<string name="dmqs_0">Ymmärrä, mitä tämä sovellus (Lightning Launcher) voi tehdä ja mitä se ei voi tehdä ennen kuin jatkat.</string>
+<string name="dmqs_0">Ymmärrä, mitä tämä sovellus (Nexus Launcher) voi tehdä ja mitä se ei voi tehdä ennen kuin jatkat.</string>
 
     <string name="dmqs_can_0">Käynnistä laitteeseen jo asennetut sovellukset.</string>
-    <string name="dmqs_can_1">Luokittele ja säädä sovellusten ulkoasua <i>Lightning Launcherissa</i>.</string>
-    <string name="dmqs_can_2">Säädä, miten sovellukset avataan <i>Lightning Launcherista</i>.</string>
-    <string name="dmqs_can_3">Lisää pikakuvakkeet verkkosivustoille <i> Lightning Launcheriin</i></string>
+    <string name="dmqs_can_1">Luokittele ja säädä sovellusten ulkoasua <i>Nexus Launcherissa</i>.</string>
+    <string name="dmqs_can_2">Säädä, miten sovellukset avataan <i>Nexus Launcherista</i>.</string>
+    <string name="dmqs_can_3">Lisää pikakuvakkeet verkkosivustoille <i> Nexus Launcheriin</i></string>
 
     <string name="dmqs_cant_0">Näytä tai asenna sovelluksia, joita et ole laillisesti asentanut.</string>
     <string name="dmqs_cant_1">Käynnistä sovellukset, jotka omistat mutta joita et ole asentanut.</string>
-    <string name="dmqs_cant_2">Luokittele tai säädä mitä tahansa <i>Lightning Launcher -sovelluksen ulkopuolella</i>.</string>
+    <string name="dmqs_cant_2">Luokittele tai säädä mitä tahansa <i>Nexus Launcher -sovelluksen ulkopuolella</i>.</string>
     <string name="dmqs_cant_3">Järjestelmän ominaisuuksien, kuten sisäänrakennetun sovelluskirjaston/navigaattorin/i:n, muuttaminen tai korvaaminen.</string>
-    <string name="dmqs_can">Lightning Launcher <b>voi</b>:</string>
-    <string name="dmqs_cant">Lightning Launcher ei voi <b>ei</b>:</string>
-<string name="narrow_window_message">Lightning Launcher on suunniteltu suurille näytöille.        
+    <string name="dmqs_can">Nexus Launcher <b>voi</b>:</string>
+    <string name="dmqs_cant">Nexus Launcher ei voi <b>ei</b>:</string>
+<string name="narrow_window_message">Nexus Launcher on suunniteltu suurille näytöille.        
 \n
 \nSe toimii laitteessasi, mutta saattaa tuntua hieman ahtaalta.        
 \n

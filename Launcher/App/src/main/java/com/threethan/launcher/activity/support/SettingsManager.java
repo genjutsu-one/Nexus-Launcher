@@ -327,7 +327,7 @@ public class SettingsManager extends Settings {
         Map<String, Set<String>> gam = getGroupAppsMap();
 
         if (allApps == null) {
-            Log.w("Lightning Launcher", "Got null app list");
+            Log.w("Nexus Launcher", "Got null app list");
             return new ArrayList<>();
         }
 

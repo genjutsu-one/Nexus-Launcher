@@ -11,17 +11,17 @@ import com.threethan.launchercore.util.LcDialog;
 import java.util.function.Consumer;
 
 public class LauncherUpdater extends AppUpdater {
-    private static final String GIT_REPO_LAUNCHER = "threethan/LightningLauncher";
+    private static final String GIT_REPO_LAUNCHER = "genjutsu-one/Nexus-Launcher";
 
     @Override
     protected String getAppDisplayName() {
-        return "Lightning Launcher";
+        return "Nexus Launcher";
     }
 
     // URL Constants
     @Override
     protected String getAppDownloadName() {
-        return "LightningLauncher"; // Name of apk on github, not including ".apk"
+        return "NexusLauncher"; // Name of apk on GitHub, not including ".apk"
     }
 
     @Override

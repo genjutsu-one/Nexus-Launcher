@@ -116,7 +116,7 @@ public class RemotePackageUpdater {
         Log.v(TAG, "Downloading from url "+remotePackage.url);
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(remotePackage.url));
         request.setDescription("Downloading "+remotePackage); // Notification
-        request.setTitle("Lightning Launcher Auto-Updater");
+        request.setTitle("Nexus Launcher Auto-Updater");
 
         final String apkFileName = remotePackage+remotePackage.latestVersion+".apk";
         final File apkFile = new File(activity.getExternalCacheDir()+"/"+APK_FOLDER, apkFileName);

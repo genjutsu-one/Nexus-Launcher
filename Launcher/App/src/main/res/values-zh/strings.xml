@@ -1,15 +1,15 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="app_variant_unavailable">此功能在 %s 上不可用。  <i>请在 GitHub 上查找 Lightning Launcher 了解更多信息。</i></string>
-    <string name="add_group">此功能在 %s 上不可用。  <i>请在 GitHub 上查找 Lightning Launcher 了解更多信息。</i></string>
+<resources><string name="app_variant_unavailable">此功能在 %s 上不可用。  <i>请在 GitHub 上查找 Nexus Launcher 了解更多信息。</i></string>
+    <string name="add_group">此功能在 %s 上不可用。  <i>请在 GitHub 上查找 Nexus Launcher 了解更多信息。</i></string>
     <string name="apps_hidden">- 隐藏</string>
     <string name="migrated">已导入之前的配置</string>
 
     <string name="force_untranslated">使用英语</string>
-    <string name="force_untranslated_tip">强制 Lightning Launcher 使用英文。\\n（不要翻译成您的语言。）</string>
+    <string name="force_untranslated_tip">强制 Nexus Launcher 使用英文。\\n（不要翻译成您的语言。）</string>
     <string name="edit_mode">编辑模式</string>
     <string name="edit_mode_tip">更改群组、添加网站等等。</string>
-    <string name="new_multitasking">启动其他应用程序时关闭 Lightning Launcher 窗口</string>
-    <string name="new_multitasking_tip">如果启用，Lightning Launcher 将在您从中打开应用程序时自动关闭</string>
+    <string name="new_multitasking">启动其他应用程序时关闭 Nexus Launcher 窗口</string>
+    <string name="new_multitasking_tip">如果启用，Nexus Launcher 将在您从中打开应用程序时自动关闭</string>
 
     <string name="allow_chain_launch">使用 Quest Native 方法启动</string>
     <string name="allow_chain_launch_tip">使用与 Quest 默认启动器类似的方法启动应用程序。
@@ -37,7 +37,7 @@
     <string name="settings_main">设置</string>
     <string name="settings_addons_attract">设置快捷方式</string>
     <string name="settings_addons">快捷方式设置</string>
-    <string name="settings_addons_tip">使 Lightning Launcher 更易于访问。</string>
+    <string name="settings_addons_tip">使 Nexus Launcher 更易于访问。</string>
     <string name="settings_update">下载并安装最新更新</string>
     <string name="settings_enable_updates">通知我新的更新</string>
     <string name="settings_enable_updates_tip">单击可显示新更新的通知。
@@ -63,7 +63,7 @@
 
     <string name="advanced_alpha_preserve">保留细节</string>
     <string name="advanced_alpha_preserve_tip">关闭透视时保留背景细节，开启透视时使用局部半透明效果。</string>
-    <string name="advanced_alpha_tip">当直通摄像头打开时，使 Lightning Launcher 的背景变得半透明。</string>
+    <string name="advanced_alpha_tip">当直通摄像头打开时，使 Nexus Launcher 的背景变得半透明。</string>
     <string name="advanced_alpha_clamp">Quest 3 透视透明模糊</string>
     <string name="advanced_alpha_clamp_tip">允许在真实世界透视模式下模糊背景。<i>限制半透明度。</i></string>
     <string name="advanced_alpha_blocked_message">如果您设置了不同的壁纸，可以在这里调整高级透明度设置。</string>
@@ -82,14 +82,14 @@
     <string name="show_playtimes_desc">启用后，当您将鼠标悬停在游戏横幅上时，您将在游戏中花费的时间。
     \n\n<i>需要访问使用情况数据</i></string>
     <string name="open_usage">管理对使用情况数据的访问</string>
-    <string name="open_usage_desc">打开设置页面，您可以在其中打开或关闭 Lighting Launcher 等应用程序查看您的游戏时间和使用情况数据的功能。</string>
-    <string name="close_fully">完全关闭 Lightning Launcher</string>
-    <string name="close_fully_desc">强制退出 Lightning Launcher。<i>（您可以再次打开它）</i>
+    <string name="open_usage_desc">打开设置页面，您可以在其中打开或关闭 Nexus Launcher 等应用程序查看您的游戏时间和使用情况数据的功能。</string>
+    <string name="close_fully">完全关闭 Nexus Launcher</string>
+    <string name="close_fully_desc">强制退出 Nexus Launcher。<i>（您可以再次打开它）</i>
         \n\n这样您就可以在不重启设备的情况下排除潜在问题</string>
     <string name="playtime_charts_warn">游戏时间图表功能需要 <b>Quest Game Tuner</b></string>
 
     <string name="request_playtime_title">需要使用数据访问</string>
-    <string name="request_playtime_msg">要在 <i>Lighting Launcher</i> 中查看您的游戏时间，
+    <string name="request_playtime_msg">要在 <i>Nexus Launcher</i> 中查看您的游戏时间，
         \n您需要授予其访问应用使用数据的权限。
         \n
         \n<i>如果还安装了 Quest Game Tuner，点击游戏时间将打开每日或每月图表。</i>
@@ -116,7 +116,7 @@
 
     <string name="hidden_groups_message">"关闭该选项将在不进入编辑模式时隐藏顶栏。\n\n        \n不在编辑模式下时，设置按钮也将隐藏。\n\n        \n相反，按下窗口顶部的返回按钮或控制器上的 B 键即可打开设置。\n    "</string>
     <string name="custom_window_size_message">自定义窗口大小并非适用于所有应用。  如果应用无法使用自定义大小打开，  请将此设置恢复为“应用自带窗口”。</string>
-    <string name="download_browser_message">为了获得最佳体验，您必须安装 Lightning Browser 才能在 Lightning Launcher 中打开网站。\n\n（或者您可以尝试在“高级设置”中更改浏览器，但这可能无法按预期工作）</string>
+    <string name="download_browser_message">为了获得最佳体验，您必须安装 Lightning Browser 才能在 Nexus Launcher 中打开网站。\n\n（或者您可以尝试在“高级设置”中更改浏览器，但这可能无法按预期工作）</string>
     <string name="change_browser_message">所选默认浏览器不可用。        i 在 \"设置 \"的 \"高级设置 \"中更改浏览器。</string>
     <string name="update_browser_message">为了获得最佳体验，您必须更新 Lightning Browser.</string>
 
@@ -139,9 +139,9 @@
 
     <string name="service_title">快捷方式服务</string>
 
-    <string name="service_info_section_1_title">轻松访问<b>Lightning Launcher</b></string>
-    <string name="addon_dock_infoline">快速访问 <b>Lightning Launcher</b>
-        \n启用快捷方式服务后，当你悬停在 dock 上指定的图标上时，<b>Lighting Launcher</b> 会自动打开</string>
+    <string name="service_info_section_1_title">轻松访问<b>Nexus Launcher</b></string>
+    <string name="addon_dock_infoline">快速访问 <b>Nexus Launcher</b>
+        \n启用快捷方式服务后，当你悬停在 dock 上指定的图标上时，<b>Nexus Launcher</b> 会自动打开</string>
     <string name="service_info_section_2_title"><b>启用</b>快捷服务</string>
     <string name="service_info_section_2_content">1. 使用该按钮打开 Android 的辅助功能设置\n2. 选择要启用的服务\n3. 在页面顶部打开服务\n4. 在提示中点击 "允许"\n5. 关闭窗口即刻生效</string>
     <string name="service_info_section_3_title">看到<b>受限设置</b>弹出窗口了吗？</string>
@@ -171,7 +171,7 @@
     <string name="browser_quest_shortcut">以 Quest 浏览器网页应用形式打开</string>
     <string name="browser_system">尝试用默认浏览器打开</string>
 
-    <string name="browser_default_tip">选择将打开您添加到 Lightning Launcher 的网站的应用程序。</string>
+    <string name="browser_default_tip">选择将打开您添加到 Nexus Launcher 的网站的应用程序。</string>
     <string name="new_label_duration_setting">指示 ►应用：</string>
     <string name="new_label_duration_tip">在新添加的应用程序上显示临时 \ ► 指示器，并将它们移到标准排序的前面。</string>
     <string name="new_label_duration_zero">不显示</string>
@@ -207,7 +207,7 @@
     <string name="update_failed_content">请确保网络连接良好，稍后再试</string>
 
     <string name="update_skip_title">跳过更新到 %1$s 版本？</string>
-    <string name="update_skip_content">您将不会再收到有关此更新的通知。\n\n        \n请记住，我们强烈建议进行更新，更新可能包括重要的修复。\n\n        \n如果你因该更新导致的问题而回避该更新，请在 github.com/threethan/Lightning Launcher 上报告你的问题。\n\n        \n你可以稍后从设置中更新！</string>
+    <string name="update_skip_content">您将不会再收到有关此更新的通知。\n\n        \n请记住，我们强烈建议进行更新，更新可能包括重要的修复。\n\n        \n如果你因该更新导致的问题而回避该更新，请在 github.com/threethan/Nexus Launcher 上报告你的问题。\n\n        \n你可以稍后从设置中更新！</string>
     <string name="update_skip_all_button">跳过未来的每个更新</string>
     <string name="update_skip_confirm_button">跳过本次更新</string>
     <string name="update_skip_cancel_button">忽略</string>
@@ -229,8 +229,8 @@
     <string name="toast_cant_unset_group">将另一组设置为默认分组以取消此组的默认设置</string>
 
     <string name="clear_icons_title">图标更新/清理设置</string>
-    <string name="clear_icons_info">Lightning Launcher会缓存应用程序的图标和横幅，以加快加载速度。\n\n        \n你可以清除缓存来刷新任何可能已更改的图标。</string>
-    <string name="clear_icons_info_quest">Lightning Launcher 会从互联网上下载官方 Quest Games 和应用程序的图标。\n\n        \n通过清除图标缓存，你还可以重新下载所有这些图标。如果图标疑似丢失了，这将非常有用！</string>
+    <string name="clear_icons_info">Nexus Launcher会缓存应用程序的图标和横幅，以加快加载速度。\n\n        \n你可以清除缓存来刷新任何可能已更改的图标。</string>
+    <string name="clear_icons_info_quest">Nexus Launcher 会从互联网上下载官方 Quest Games 和应用程序的图标。\n\n        \n通过清除图标缓存，你还可以重新下载所有这些图标。如果图标疑似丢失了，这将非常有用！</string>
     <string name="clear_icons_info_custom">你还可以为应用程序设置自定义图标，方法是将它们放在此设备的中，然后在弹出的应用程序信息中点击图标。      如果你愿意，还可以清除所有这些图标。这样做还会清除缓存。</string>
 
     <string name="clear_icons_clear_cache">清除图标缓存</string>
@@ -266,15 +266,15 @@
     <string name="addons_androidtv_desc">安装一个第三方应用程序，它可以让你更改 Android TV 上的默认主页。\n    \n这需要启用 ADB 调试，而且可能无法在每台设备上运行。\n    \n\n    \n如果无法通过此处安装，请查找 "Android TV Launcher Manager XDA"，然后手动下载并安装。</string>
 
     <string name="addons_androidtv_alt">或直接使用返回按钮</string>
-    <string name="addons_androidtv_alt_desc">如果你只使用遥控器上的返回键，而不是主页键，你将始终回到 Lightning Launcher。\n    \n\n    \n进入启动器后再按返回键，只会切换编辑模式，避免意外返回默认启动器。</string>
+    <string name="addons_androidtv_alt_desc">如果你只使用遥控器上的返回键，而不是主页键，你将始终回到 Nexus Launcher。\n    \n\n    \n进入启动器后再按返回键，只会切换编辑模式，避免意外返回默认启动器。</string>
 
     <string name="addons_preamble"><b>您必须手动单独激活每一个。
-        \n当您将目标应用<i>悬停</i>在 Dock 上时，Lighting Launcher 将打开。</b>
+        \n当您将目标应用<i>悬停</i>在 Dock 上时，Nexus Launcher 将打开。</b>
         \n<i>Quest OS 更新时，快捷方式的行为可能会发生不可预测的变化！</i>
     </string>
-    <string name="addons_preamble_dock">您还可以将 Lighting Launcher 直接添加到 Dock。</string>
+    <string name="addons_preamble_dock">您还可以将 Nexus Launcher 直接添加到 Dock。</string>
 
-    <string name="addons_dock_button">如何将 Lightning Launcher 添加到 Dock</string>
+    <string name="addons_dock_button">如何将 Nexus Launcher 添加到 Dock</string>
     <string name="addons_dock_title">将 LL 添加到 Dock</string>
     <string name="addons_dock_section_1_title">删除现有图标</string>
     <string name="addons_dock_section_1_content">1. 关闭所有其他 2D 和 VR 应用。
@@ -283,10 +283,10 @@
 \n4. 向下拖动，直到显示“取消固定”，然后松开。</string>
     <string name="addons_dock_section_1_below"><b>Feed</b>、<b>Store</b> 和 <b>People</b> 无法删除。</string>
 
-    <string name="addons_dock_section_2_title">添加<b>Lightning Launcher</b>的图标</string>
-    <string name="addons_dock_section_2_content">1. 在最近使用的应用中找到 <b>Lightning Launcher</b>。
+    <string name="addons_dock_section_2_title">添加<b>Nexus Launcher</b>的图标</string>
+    <string name="addons_dock_section_2_content">1. 在最近使用的应用中找到 <b>Nexus Launcher</b>。
 \n\t\t<i>（程序坞右侧）</i>
-\n2. 将 <b>Lightning Launcher</b> 拖至左侧。
+\n2. 将 <b>Nexus Launcher</b> 拖至左侧。
 \n3. 松开鼠标，将其放置在 5 个空格之一中。</string>
     <string name="addons_dock_section_2_below">您不能拥有超过 5 个固定的应用程序。</string>
 
@@ -294,15 +294,15 @@
     <string name="addons_redirect">重定向内置图标</string>
 
     <string name="addons_explore">Horizon Feed 快捷方式服务</string>
-    <string name="addons_explore_desc">安装后，只要悬停在基座上的 "Horizon Feed"/"Oculus Explore" 按钮上，就会激活打开 Lightning Launcher。</string>
+    <string name="addons_explore_desc">安装后，只要悬停在基座上的 "Horizon Feed"/"Oculus Explore" 按钮上，就会激活打开 Nexus Launcher。</string>
 
     <string name="addons_library">Library 快捷方式服务</string>
-    <string name="addons_library_desc">安装后，只要悬停在 dock 上的 "App Library" 按钮上，就会激活打开 Lightning Launcher。</string>
+    <string name="addons_library_desc">安装后，只要悬停在 dock 上的 "App Library" 按钮上，就会激活打开 Nexus Launcher。</string>
     <string name="addons_store">Store 快捷方式服务</string>
-    <string name="addons_store_desc">安装后，只要悬停在 dock 上的 "Store" 按钮上，就会激活打开 Lightning Launcher。</string>
+    <string name="addons_store_desc">安装后，只要悬停在 dock 上的 "Store" 按钮上，就会激活打开 Nexus Launcher。</string>
 
     <string name="addons_people">People 快捷方式服务</string>
-    <string name="addons_people_desc">安装后，只要悬停在 dock 上的 "People" 按钮上，就会激活打开 Lightning Launcher。</string>
+    <string name="addons_people_desc">安装后，只要悬停在 dock 上的 "People" 按钮上，就会激活打开 Nexus Launcher。</string>
     <string name="addons_dock_suggest_title">Dock UI 的快捷方式</string>
     <string name="addons_dock_suggest_0">Dock 是一个包含时间和一排应用图标的栏 - <b>它始终显示在 2D 窗口下方</b>。</string>
     <string name="addons_dock_suggest_1">Dock 自诞生之日起就一直是 Quest UI 的一部分，但它正在被 Navigator 取代。</string>
@@ -312,11 +312,11 @@
     <string name="addons_navigator_suggest_1">Meta 正在将这个新的 UI 推广到部分 Quest 设备。</string>
     <string name="addons_navigator_suggest_2">如果您有 Navigator，<b>那么您就不会有 Dock。</b></string>
     <string name="addons_navigator_goto_button">我拥有 Navigator</string>
-    <string name="addons_navigator_title">使用 Navigator 按钮打开 Lightning Launcher</string>
+    <string name="addons_navigator_title">使用 Navigator 按钮打开 Nexus Launcher</string>
     <string name="addons_navigator_preamble">您必须安装该服务应用程序，<b>然后激活它。</b></string>
     <string name="addons_navigator">Navigator 按钮重定向服务</string>
-    <string name="addons_navigator_desc">安装并激活后，按下 <b>Meta / Navigator</b> 按钮即可打开 Lightning Launcher。</string>
-    <string name="addons_navigator_postamble">在 Lightning Launcher 打开后，您仍然可以通过再次按下该按钮来打开 Navigator。</string>
+    <string name="addons_navigator_desc">安装并激活后，按下 <b>Meta / Navigator</b> 按钮即可打开 Nexus Launcher。</string>
+    <string name="addons_navigator_postamble">在 Nexus Launcher 打开后，您仍然可以通过再次按下该按钮来打开 Navigator。</string>
     <string name="addons_install">安装</string>
     <string name="addons_update">更新</string>
     <string name="addons_activate">激活</string>
@@ -327,13 +327,13 @@
     <string name="installed_successfully">安装成功</string>
 
     
-    <string name="tuner_info_desc">Meta 限制了应用的性能。 <b>Quest Game Tuner</b> 打破了这些限制，让您能够充分利用现有硬件。 您还可以<i>录制更优质的视频</i>、<i>屏蔽广告</i>、<i>自动关机</i>等等。  <b>Quest Game Tuner</b> 是 Lightning Launcher 的开发者历经数百小时开发、研究和测试的成果。</string>
+    <string name="tuner_info_desc">Meta 限制了应用的性能。 <b>Quest Game Tuner</b> 打破了这些限制，让您能够充分利用现有硬件。 您还可以<i>录制更优质的视频</i>、<i>屏蔽广告</i>、<i>自动关机</i>等等。  <b>Quest Game Tuner</b> 是 Nexus Launcher 的开发者历经数百小时开发、研究和测试的成果。</string>
     <string name="tuner_info_desc_mqs_n"><b>Quest Game Tuner</b> 可让您通过每个应用程序的性能配置文件和大量额外功能，充分利用您已拥有的硬件。        
 \n        
-\n<b>Quest Game Tuner</b> 可启用一些可在 Lightning Launcher 中访问的功能。    </string>
+\n<b>Quest Game Tuner</b> 可启用一些可在 Nexus Launcher 中访问的功能。    </string>
 
     <string name="tuner_info_get">在 itch.io 上获取<b>Quest Game Tuner</b>！</string>
-    <string name="apk_installer_tip"><b>Quest Game Tuner</b> 是 Lightning Launcher 的开发者历经数百小时开发、研究和测试的成果。</string>
+    <string name="apk_installer_tip"><b>Quest Game Tuner</b> 是 Nexus Launcher 的开发者历经数百小时开发、研究和测试的成果。</string>
     <string name="settings_workaround">单击信息窗口中的“打开”以打开 Android 设置。</string>
 <string name="shortcuts_open_this_variant">打开 \"闪电启动器 \"变体的快捷方式</string>
     <string name="shortcuts_open_this_variant_details">如果关闭此选项，快捷服务将尝试打开 Lighning Launcher 的其他安装。</string>
@@ -357,7 +357,7 @@
     <string name="variant_metastore_details">该版本将出现在 Quest 的本地应用程序库中，但缺少一些特殊功能。</string>
     <string name="variant_playstore_details">该版本可通过 Google Play 在 Google TV 设备上安装和更新。</string>
     <string name="variant_sideload_details">该版本是从 APK 或 SideQuest 安装的。可能只显示在 \"非官方来源 \"下</string>
-    <string name="manage_variants_details">您安装了多个 Lightning Launcher 版本。您可以通过此菜单管理它们。</string>
+    <string name="manage_variants_details">您安装了多个 Nexus Launcher 版本。您可以通过此菜单管理它们。</string>
 
     
     <string name="transfer_dialog_title">传输启动器设置</string>
@@ -382,23 +382,23 @@
     <string name="sort_recently_used_no_perm">按最近发布排序</string>
     <string name="sort_recently_installed_no_perm">按最近添加排序</string>
     <string name="current">★电流</string>
-<string name="shortcuts_promo">bShortcuts make Lightning Launcher easier to open, /b iwithout/i needing to look through （未知来源）。</string>
+<string name="shortcuts_promo">bShortcuts make Nexus Launcher easier to open, /b iwithout/i needing to look through （未知来源）。</string>
 
-<string name="dmqs_0"><b>Lightning Launcher，任务商店版本：
+<string name="dmqs_0"><b>Nexus Launcher，任务商店版本：
 \n</b>了解此应用程序能做什么，不能做什么。</string>
 
     <string name="dmqs_can_0">启动已安装在设备上的应用程序</string>
-    <string name="dmqs_can_1">对 Lightning Launcher 中的<i>应用程序进行分类并调整其外观</i>。</string>
-    <string name="dmqs_can_2">调整<i>从 Lightning 启动器</i>打开应用程序的方式</string>
-    <string name="dmqs_can_3">在 Lightning Launcher/i 中添加网站快捷方式</string>
+    <string name="dmqs_can_1">对 Nexus Launcher 中的<i>应用程序进行分类并调整其外观</i>。</string>
+    <string name="dmqs_can_2">调整<i>从 Nexus Launcher</i>打开应用程序的方式</string>
+    <string name="dmqs_can_3">在 Nexus Launcher/i 中添加网站快捷方式</string>
 
     <string name="dmqs_cant_0">显示或安装您未合法安装的应用程序</string>
     <string name="dmqs_cant_1">启动您拥有但未安装的应用程序</string>
-    <string name="dmqs_cant_2">对 Lightning Launcher 应用程序之外的任何内容进行分类或调整<i />。</string>
+    <string name="dmqs_cant_2">对 Nexus Launcher 应用程序之外的任何内容进行分类或调整<i />。</string>
     <string name="dmqs_cant_3">修改或替换任何系统功能，<i>例如内置应用程序库/导航器</i>。</string>
     <string name="dmqs_can">此应用程序<b>可以</b>：</string>
     <string name="dmqs_cant">此应用程序不能<b />：</string>
-<string name="narrow_window_message">Lightning Launcher 专为大屏幕设计。        
+<string name="narrow_window_message">Nexus Launcher 专为大屏幕设计。        
 \n
 \n它可以在你的设备上运行，但可能会感觉有点拥挤。        
 \n

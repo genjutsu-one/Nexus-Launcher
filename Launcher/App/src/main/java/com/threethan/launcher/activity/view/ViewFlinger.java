@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-// Updated ViewFlinger created for https://github.com/threethan/LightningLauncher
+// Updated ViewFlinger created for https://github.com/genjutsu-one/Nexus-Launcher
 package com.threethan.launcher.activity.view;
 
 import android.animation.ValueAnimator;

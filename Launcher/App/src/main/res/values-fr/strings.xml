@@ -1,14 +1,14 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="app_variant_unavailable">Cette fonctionnalité n\'est pas disponible sur %s.  <i>Pour plus d\'informations, consultez Lightning Launcher sur GitHub.</i></string>
+<resources><string name="app_variant_unavailable">Cette fonctionnalité n\'est pas disponible sur %s.  <i>Pour plus d\'informations, consultez Nexus Launcher sur GitHub.</i></string>
     <string name="add_group">Ajouter un groupe</string>
     <string name="apps_hidden">- Caché</string>
     <string name="migrated">Les anciens paramètres ont été transférés</string>
     <string name="force_untranslated">Utiliser la langue anglaise</string>
-    <string name="force_untranslated_tip">Force Lightning Launcher à être en anglais.\\n(Ne pas traduire dans votre langue.)</string>
+    <string name="force_untranslated_tip">Force Nexus Launcher à être en anglais.\\n(Ne pas traduire dans votre langue.)</string>
     <string name="edit_mode">Mode édition</string>
     <string name="edit_mode_tip">Modifiez les groupes, ajoutez des sites web, etc.</string>
     <string name="new_multitasking">Fermer la fenêtre du Launcher après l\'ouverture d\'une application</string>
-    <string name="new_multitasking_tip">Si cette option est activée, Lightning Launcher se fermera de lui-même lorsque vous ouvrirez une application.</string>
+    <string name="new_multitasking_tip">Si cette option est activée, Nexus Launcher se fermera de lui-même lorsque vous ouvrirez une application.</string>
     <string name="allow_chain_launch">Utiliser le lancement natif de Quest</string>
     <string name="allow_chain_launch_tip">Lance les applications avec une méthode similaire au lanceur par défaut de Quest.
         \nLa désactivation de cette fonction modifie l\'organisation des fenêtres et peut entraîner des problèmes.</string>
@@ -32,7 +32,7 @@
     <string name="settings_main">Lanceur de foudre</string>
     <string name="settings_addons_attract">Raccourcis</string>
     <string name="settings_addons">Raccourcis</string>
-    <string name="settings_addons_tip">Faciliter l\'accès au Lightning Launcher.</string>
+    <string name="settings_addons_tip">Faciliter l\'accès au Nexus Launcher.</string>
     <string name="settings_update">Télécharger et installer la dernière mise à jour</string>
     <string name="settings_enable_updates">Me prévenir des nouvelles mises à jour</string>
     <string name="settings_enable_updates_tip">Cliquez pour afficher les notifications de nouvelles mises à jour.
@@ -55,7 +55,7 @@
     <string name="advanced_alpha">Translucidité de l\'arrière-plan</string>
     <string name="advanced_alpha_preserve">Conserver les détails</string>
     <string name="advanced_alpha_preserve_tip">Conservez les détails de l\'arrière-plan lorsque le passage est désactivé et utilisez la translucidité sectionnelle lorsqu\'il est activé.</string>
-    <string name="advanced_alpha_tip">Rend l\'arrière-plan du Lightning Launcher translucide en transparence.</string>
+    <string name="advanced_alpha_tip">Rend l\'arrière-plan du Nexus Launcher translucide en transparence.</string>
     <string name="advanced_alpha_clamp">Flou de transparence du passage Quest 3</string>
     <string name="advanced_alpha_clamp_tip">Permet un arrière-plan flou lors du passage. <i>Limite la translucidité.</i></string>
     <string name="advanced_alpha_blocked_message">Vous pouvez ajuster les paramètres de transparence avancés ici si vous avez choisi un autre fond d\'écran.</string>
@@ -76,13 +76,13 @@
     <string name="show_playtimes_desc">Afficher le temps de jeu sur les bannières des applications.
     \Nécessite l\'accès aux données d\'utilisation</string>
     <string name="open_usage">Utilisation Données Accès</string>
-    <string name="open_usage_desc">Ouvrez une page de paramètres dans laquelle vous pouvez activer ou désactiver la possibilité pour des applications telles que Lighting Launcher d\'afficher votre temps de lecture et vos données d\'utilisation.</string>
+    <string name="open_usage_desc">Ouvrez une page de paramètres dans laquelle vous pouvez activer ou désactiver la possibilité pour des applications telles que Nexus Launcher d\'afficher votre temps de lecture et vos données d\'utilisation.</string>
     <string name="close_fully">Fermer complètement le lance-foudre</string>
-    <string name="close_fully_desc">Ferme complètement le Lightning Launcher.  (Vous pouvez ensuite le rouvrir)
+    <string name="close_fully_desc">Ferme complètement le Nexus Launcher.  (Vous pouvez ensuite le rouvrir)
         \Cela vous permet de résoudre les problèmes sans redémarrer.</string>
     <string name="playtime_charts_warn">Installer Quest Game Tuner pour visualiser les tableaux de temps de jeu</string>
     <string name="request_playtime_title">Données d\'utilisation Accès requis</string>
-    <string name="request_playtime_msg">Pour voir votre temps d\'utilisation dans Lighting Launcher,
+    <string name="request_playtime_msg">Pour voir votre temps d\'utilisation dans Nexus Launcher,
         \Nvous devez lui donner accès aux données d\'utilisation de l\'application.
         \n
         \NSi Quest Game Tuner est également installé, cliquer sur le temps de jeu ouvrira un graphique quotidien ou mensuel.
@@ -108,7 +108,7 @@
         \NLe bouton des paramètres sera également masqué lorsque vous n\'êtes pas en mode édition. \N
         \NA la place, appuyez sur le bouton retour pour ouvrir les paramètres.</string>
     <string name="custom_window_size_message">Les tailles de fenêtre personnalisées ne fonctionnent pas correctement pour toutes les applications.  Si une application ne s\'ouvre pas avec une taille personnalisée,  restaurez ce paramètre sur « Fenêtre de l\'application ».</string>
-    <string name="download_browser_message">Pour une meilleure expérience, vous devez installer Lightning Browser pour ouvrir les sites web dans Lightning Launcher
+    <string name="download_browser_message">Pour une meilleure expérience, vous devez installer Lightning Browser pour ouvrir les sites web dans Nexus Launcher
         \N(Vous pouvez également essayer de changer le navigateur dans Paramètres -&gt; Paramètres avancés)</string>
     <string name="change_browser_message">Le navigateur par défaut sélectionné n\'est pas disponible.
 \n        
@@ -116,7 +116,7 @@
     <string name="update_browser_message">Pour une expérience optimale, vous devez mettre à jour le navigateur Lightning.</string>
     <string name="download_browser_toast_main">Ouvrir à nouveau le site web</string>
     <string name="download_browser_toast_bold">une fois l\'installation terminée</string>
-    <string name="website_title">Sites web dans Lightning Launcher</string>
+    <string name="website_title">Sites web dans Nexus Launcher</string>
     <string name="website_subtitle1">Accéder facilement aux sites web et aux applications web</string>
     <string name="website_info1">Les sites web apparaîtront comme des applications dans le lanceur
         \NVous pouvez également effectuer des recherches sur le web à partir de la barre de recherche.</string>
@@ -132,8 +132,8 @@
     <string name="add_website_audio_info">Les sites web ajoutés peuvent diffuser un son en arrière-plan</string>
     <string name="add_website_group">Ajouter à %s</string>
     <string name="service_title">Services de raccourcis</string>
-    <string name="service_info_section_1_title">Accéder facilement au lanceur Lightning</string>
-    <string name="addon_dock_infoline">En activant le service de raccourci, Lightning Launcher s\'ouvrira lorsque vous survolerez l\'icône choisie sur le dock.</string>
+    <string name="service_info_section_1_title">Accéder facilement au Nexus Launcher</string>
+    <string name="addon_dock_infoline">En activant le service de raccourci, Nexus Launcher s\'ouvrira lorsque vous survolerez l\'icône choisie sur le dock.</string>
     <string name="service_info_section_2_title">Activer le service de raccourcis</string>
     <string name="service_info_section_2_content">1. Utilisez le bouton ci-dessous pour ouvrir les paramètres d\'accessibilité d\'Android\.
         \n2. Sélectionnez le service que vous souhaitez activer.
@@ -163,7 +163,7 @@
     <string name="browser_quest">Ouvrir dans l\'onglet du navigateur Quest</string>
     <string name="browser_quest_shortcut">Ouvrir en tant qu\'application Web du navigateur Quest</string>
     <string name="browser_system">Essayer d\'ouvrir le système par défaut</string>
-    <string name="browser_default_tip">Sélectionnez l\'application qui ouvrira les sites Web que vous avez ajoutés à Lightning Launcher.</string>
+    <string name="browser_default_tip">Sélectionnez l\'application qui ouvrira les sites Web que vous avez ajoutés à Nexus Launcher.</string>
     <string name="new_label_duration_setting">Indiquer ►Applications :</string>
     <string name="new_label_duration_tip">Afficher un indicateur temporaire \ ► sur les applications nouvellement ajoutées et les placer en tête du tri standard.</string>
     <string name="new_label_duration_zero">Ne pas afficher</string>
@@ -197,7 +197,7 @@
     <string name="update_skip_title">Sauter la mise à jour vers la version %1$s ?</string>
     <string name="update_skip_content">Les mises à jour sont fortement recommandées et peuvent inclure des correctifs importants.
         \n
-        \nSi vous évitez cette mise à jour en raison d\'un problème, veuillez le signaler à github.com/threethan/LightningLauncher
+        \nSi vous évitez cette mise à jour en raison d\'un problème, veuillez le signaler à github.com/genjutsu-one/Nexus-Launcher
         \n
         \NQuelle que soit votre sélection, vous pouvez mettre à jour plus tard à partir des paramètres.</string>
     <string name="update_skip_all_button">Sauter cette mise à jour et les futures mises à jour</string>
@@ -217,8 +217,8 @@
     <string name="default_groups_resort_only_toast_bold">les groupes par défaut que vous avez sélectionnés</string>
     <string name="toast_cant_unset_group">Définir un autre groupe par défaut pour désactiver celui-ci</string>
     <string name="clear_icons_title">Paramètres par défaut des icônes</string>
-    <string name="clear_icons_info">Lightning Launcher met en cache les icônes et les bannières des applications pour un chargement plus rapide.</string>
-    <string name="clear_icons_info_quest">Lightning Launcher télécharge les icônes des applications et jeux Quest sur Internet.
+    <string name="clear_icons_info">Nexus Launcher met en cache les icônes et les bannières des applications pour un chargement plus rapide.</string>
+    <string name="clear_icons_info_quest">Nexus Launcher télécharge les icônes des applications et jeux Quest sur Internet.
         \En vidant le cache des icônes, vous les retéléchargez également.</string>
     <string name="clear_icons_info_custom">Vous pouvez définir des icônes personnalisées pour les applications en cliquant sur l\'icône dans la fenêtre d\'information de l\'application.
         \Si vous le souhaitez, vous pouvez également les réinitialiser.</string>
@@ -248,13 +248,13 @@
     \n
     \NSi l\'application ne s\'installe pas ici, recherchez "Android TV Launcher Manager XDA", puis téléchargez et installez-la manuellement (ne fonctionne pas sur Fire TV)</string>
     <string name="addons_androidtv_alt">Ou… Utilisez simplement le bouton "Précédent" !</string>
-    <string name="addons_androidtv_alt_desc">Si vous utilisez le bouton Retour de votre télécommande au lieu du bouton Accueil, vous reviendrez toujours à Lightning Launcher.
+    <string name="addons_androidtv_alt_desc">Si vous utilisez le bouton Retour de votre télécommande au lieu du bouton Accueil, vous reviendrez toujours à Nexus Launcher.
     \n
     \Si vous appuyez sur le bouton Retour une fois que vous avez accédé au lanceur, vous basculerez simplement en mode édition, ce qui vous évitera de revenir accidentellement au lanceur par défaut.</string>
-    <string name="addons_preamble">Redirige vers le Lighting Launcher lors du survol d\'une icône du dock.
+    <string name="addons_preamble">Redirige vers le Nexus Launcher lors du survol d\'une icône du dock.
         \Chaque redirection doit être installée individuellement, puis activée.</string>
-    <string name="addons_preamble_dock">Vous pouvez ajouter Lighting Launcher directement à votre dock !</string>
-    <string name="addons_dock_button">Comment ajouter Lightning Launcher au Quest Dock ?</string>
+    <string name="addons_preamble_dock">Vous pouvez ajouter Nexus Launcher directement à votre dock !</string>
+    <string name="addons_dock_button">Comment ajouter Nexus Launcher au Quest Dock ?</string>
     <string name="addons_dock_title">Ajouter LL à la station d\'accueil</string>
     <string name="addons_dock_section_1_title">Supprimer une icône existante</string>
     <string name="addons_dock_section_1_content">1. Fermez toutes les autres applications 2D et VR.
@@ -262,22 +262,22 @@
         \n3. Cliquer et maintenir l\'icône.
         \n4. Faites-la glisser vers le bas jusqu\'à ce qu\'elle indique "Unpin", puis relâchez-la.</string>
     <string name="addons_dock_section_1_below">Feed, Store et People ne peuvent pas être supprimés.</string>
-    <string name="addons_dock_section_2_title">Ajouter l\'icône de Lightning Launcher\</string>
-    <string name="addons_dock_section_2_content">1. Trouvez Lightning Launcher dans les applications récentes.
+    <string name="addons_dock_section_2_title">Ajouter l\'icône de Nexus Launcher\</string>
+    <string name="addons_dock_section_2_content">1. Trouvez Nexus Launcher dans les applications récentes.
         \N- (côté droit du dock)
-        \n2. Faire glisser Lightning Launcher sur le côté gauche.
+        \n2. Faire glisser Nexus Launcher sur le côté gauche.
         \n3. Relâcher pour l\'épingler au dock.</string>
     <string name="addons_dock_section_2_below">Vous ne pouvez pas avoir plus de cinq applications épinglées.</string>
     <string name="addons_add">Ajouter une icône de dock</string>
     <string name="addons_redirect">Icônes de redirection intégrées</string>
     <string name="addons_explore">Redirection des flux</string>
-    <string name="addons_explore_desc">Installez puis activez l\'ouverture du Lightning Launcher lorsque vous appuyez sur le bouton Horizon Feed sur le dock.</string>
+    <string name="addons_explore_desc">Installez puis activez l\'ouverture du Nexus Launcher lorsque vous appuyez sur le bouton Horizon Feed sur le dock.</string>
     <string name="addons_library">Redirection de la bibliothèque</string>
-    <string name="addons_library_desc">Installez puis activez pour ouvrir Lightning Launcher lorsque vous survolez le bouton App Library sur le dock.</string>
+    <string name="addons_library_desc">Installez puis activez pour ouvrir Nexus Launcher lorsque vous survolez le bouton App Library sur le dock.</string>
     <string name="addons_store">Redirection des magasins</string>
-    <string name="addons_store_desc">Installez puis activez pour ouvrir Lightning Launcher lorsque vous survolez le bouton Store sur le dock.</string>
+    <string name="addons_store_desc">Installez puis activez pour ouvrir Nexus Launcher lorsque vous survolez le bouton Store sur le dock.</string>
     <string name="addons_people">Redirection des personnes</string>
-    <string name="addons_people_desc">Installez puis activez pour ouvrir Lightning Launcher lorsque vous survolez le bouton Personnes sur le dock.</string>
+    <string name="addons_people_desc">Installez puis activez pour ouvrir Nexus Launcher lorsque vous survolez le bouton Personnes sur le dock.</string>
     <string name="addons_dock_suggest_title">Raccourcis pour l\'interface du Dock</string>
     <string name="addons_dock_suggest_0">Le Dock est une barre avec l\'heure et une rangée d\'icônes d\'applications, toujours présente sous les fenêtres 2D.</string>
     <string name="addons_dock_suggest_1">Le Dock fait partie de l\'interface Quest depuis le début, mais il est remplacé par le Navigateur.</string>
@@ -287,11 +287,11 @@
     <string name="addons_navigator_suggest_1">Meta déploie cette nouvelle interface sur certains appareils Quest.</string>
     <string name="addons_navigator_suggest_2">Si vous avez le Navigator, <b>vous n\'aurez pas de Dock.</b></string>
     <string name="addons_navigator_goto_button">J\'ai le Navigateur</string>
-    <string name="addons_navigator_title">Ouvrir Lightning Launcher avec le bouton Navigateur</string>
+    <string name="addons_navigator_title">Ouvrir Nexus Launcher avec le bouton Navigateur</string>
     <string name="addons_navigator_preamble">Vous devez installer l\'application de service, puis l\'activer.</string>
     <string name="addons_navigator">Service de redirection du bouton Navigateur</string>
-    <string name="addons_navigator_desc">Installez-la, puis activez-la pour ouvrir Lightning Launcher en appuyant sur le bouton <b>Meta / Navigateur</b>.</string>
-    <string name="addons_navigator_postamble">Vous pourrez toujours ouvrir le Navigateur en appuyant à nouveau sur le bouton, une fois Lightning Launcher ouvert.</string>
+    <string name="addons_navigator_desc">Installez-la, puis activez-la pour ouvrir Nexus Launcher en appuyant sur le bouton <b>Meta / Navigateur</b>.</string>
+    <string name="addons_navigator_postamble">Vous pourrez toujours ouvrir le Navigateur en appuyant à nouveau sur le bouton, une fois Nexus Launcher ouvert.</string>
     <string name="addons_install">Installer</string>
     <string name="addons_update">Mise à jour</string>
     <string name="addons_activate">Activer</string>
@@ -304,13 +304,13 @@
         Quest Game Tuner s\'affranchit de ces limites et vous permet de tirer le meilleur parti du matériel que vous possédez déjà.
         Vous pouvez également capturer de meilleures vidéos, bloquer les publicités, éteindre automatiquement votre ordinateur, et bien plus encore.
         \n
-        \Quest Game Tuner est le résultat de centaines d\'heures de développement, de recherche et de test par le même développeur qui a créé Lightning Launcher.</string>
-    <string name="tuner_info_desc_mqs_n">bQuest Game Tuner/b vous permet de tirer le meilleur parti du matériel que vous possédez déjà grâce à des profils de performance par application et à de nombreuses fonctions supplémentaires.                bQuest Game Tuner/b active certaines fonctions qui sont accessibles dans Lightning Launcher.    </string>
+        \Quest Game Tuner est le résultat de centaines d\'heures de développement, de recherche et de test par le même développeur qui a créé Nexus Launcher.</string>
+    <string name="tuner_info_desc_mqs_n">bQuest Game Tuner/b vous permet de tirer le meilleur parti du matériel que vous possédez déjà grâce à des profils de performance par application et à de nombreuses fonctions supplémentaires.                bQuest Game Tuner/b active certaines fonctions qui sont accessibles dans Nexus Launcher.    </string>
 
     <string name="tuner_info_get">Obtenez Quest Game Tuner sur itch.io !</string>
     <string name="apk_installer_tip">Sélectionnez un fichier APK à installer</string>
     <string name="settings_workaround">Cliquez sur Ouvrir dans la fenêtre d’informations pour ouvrir les paramètres Android.</string>
-<string name="shortcuts_open_this_variant">Raccourcis pour ouvrir cette variante de Lightning Launcher</string>
+<string name="shortcuts_open_this_variant">Raccourcis pour ouvrir cette variante de Nexus Launcher</string>
     <string name="shortcuts_open_this_variant_details">Si vous désactivez cette option, les services de raccourcis tenteront d\'ouvrir votre autre installation de Lighning Launcher.</string>
     <string name="manage_variants">Gérer les variantes installées et transférer les paramètres</string>
     <string name="customize_top_bar">Personnaliser la barre d\'outils</string>
@@ -332,7 +332,7 @@
     <string name="variant_metastore_details">Cette version apparaîtra dans la bibliothèque d\'applications natives de votre Quest\, mais il lui manque quelques fonctions spéciales.</string>
     <string name="variant_playstore_details">Cette version peut être installée et mise à jour sur les appareils Google TV via Google Play.</string>
     <string name="variant_sideload_details">Cette version a été installée à partir d\'un APK ou de SideQuest. Il se peut qu\'elle n\'apparaisse que sous la rubrique \"Unofficial Sources.\".</string>
-    <string name="manage_variants_details">Vous avez installé plusieurs variantes de Lightning Launcher. Vous pouvez les gérer à partir de ce menu.</string>
+    <string name="manage_variants_details">Vous avez installé plusieurs variantes de Nexus Launcher. Vous pouvez les gérer à partir de ce menu.</string>
 
     
     <string name="transfer_dialog_title">Transférer les paramètres du lanceur</string>
@@ -357,22 +357,22 @@
     <string name="sort_recently_used_no_perm">Tri par lancement récent</string>
     <string name="sort_recently_installed_no_perm">Tri par ajout récent</string>
     <string name="current">★ Courant</string>
-<string name="shortcuts_promo"><b>Les raccourcis facilitent l\'ouverture du Lightning Launcher,</b> <i>sans</i> avoir à chercher dans les \"sources inconnues\".</string>
+<string name="shortcuts_promo"><b>Les raccourcis facilitent l\'ouverture du Nexus Launcher,</b> <i>sans</i> avoir à chercher dans les \"sources inconnues\".</string>
 
-<string name="dmqs_0">Comprendre ce que cette application (Lightning Launcher) peut et ne peut pas faire avant de continuer</string>
+<string name="dmqs_0">Comprendre ce que cette application (Nexus Launcher) peut et ne peut pas faire avant de continuer</string>
 
     <string name="dmqs_can_0">Lancer des applications déjà installées sur votre appareil</string>
-    <string name="dmqs_can_1">Catégoriser et ajuster l\'apparence des applications <i>dans le Lightning Launcher</i></string>
-    <string name="dmqs_can_2">Ajuster la façon dont les applications sont ouvertes <i>à partir du Lightning Launcher</i></string>
-    <string name="dmqs_can_3">Ajouter des raccourcis vers des sites web <i>à Lightning Launcher</i></string>
+    <string name="dmqs_can_1">Catégoriser et ajuster l\'apparence des applications <i>dans le Nexus Launcher</i></string>
+    <string name="dmqs_can_2">Ajuster la façon dont les applications sont ouvertes <i>à partir du Nexus Launcher</i></string>
+    <string name="dmqs_can_3">Ajouter des raccourcis vers des sites web <i>à Nexus Launcher</i></string>
 
     <string name="dmqs_cant_0">afficher ou installer des applications que vous n\'avez pas légitimement installées</string>
     <string name="dmqs_cant_1">Lancer des applications que vous possédez mais qui ne sont pas installées</string>
-    <string name="dmqs_cant_2">Catégoriser ou ajuster tout ce qui se trouve <i>en dehors de l\'application Lightning Launcher</i></string>
+    <string name="dmqs_cant_2">Catégoriser ou ajuster tout ce qui se trouve <i>en dehors de l\'application Nexus Launcher</i></string>
     <string name="dmqs_cant_3">Modifier ou remplacer des éléments du système, <i>tels que la bibliothèque d\'applications intégrée ou le navigateur</i>.</string>
     <string name="dmqs_can">Le lanceur de foudre <b>peut</b> :</string>
-    <string name="dmqs_cant">Le Lightning Launcher ne peut <b>pas</b> :</string>
-<string name="narrow_window_message">Lightning Launcher est conçu pour les grands écrans.        
+    <string name="dmqs_cant">Le Nexus Launcher ne peut <b>pas</b> :</string>
+<string name="narrow_window_message">Nexus Launcher est conçu pour les grands écrans.        
 \n
 \nIl fonctionnera sur votre appareil, mais vous risquez de vous sentir un peu à l\'étroit.        
 \n

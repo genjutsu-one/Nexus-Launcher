@@ -163,7 +163,7 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     public boolean settingsVisible;
     public LauncherService launcherService;
     private WallpaperLoader wallpaperLoader;
-    protected static final String TAG = "Lightning Launcher";
+    protected static final String TAG = "Nexus Launcher";
     private MarginDecoration marginDecoration;
     private DockBar dockBar;
     public static int iconMargin = -1;

@@ -1,14 +1,14 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="app_variant_unavailable">Deze functie is niet beschikbaar op de %s.  <i>Zoek Lightning Launcher op GitHub voor meer informatie.</i></string>
+<resources><string name="app_variant_unavailable">Deze functie is niet beschikbaar op de %s.  <i>Zoek Nexus Launcher op GitHub voor meer informatie.</i></string>
     <string name="add_group">Groep toevoegen</string>
     <string name="apps_hidden">- Verborgen</string>
     <string name="migrated">Oude instellingen zijn gemigreerd</string>
     <string name="force_untranslated">Brug engelsk sprog</string>
-    <string name="force_untranslated_tip">Dwing Lightning Launcher om in het Engels te zijn.\\n(Vertaal niet naar jouw taal.)</string>
+    <string name="force_untranslated_tip">Dwing Nexus Launcher om in het Engels te zijn.\\n(Vertaal niet naar jouw taal.)</string>
     <string name="edit_mode">Modus Bewerken</string>
     <string name="edit_mode_tip">Wijzig groepen, voeg websites toe en meer.</string>
     <string name="new_multitasking">Sluit het Launcher-venster na het openen van apps</string>
-    <string name="new_multitasking_tip">Als dit is ingeschakeld, sluit Lightning Launcher zichzelf wanneer je een app opent.</string>
+    <string name="new_multitasking_tip">Als dit is ingeschakeld, sluit Nexus Launcher zichzelf wanneer je een app opent.</string>
     <string name="allow_chain_launch">Quest Native Launching gebruiken</string>
     <string name="allow_chain_launch_tip">Lanceert toepassingen op een vergelijkbare manier als de standaard launcher van de Quest.
         \Als je dit uitschakelt, verandert de indeling van vensters en kunnen er problemen ontstaan.</string>
@@ -32,7 +32,7 @@
     <string name="settings_main">Bliksemwerper</string>
     <string name="settings_addons_attract">Snelkoppelingen</string>
     <string name="settings_addons">Snelkoppelingen</string>
-    <string name="settings_addons_tip">Maak Lightning Launcher gemakkelijker toegankelijk.</string>
+    <string name="settings_addons_tip">Maak Nexus Launcher gemakkelijker toegankelijk.</string>
     <string name="settings_update">Download en installeer de nieuwste update</string>
     <string name="settings_enable_updates">Houd me op de hoogte van nieuwe updates</string>
     <string name="settings_enable_updates_tip">Klik om meldingen voor nieuwe updates weer te geven.
@@ -73,13 +73,13 @@
     <string name="show_playtimes_desc">Afspeeltijd weergeven op app-banners.
     \Vereist toegang tot gebruiksgegevens</string>
     <string name="open_usage">Toegang tot gebruiksgegevens</string>
-    <string name="open_usage_desc">Open een instellingenpagina waar je de mogelijkheid voor apps zoals Lighting Launcher om je speeltijd en gebruiksgegevens te bekijken, kunt in- of uitschakelen.</string>
+    <string name="open_usage_desc">Open een instellingenpagina waar je de mogelijkheid voor apps zoals Nexus Launcher om je speeltijd en gebruiksgegevens te bekijken, kunt in- of uitschakelen.</string>
     <string name="close_fully">Bliksemwerper volledig sluiten</string>
-    <string name="close_fully_desc">Sluit Lightning Launcher volledig af.  (U kunt het dan opnieuw openen)
+    <string name="close_fully_desc">Sluit Nexus Launcher volledig af.  (U kunt het dan opnieuw openen)
         \Hiermee kun je problemen oplossen zonder opnieuw op te starten.</string>
     <string name="playtime_charts_warn">Installeer Quest Game Tuner om speeltijdgrafieken te bekijken</string>
     <string name="request_playtime_title">Toegang tot gebruiksgegevens vereist</string>
-    <string name="request_playtime_msg">Om je speeltijd te zien in Lighting Launcher,
+    <string name="request_playtime_msg">Om je speeltijd te zien in Nexus Launcher,
         \moet je het toegang geven tot app-gebruiksgegevens.
         \n
         \Als Quest Game Tuner ook is geïnstalleerd, kun je door op de speeltijd te klikken een dagelijkse of maandelijkse grafiek openen.
@@ -105,7 +105,7 @@
         \De instellingenknop wordt ook verborgen als je niet in de bewerkingsmodus bent
         \Druk in plaats daarvan op de terugknop om de instellingen te openen.</string>
     <string name="custom_window_size_message">Aangepaste venstergroottes werken niet voor elke app correct.  Als een app niet met een aangepaste grootte opent,  zet u deze instelling terug naar het venster van de app zelf.</string>
-    <string name="download_browser_message">Voor de beste ervaring moet je Lightning Browser installeren om websites te openen in Lightning Launcher
+    <string name="download_browser_message">Voor de beste ervaring moet je Lightning Browser installeren om websites te openen in Nexus Launcher
         \(U kunt ook proberen de browser te wijzigen in Instellingen -&gt; Geavanceerde instellingen)</string>
     <string name="change_browser_message">De geselecteerde standaardbrowser is niet beschikbaar.
 \n        
@@ -113,7 +113,7 @@
     <string name="update_browser_message">Voor de beste ervaring moet je Lightning Browser bijwerken.</string>
     <string name="download_browser_toast_main">Open de website opnieuw</string>
     <string name="download_browser_toast_bold">nadat de installatie is voltooid</string>
-    <string name="website_title">Websites in Lightning Launcher</string>
+    <string name="website_title">Websites in Nexus Launcher</string>
     <string name="website_subtitle1">Gemakkelijk toegang tot websites en webapps</string>
     <string name="website_info1">Websites verschijnen als apps in de launcher
         \Je kunt ook op het web zoeken via de zoekbalk.</string>
@@ -129,8 +129,8 @@
     <string name="add_website_audio_info">Toegevoegde websites kunnen achtergrondaudio afspelen</string>
     <string name="add_website_group">Toevoegen aan %s</string>
     <string name="service_title">Services met snelkoppelingen</string>
-    <string name="service_info_section_1_title">Gemakkelijk toegang tot Lightning Launcher</string>
-    <string name="addon_dock_infoline">Als je de snelkoppelingsdienst inschakelt, wordt Lightning Launcher geopend wanneer je met je muis over het gekozen pictogram in het dock beweegt.</string>
+    <string name="service_info_section_1_title">Gemakkelijk toegang tot Nexus Launcher</string>
+    <string name="addon_dock_infoline">Als je de snelkoppelingsdienst inschakelt, wordt Nexus Launcher geopend wanneer je met je muis over het gekozen pictogram in het dock beweegt.</string>
     <string name="service_info_section_2_title">De snelkoppelingsdienst inschakelen</string>
     <string name="service_info_section_2_content">1. Gebruik de onderstaande knop om de toegankelijkheidsinstellingen van Android te openen.
         \n2. Selecteer de service die je wilt inschakelen.
@@ -160,7 +160,7 @@
     <string name="browser_quest">Openen in Quest Browser Tab</string>
     <string name="browser_quest_shortcut">Openen als Quest Browser Web App</string>
     <string name="browser_system">Probeer te openen in Systeemstandaard</string>
-    <string name="browser_default_tip">Selecteer de app waarmee u de websites opent die u aan Lightning Launcher hebt toegevoegd.</string>
+    <string name="browser_default_tip">Selecteer de app waarmee u de websites opent die u aan Nexus Launcher hebt toegevoegd.</string>
     <string name="new_label_duration_setting">►Apps aangeven:</string>
     <string name="new_label_duration_tip">Toon een tijdelijke ► indicator op nieuw toegevoegde apps en verplaats ze naar voren in de standaardsortering.</string>
     <string name="new_label_duration_zero">Niet weergeven</string>
@@ -194,7 +194,7 @@
     <string name="update_skip_title">Bijwerken naar versie %1$s overslaan?</string>
     <string name="update_skip_content">Updates worden ten zeerste aanbevolen en kunnen belangrijke fixes bevatten.
         \n
-        \Als je deze update vermijdt vanwege een probleem, meld dit dan op github.com/threethan/LightningLauncher
+        \Als je deze update vermijdt vanwege een probleem, meld dit dan op github.com/genjutsu-one/Nexus-Launcher
         \n
         \Ongeacht je keuze kun je later updaten via de instellingen.</string>
     <string name="update_skip_all_button">Deze en toekomstige updates overslaan</string>
@@ -214,8 +214,8 @@
     <string name="default_groups_resort_only_toast_bold">je geselecteerde standaardgroepen</string>
     <string name="toast_cant_unset_group">Stel een andere groep in als standaard om deze groep op te heffen</string>
     <string name="clear_icons_title">Standaard instellingen pictogrammen</string>
-    <string name="clear_icons_info">Lightning Launcher slaat pictogrammen en banners voor apps op in de cache om ze sneller te laden.</string>
-    <string name="clear_icons_info_quest">Lightning Launcher downloadt pictogrammen voor Quest apps &amp; games van het internet.
+    <string name="clear_icons_info">Nexus Launcher slaat pictogrammen en banners voor apps op in de cache om ze sneller te laden.</string>
+    <string name="clear_icons_info_quest">Nexus Launcher downloadt pictogrammen voor Quest apps &amp; games van het internet.
         \Door de cache van de pictogrammen te wissen, download je deze ook opnieuw.</string>
     <string name="clear_icons_info_custom">Je kunt aangepaste pictogrammen voor apps instellen door op het pictogram in het infovenster van de app te klikken.
         \Als je wilt, kun je deze ook resetten.</string>
@@ -245,13 +245,13 @@
     \n
     \Als het hier niet installeert, zoek dan "Android TV Launcher Manager XDA" op en download en installeer het handmatig (werkt niet op Fire TV)</string>
     <string name="addons_androidtv_alt">Of… Gebruik gewoon de Terug-knop!</string>
-    <string name="addons_androidtv_alt_desc">Als je gewoon de terugknop op je afstandsbediening gebruikt in plaats van de home-knop, kom je altijd terug bij Lightning Launcher.
+    <string name="addons_androidtv_alt_desc">Als je gewoon de terugknop op je afstandsbediening gebruikt in plaats van de home-knop, kom je altijd terug bij Nexus Launcher.
     \n
     \Als je op de terugknop drukt als je bij de launcher bent, wordt alleen de bewerkingsmodus ingeschakeld, zodat je niet per ongeluk terugkeert naar de standaard launcher.</string>
-    <string name="addons_preamble">Omleidingen openen Lighting Launcher wanneer je met de muis over een dockpictogram beweegt.
+    <string name="addons_preamble">Omleidingen openen Nexus Launcher wanneer je met de muis over een dockpictogram beweegt.
         \Elke omleiding moet afzonderlijk worden geïnstalleerd en vervolgens geactiveerd.</string>
-    <string name="addons_preamble_dock">Je kunt Lighting Launcher direct aan je dock toevoegen!</string>
-    <string name="addons_dock_button">Hoe Lightning Launcher toevoegen aan het Quest Dock</string>
+    <string name="addons_preamble_dock">Je kunt Nexus Launcher direct aan je dock toevoegen!</string>
+    <string name="addons_dock_button">Hoe Nexus Launcher toevoegen aan het Quest Dock</string>
     <string name="addons_dock_title">LL toevoegen aan het Dock</string>
     <string name="addons_dock_section_1_title">Een bestaand pictogram verwijderen</string>
     <string name="addons_dock_section_1_content">1. Sluit alle andere 2D en VR apps.
@@ -259,22 +259,22 @@
         \n3. Klik op het pictogram en houd het vast.
         \n4. Sleep het naar beneden totdat \'Unpin\' verschijnt en laat los.</string>
     <string name="addons_dock_section_1_below">Feed, Store en People kunnen niet worden verwijderd.</string>
-    <string name="addons_dock_section_2_title">Pictogram van Lightning Launcher toevoegen</string>
-    <string name="addons_dock_section_2_content">1. Zoek Lightning Launcher in recente apps.
+    <string name="addons_dock_section_2_title">Pictogram van Nexus Launcher toevoegen</string>
+    <string name="addons_dock_section_2_content">1. Zoek Nexus Launcher in recente apps.
         \(Rechts in het dock)
-        \n2. Sleep Lightning Launcher naar de linkerkant.
+        \n2. Sleep Nexus Launcher naar de linkerkant.
         \n3. Laat los om hem vast te zetten in het dock.</string>
     <string name="addons_dock_section_2_below">Je kunt niet meer dan vijf apps vastpinnen.</string>
     <string name="addons_add">Dock pictogram toevoegen</string>
     <string name="addons_redirect">Ingebouwde pictogrammen omleiden</string>
     <string name="addons_explore">Feed omleiden</string>
-    <string name="addons_explore_desc">Installeer en activeer vervolgens om Lightning Launcher te openen wanneer je op de knop Horizon Feed op het dock drukt.</string>
+    <string name="addons_explore_desc">Installeer en activeer vervolgens om Nexus Launcher te openen wanneer je op de knop Horizon Feed op het dock drukt.</string>
     <string name="addons_library">Bibliotheek omleiden</string>
-    <string name="addons_library_desc">Installeer en activeer vervolgens om Lightning Launcher te openen wanneer je met de muis over de knop App Library in het dock gaat.</string>
+    <string name="addons_library_desc">Installeer en activeer vervolgens om Nexus Launcher te openen wanneer je met de muis over de knop App Library in het dock gaat.</string>
     <string name="addons_store">Winkel doorsturen</string>
-    <string name="addons_store_desc">Installeer en activeer vervolgens om Lightning Launcher te openen wanneer je met de muis over de Store-knop op het dock gaat.</string>
+    <string name="addons_store_desc">Installeer en activeer vervolgens om Nexus Launcher te openen wanneer je met de muis over de Store-knop op het dock gaat.</string>
     <string name="addons_people">Mensen omleiden</string>
-    <string name="addons_people_desc">Installeer en activeer vervolgens om Lightning Launcher te openen wanneer je met de muis over de knop Mensen op het dock gaat.</string>
+    <string name="addons_people_desc">Installeer en activeer vervolgens om Nexus Launcher te openen wanneer je met de muis over de knop Mensen op het dock gaat.</string>
     <string name="addons_dock_suggest_title">Snelkoppelingen voor de Dock-gebruikersinterface</string>
     <string name="addons_dock_suggest_0">Het Dock is een balk met de tijd en een rij app-pictogrammen - <b>die altijd onder 2D-vensters staat</b>.</string>
     <string name="addons_dock_suggest_1">Het Dock maakt al sinds het begin deel uit van de Quest-gebruikersinterface, maar wordt vervangen door de Navigator.</string>
@@ -284,11 +284,11 @@
     <string name="addons_navigator_suggest_1">Meta rolt deze nieuwe gebruikersinterface uit naar sommige Quest-apparaten.</string>
     <string name="addons_navigator_suggest_2">Als je de Navigator hebt, <b>heb je geen Dock.</b></string>
     <string name="addons_navigator_goto_button">Ik heb de Navigator</string>
-    <string name="addons_navigator_title">Open Lightning Launcher met de Navigator-knop</string>
+    <string name="addons_navigator_title">Open Nexus Launcher met de Navigator-knop</string>
     <string name="addons_navigator_preamble">Je moet de service-app installeren en <b>vervolgens activeren</b>.</string>
     <string name="addons_navigator">Navigator-knop omleidingsservice</string>
-    <string name="addons_navigator_desc">Installeer en activeer vervolgens om Lightning Launcher te openen wanneer je op de <b>Meta / Navigator</b>-knop drukt.</string>
-    <string name="addons_navigator_postamble">Je kunt de Navigator nog steeds openen door nogmaals op de knop te drukken - nadat Lightning Launcher is geopend.</string>
+    <string name="addons_navigator_desc">Installeer en activeer vervolgens om Nexus Launcher te openen wanneer je op de <b>Meta / Navigator</b>-knop drukt.</string>
+    <string name="addons_navigator_postamble">Je kunt de Navigator nog steeds openen door nogmaals op de knop te drukken - nadat Nexus Launcher is geopend.</string>
     <string name="addons_install">Installeer</string>
     <string name="addons_update">Update</string>
     <string name="addons_activate">Activeer</string>
@@ -301,15 +301,15 @@
         Quest Game Tuner doorbreekt deze beperkingen, zodat je het beste haalt uit de hardware die je al bezit.
         Je kunt ook betere video\'s opnemen, advertenties blokkeren, automatisch uitschakelen en meer.
         \n
-        \Quest Game Tuner is het resultaat van honderden uren ontwikkeling, onderzoek en testen door dezelfde ontwikkelaar die Lightning Launcher heeft gemaakt.</string>
+        \Quest Game Tuner is het resultaat van honderden uren ontwikkeling, onderzoek en testen door dezelfde ontwikkelaar die Nexus Launcher heeft gemaakt.</string>
     <string name="tuner_info_desc_mqs_n">Met <b>Quest Game Tuner</b> haal je het meeste uit de hardware die je al hebt met prestatieprofielen per app en een heleboel extra functies.        
 \n        
-\n<b>Quest Game Tuner</b> maakt sommige functies mogelijk die toegankelijk zijn in Lightning Launcher.    </string>
+\n<b>Quest Game Tuner</b> maakt sommige functies mogelijk die toegankelijk zijn in Nexus Launcher.    </string>
 
     <string name="tuner_info_get">Haal Quest Game Tuner op itch.io!</string>
     <string name="apk_installer_tip">Selecteer een APK-bestand om te installeren</string>
     <string name="settings_workaround">Klik op Openen in het infovenster om Android-instellingen te openen.</string>
-<string name="shortcuts_open_this_variant">Snelkoppelingen openen deze variant van Lightning Launcher</string>
+<string name="shortcuts_open_this_variant">Snelkoppelingen openen deze variant van Nexus Launcher</string>
     <string name="shortcuts_open_this_variant_details">Als je dit uitschakelt, zullen snelkoppelingsservices proberen om je andere installatie van Lighning Launcher te openen.</string>
     <string name="manage_variants">Geïnstalleerde varianten beheren en instellingen overdragen</string>
     <string name="customize_top_bar">Werkbalk aanpassen</string>
@@ -331,7 +331,7 @@
     <string name="variant_metastore_details">Deze versie verschijnt in de native app bibliotheek van je Quest, maar mist een paar speciale functies.</string>
     <string name="variant_playstore_details">Deze versie kan worden geïnstalleerd en bijgewerkt via Google Play op Google TV-apparaten.</string>
     <string name="variant_sideload_details">Deze versie is geïnstalleerd vanaf een APK of SideQuest. Het kan zijn dat deze alleen te zien is onder \"Unofficial Sources.\".</string>
-    <string name="manage_variants_details">Je hebt meerdere varianten van Lightning Launcher geïnstalleerd. Je kunt ze vanuit dit menu beheren.</string>
+    <string name="manage_variants_details">Je hebt meerdere varianten van Nexus Launcher geïnstalleerd. Je kunt ze vanuit dit menu beheren.</string>
 
     
     <string name="transfer_dialog_title">Launcher-instellingen overbrengen</string>
@@ -356,22 +356,22 @@
     <string name="sort_recently_used_no_perm">Sorteren op recent gelanceerd</string>
     <string name="sort_recently_installed_no_perm">Sorteren op recent toegevoegd</string>
     <string name="current">★ Stroom</string>
-<string name="shortcuts_promo"><b>Snelkoppelingen maken het gemakkelijker om Lightning Launcher te openen,</b> <i>zonder</i> te hoeven zoeken in ¨onbekende bronnen.¨</string>
+<string name="shortcuts_promo"><b>Snelkoppelingen maken het gemakkelijker om Nexus Launcher te openen,</b> <i>zonder</i> te hoeven zoeken in ¨onbekende bronnen.¨</string>
 
-<string name="dmqs_0">Begrijp wat deze app (Lightning Launcher) wel en niet kan doen voordat je verder gaat</string>
+<string name="dmqs_0">Begrijp wat deze app (Nexus Launcher) wel en niet kan doen voordat je verder gaat</string>
 
     <string name="dmqs_can_0">Start apps die al op je apparaat zijn geïnstalleerd</string>
-    <string name="dmqs_can_1">Het uiterlijk van apps <i>binnen Lightning Launcher</i> categoriseren en aanpassen</string>
-    <string name="dmqs_can_2">Aanpassen hoe apps worden geopend <i>vanuit Lightning Launcher</i></string>
-    <string name="dmqs_can_3">Snelkoppelingen naar websites <i>aan Lightning Launcher</i> toevoegen</string>
+    <string name="dmqs_can_1">Het uiterlijk van apps <i>binnen Nexus Launcher</i> categoriseren en aanpassen</string>
+    <string name="dmqs_can_2">Aanpassen hoe apps worden geopend <i>vanuit Nexus Launcher</i></string>
+    <string name="dmqs_can_3">Snelkoppelingen naar websites <i>aan Nexus Launcher</i> toevoegen</string>
 
     <string name="dmqs_cant_0">Toepassingen weergeven of installeren die u niet rechtmatig hebt geïnstalleerd</string>
     <string name="dmqs_cant_1">Applicaties starten die je bezit maar niet geïnstalleerd hebt</string>
-    <string name="dmqs_cant_2">Categoriseer of pas iets aan <i>buiten de Lightning Launcher-app</i></string>
+    <string name="dmqs_cant_2">Categoriseer of pas iets aan <i>buiten de Nexus Launcher-app</i></string>
     <string name="dmqs_cant_3">Systeemfuncties wijzigen of vervangen, <i>zoals de ingebouwde app-bibliotheek/navigator</i></string>
-    <string name="dmqs_can">Lightning Launcher <b>kan</b>:</string>
-    <string name="dmqs_cant">Lightning Launcher kan <b>niet</b>:</string>
-<string name="narrow_window_message">Lightning Launcher is ontworpen voor grote schermen.        
+    <string name="dmqs_can">Nexus Launcher <b>kan</b>:</string>
+    <string name="dmqs_cant">Nexus Launcher kan <b>niet</b>:</string>
+<string name="narrow_window_message">Nexus Launcher is ontworpen voor grote schermen.        
 \n
 \nHet werkt op je apparaat, maar voelt misschien een beetje krap aan.        
 \n

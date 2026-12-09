@@ -7,7 +7,7 @@
 
     <application tools:ignore="MissingApplicationIcon">
         <!--suppress AndroidDomInspection -->
-        <activity android:name="com.threethan.LightningLauncher">
+        <activity android:name="com.threethan.NexusLauncher">
             <meta-data
                 android:name="com.oculus.vrshell.supports_blend_effects"
                 tools:node="remove" />

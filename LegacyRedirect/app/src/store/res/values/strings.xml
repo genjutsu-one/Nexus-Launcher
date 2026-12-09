@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Lightning Launcher (Store)</string>
-    <string name="service_name" translatable="false">Redirect Store to Lightning Launcher(QUEST 1)</string>
-    <string name="service_desc" translatable="false">Enable this service using the switch up top to open Lightning Launcher when you hover over the &quot;Store&quot; button on the dock. For Quest 1 on v50 only, may have issues.</string>
+    <string name="app_name" translatable="false">Nexus Launcher (Store)</string>
+    <string name="service_name" translatable="false">Redirect Store to Nexus Launcher(QUEST 1)</string>
+    <string name="service_desc" translatable="false">Enable this service using the switch up top to open Nexus Launcher when you hover over the &quot;Store&quot; button on the dock. For Quest 1 on v50 only, may have issues.</string>
 </resources>

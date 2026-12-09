@@ -19,11 +19,7 @@ public class ShortcutAccessibilityService extends AccessibilityService {
     private static final int HOVER_DELAY_MS = 500;
     private static final int LAUNCH_COOLDOWN_MS = 250;
     private static final int LAUNCH_COOLDOWN_EXTENDED_MS = 1750;
-    private static final List<String> TARGET_PACKAGES = List.of(
-            "com.threethan.launcher",
-            "com.threethan.launcher.metastore",
-            "com.threethan.launcher.playstore"
-    );
+    private static final List<String> TARGET_PACKAGES = List.of("com.nexuslauncher.quest");
 
     /**
      * Times how long you continue to hover an icon.
@@ -113,18 +109,18 @@ public class ShortcutAccessibilityService extends AccessibilityService {
         for (String packageName : targets) {
             if (triggerPackage(packageName, false)) break; // Stop after first successful launch
         }
-        Log.w("LightningLauncherService", "No eligible target found, ignoring preference");
+        Log.w("NexusLauncherService", "No eligible target found, ignoring preference");
         for (String packageName : targets) {
             if (triggerPackage(packageName, true)) break; // Stop after first successful launch
         }
     }
 
-    /** Launches a wrapped instance of Lightning Launcher if/as appropriate.
+    /** Launches a wrapped instance of Nexus Launcher if/as appropriate.
      * @param packageName The package to launch
      * @param ignoreShortcutPreference If true, will launch even if the app is blocking shortcuts
      * @return True if the app is not blocking shortcuts  */
     private boolean triggerPackage(String packageName, boolean ignoreShortcutPreference) {
-        Log.i("LightningLauncherService", "Triggered from accessibility event");
+        Log.i("NexusLauncherService", "Triggered from accessibility event");
 
         // Check if package even exists
         if (getPackageManager().getLaunchIntentForPackage(packageName) == null) {
@@ -159,7 +155,7 @@ public class ShortcutAccessibilityService extends AccessibilityService {
 
             boolean currentlyOpen = cursor.getInt(isOpenIndex) != 0;
 
-            Log.i("LightningLauncherService", "Launcher open state: " + currentlyOpen);
+            Log.i("NexusLauncherService", "Launcher open state: " + currentlyOpen);
             if (currentlyOpen) return true; // Don't launch if already open
             boolean shouldBlur = cursor.getInt(shouldBlurIndex) != 0;
 
@@ -167,13 +163,13 @@ public class ShortcutAccessibilityService extends AccessibilityService {
             return true;
         } catch (Throwable e) {
             // Old versions don't have the provider
-            Log.w("LightningLauncherService", "Error reading state", e);
+            Log.w("NexusLauncherService", "Error reading state", e);
             launchPackage(false, packageName); // Fallback to non-blurred launch
             return true;
         }
     }
 
-    /** Launch LightningLauncher with the appropriate intent */
+    /** Launch Nexus Launcher with the appropriate intent */
     private void launchPackage(boolean shouldBlur, String packageName) {
         MainActivity.packageToOpen = packageName;
 
@@ -181,7 +177,7 @@ public class ShortcutAccessibilityService extends AccessibilityService {
                 shouldBlur ? MainActivityBlur.class : MainActivity.class);
         launchIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
 
-        Log.i("LightningLauncherService", "Opening launcher activity from accessibility event");
+        Log.i("NexusLauncherService", "Opening launcher activity from accessibility event");
         startActivity(launchIntent);
     }
 

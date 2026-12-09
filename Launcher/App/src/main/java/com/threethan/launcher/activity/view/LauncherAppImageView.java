@@ -143,7 +143,7 @@ public class LauncherAppImageView extends ImageView {
         for (String testPkg : new String[] {
                 "com.android.settings",
                 "com.google.chrome",
-                "com.threethan.launcher",
+                "com.nexuslauncher.quest",
                 "com.threethan.launcher.playstore"}) {
             try {
                 someIcon = pm.getApplicationIcon(testPkg);

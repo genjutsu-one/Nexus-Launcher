@@ -1,14 +1,14 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources><string name="app_variant_unavailable">Această funcție nu este disponibilă pe %s.  <i>Căutați Lightning Launcher pe GitHub pentru mai multe informații</i>.</string>
+<resources><string name="app_variant_unavailable">Această funcție nu este disponibilă pe %s.  <i>Căutați Nexus Launcher pe GitHub pentru mai multe informații</i>.</string>
     <string name="add_group">Adaugă grup</string>
     <string name="apps_hidden">- Ascunse</string>
     <string name="migrated">Setările vechi au fost migrate</string>
     <string name="force_untranslated">Folosiți limba engleză</string>
-    <string name="force_untranslated_tip">Forțați Lightning Launcher să fie în engleză.\\n(Nu traduceți în limba dvs.)</string>
+    <string name="force_untranslated_tip">Forțați Nexus Launcher să fie în engleză.\\n(Nu traduceți în limba dvs.)</string>
     <string name="edit_mode">Mod editare</string>
     <string name="edit_mode_tip">Schimbați grupurile, adăugați site-uri web și multe altele.</string>
     <string name="new_multitasking">Închideți fereastra lansatorului după deschiderea aplicațiilor</string>
-    <string name="new_multitasking_tip">Dacă este activat, Lightning Launcher se va închide singur atunci când deschideți o aplicație.</string>
+    <string name="new_multitasking_tip">Dacă este activat, Nexus Launcher se va închide singur atunci când deschideți o aplicație.</string>
     <string name="allow_chain_launch">Utilizați lansarea nativă Quest</string>
     <string name="allow_chain_launch_tip">Lansează aplicații cu o metodă similară lansatorului implicit al Quest\.
         \nDezactivarea acestei funcții va schimba modul în care sunt organizate ferestrele și ar putea cauza probleme.</string>
@@ -32,7 +32,7 @@
     <string name="settings_main">Lansator de fulgere</string>
     <string name="settings_addons_attract">Scurtături</string>
     <string name="settings_addons">Scurtături</string>
-    <string name="settings_addons_tip">Faceți Lightning Launcher mai ușor de accesat.</string>
+    <string name="settings_addons_tip">Faceți Nexus Launcher mai ușor de accesat.</string>
     <string name="settings_update">Descărcați și instalați ultima actualizare</string>
     <string name="settings_enable_updates">Anunțați-mă de noi actualizări</string>
     <string name="settings_enable_updates_tip">Faceți clic pentru a afișa notificări pentru noile actualizări.
@@ -73,13 +73,13 @@
     <string name="show_playtimes_desc">Afișează timpul de redare pe bannerele aplicațiilor.
     \n\nRechiziționează acces la datele de utilizare</string>
     <string name="open_usage">Utilizare Date Acces</string>
-    <string name="open_usage_desc">Deschideți o pagină de setări în care puteți activa sau dezactiva posibilitatea ca aplicații precum Lighting Launcher să vă vizualizeze timpul de redare și datele de utilizare.</string>
+    <string name="open_usage_desc">Deschideți o pagină de setări în care puteți activa sau dezactiva posibilitatea ca aplicații precum Nexus Launcher să vă vizualizeze timpul de redare și datele de utilizare.</string>
     <string name="close_fully">Închideți complet lansatorul de fulgere</string>
-    <string name="close_fully_desc">Închide complet Lightning Launcher.  (Apoi îl puteți redeschide)
+    <string name="close_fully_desc">Închide complet Nexus Launcher.  (Apoi îl puteți redeschide)
         \n\nAcest lucru vă permite să rezolvați problemele fără a reporni.</string>
     <string name="playtime_charts_warn">Instalați Quest Game Tuner pentru a vizualiza graficele timpului de joc</string>
     <string name="request_playtime_title">Utilizare Date Acces necesar</string>
-    <string name="request_playtime_msg">Pentru a vedea timpul dvs. de redare în Lighting Launcher,
+    <string name="request_playtime_msg">Pentru a vedea timpul dvs. de redare în Nexus Launcher,
         \trebuie să îi acordați acces la datele de utilizare a aplicației.
         \n
         \nDacă Quest Game Tuner este de asemenea instalat, făcând clic pe timpul de redare se va deschide un grafic zilnic sau lunar.
@@ -105,7 +105,7 @@
         \nBotonul Setări va fi, de asemenea, ascuns atunci când nu vă aflați în modul Editare.\n
         \nÎn schimb, apăsați butonul înapoi pentru a deschide setările.</string>
     <string name="custom_window_size_message">Dimensiunile personalizate ale ferestrelor nu vor funcționa corect pentru fiecare aplicație.  Dacă o aplicație nu se deschide folosind o dimensiune personalizată,  reveniți la setarea „Fereastra proprie a aplicației”.</string>
-    <string name="download_browser_message">Pentru o experiență optimă, trebuie să instalați Lightning Browser pentru a deschide site-uri web în Lightning Launcher.\n
+    <string name="download_browser_message">Pentru o experiență optimă, trebuie să instalați Lightning Browser pentru a deschide site-uri web în Nexus Launcher.\n
         \n(Alternativ, puteți încerca să schimbați browserul în Setări -&gt; Setări avansate)</string>
     <string name="change_browser_message">Browserul implicit selectat nu este disponibil.
 \n        
@@ -113,7 +113,7 @@
     <string name="update_browser_message">Pentru o experiență optimă, trebuie să actualizați Lightning Browser.</string>
     <string name="download_browser_toast_main">Deschideți din nou site-ul web</string>
     <string name="download_browser_toast_bold">după finalizarea instalării</string>
-    <string name="website_title">Site-uri web în Lightning Launcher</string>
+    <string name="website_title">Site-uri web în Nexus Launcher</string>
     <string name="website_subtitle1">Accesați cu ușurință site-uri web și aplicații web</string>
     <string name="website_info1">Site-urile web vor apărea ca aplicații în lansator.\n
         \nDe asemenea, puteți căuta pe web din bara de căutare.</string>
@@ -129,8 +129,8 @@
     <string name="add_website_audio_info">Site-urile web adăugate pot reda fundal audio</string>
     <string name="add_website_group">Adăugați la %s</string>
     <string name="service_title">Servicii Shortcuts</string>
-    <string name="service_info_section_1_title">Accesați cu ușurință Lightning Launcher</string>
-    <string name="addon_dock_infoline">Prin activarea serviciului de comenzi rapide, Lightning Launcher se va deschide atunci când treceți peste pictograma aleasă din dock.</string>
+    <string name="service_info_section_1_title">Accesați cu ușurință Nexus Launcher</string>
+    <string name="addon_dock_infoline">Prin activarea serviciului de comenzi rapide, Nexus Launcher se va deschide atunci când treceți peste pictograma aleasă din dock.</string>
     <string name="service_info_section_2_title">Activați serviciul de comenzi rapide</string>
     <string name="service_info_section_2_content">1. Utilizați butonul de mai jos pentru a deschide setările de accesibilitate ale Android\.
         \n2. Selectați serviciul pe care doriți să îl activați.
@@ -160,7 +160,7 @@
     <string name="browser_quest">Deschidere în fila browser Quest</string>
     <string name="browser_quest_shortcut">Deschidere ca aplicație web Quest Browser</string>
     <string name="browser_system">Încercați să deschideți în sistemul implicit</string>
-    <string name="browser_default_tip">Selectați aplicația care va deschide site-urile web pe care le-ați adăugat la Lightning Launcher.</string>
+    <string name="browser_default_tip">Selectați aplicația care va deschide site-urile web pe care le-ați adăugat la Nexus Launcher.</string>
     <string name="new_label_duration_setting">Indicați ►Aplicații:</string>
     <string name="new_label_duration_tip">Afișați un indicator temporar \ \ ► pe aplicațiile nou adăugate și mutați-le în prima parte a sortării standard.</string>
     <string name="new_label_duration_zero">Nu se afișează</string>
@@ -194,7 +194,7 @@
     <string name="update_skip_title">Săriți peste actualizarea la versiunea %1$s?</string>
     <string name="update_skip_content">Actualizările sunt foarte recomandate și pot include remedieri importante.
         \n
-        \nDacă evitați această actualizare din cauza unei probleme, vă rugăm să o raportați la github.com/threethan/LightningLauncher
+        \nDacă evitați această actualizare din cauza unei probleme, vă rugăm să o raportați la github.com/genjutsu-one/Nexus-Launcher
         \n
         \nIndiferent de selecția dvs., puteți actualiza ulterior din setări.</string>
     <string name="update_skip_all_button">Săriți peste aceasta și actualizările viitoare</string>
@@ -218,8 +218,8 @@
     <string name="default_groups_resort_only_toast_bold">grupurile implicite selectate</string>
     <string name="toast_cant_unset_group">Setați un alt grup ca implicit pentru a-l dezactiva pe acesta</string>
     <string name="clear_icons_title">Setări implicite pentru pictograme</string>
-    <string name="clear_icons_info">Lightning Launcher stochează în cache pictograme și bannere pentru aplicații pentru o încărcare mai rapidă.</string>
-    <string name="clear_icons_info_quest">Lightning Launcher va descărca de pe internet pictograme pentru aplicațiile și jocurile Quest.
+    <string name="clear_icons_info">Nexus Launcher stochează în cache pictograme și bannere pentru aplicații pentru o încărcare mai rapidă.</string>
+    <string name="clear_icons_info_quest">Nexus Launcher va descărca de pe internet pictograme pentru aplicațiile și jocurile Quest.
         \nDe asemenea, prin ștergerea memoriei cache a pictogramelor, le descărcați din nou.</string>
     <string name="clear_icons_info_custom">Puteți seta pictograme personalizate pentru aplicații făcând clic pe pictograma din fereastra pop-up de informații a aplicației.
         \nDacă doriți, le puteți reseta și pe acestea.</string>
@@ -249,13 +249,13 @@
     \n
     \nDacă nu se instalează de aici, căutați "Android TV Launcher Manager XDA", apoi descărcați și instalați manual. (Nu va funcționa pe Fire TV)</string>
     <string name="addons_androidtv_alt">Sau… folosiți butonul Înapoi!</string>
-    <string name="addons_androidtv_alt_desc">Dacă utilizați butonul înapoi de pe telecomandă, în loc de butonul Acasă, veți reveni întotdeauna la Lightning Launcher.
+    <string name="addons_androidtv_alt_desc">Dacă utilizați butonul înapoi de pe telecomandă, în loc de butonul Acasă, veți reveni întotdeauna la Nexus Launcher.
     \n
     \Apăsând înapoi odată ce ajungeți la lansator, veți comuta doar modul de editare, împiedicându-vă să reveniți accidental la lansatorul implicit.</string>
     <string name="addons_preamble">Redirecționează lansatorul de lumini deschis atunci când treceți peste o pictogramă dock.
         \Fiecare redirecționare trebuie să fie instalată individual, apoi activată.</string>
-    <string name="addons_preamble_dock">Puteți adăuga Lighting Launcher direct la dock!</string>
-    <string name="addons_dock_button">Cum să adăugați Lightning Launcher la Dock Quest</string>
+    <string name="addons_preamble_dock">Puteți adăuga Nexus Launcher direct la dock!</string>
+    <string name="addons_dock_button">Cum să adăugați Nexus Launcher la Dock Quest</string>
     <string name="addons_dock_title">Adăugarea LL la dock</string>
     <string name="addons_dock_section_1_title">Îndepărtați o pictogramă existentă</string>
     <string name="addons_dock_section_1_content">1. Închideți toate celelalte aplicații 2D și VR.
@@ -263,22 +263,22 @@
         \n3. Faceți clic pe pictogramă și țineți-o apăsată.
         \n4. Trageți-o în jos până când se afișează \'Unpin\', apoi eliberați.</string>
     <string name="addons_dock_section_1_below">Feed, Store și People nu pot fi eliminate.</string>
-    <string name="addons_dock_section_2_title">Adaugă iconița lui Lightning Launcher\</string>
-    <string name="addons_dock_section_2_content">1. Găsiți Lightning Launcher în aplicațiile recente.
+    <string name="addons_dock_section_2_title">Adaugă iconița lui Nexus Launcher\</string>
+    <string name="addons_dock_section_2_content">1. Găsiți Nexus Launcher în aplicațiile recente.
         \n\t\t(partea dreaptă a dock-ului)
-        \n2. Trageți Lightning Launcher în partea stângă.
+        \n2. Trageți Nexus Launcher în partea stângă.
         \n3. Eliberați pentru a-l fixa pe dock.</string>
     <string name="addons_dock_section_2_below">Nu puteți avea mai mult de cinci aplicații fixate.</string>
     <string name="addons_add">Adăugați pictograma Dock</string>
     <string name="addons_redirect">Redirecționarea pictogramelor încorporate</string>
     <string name="addons_explore">Redirecționare Feed</string>
-    <string name="addons_explore_desc">Instalați apoi activați pentru a deschide Lightning Launcher atunci când apăsați butonul Horizon Feed de pe dock.</string>
+    <string name="addons_explore_desc">Instalați apoi activați pentru a deschide Nexus Launcher atunci când apăsați butonul Horizon Feed de pe dock.</string>
     <string name="addons_library">Redirecționare bibliotecă</string>
-    <string name="addons_library_desc">Instalați apoi activați pentru a deschide Lightning Launcher atunci când treceți peste butonul App Library de pe dock.</string>
+    <string name="addons_library_desc">Instalați apoi activați pentru a deschide Nexus Launcher atunci când treceți peste butonul App Library de pe dock.</string>
     <string name="addons_store">Redirecționare magazin</string>
-    <string name="addons_store_desc">Instalați apoi activați pentru a deschide Lightning Launcher atunci când treceți peste butonul Magazin de pe dock.</string>
+    <string name="addons_store_desc">Instalați apoi activați pentru a deschide Nexus Launcher atunci când treceți peste butonul Magazin de pe dock.</string>
     <string name="addons_people">Redirecționarea persoanelor</string>
-    <string name="addons_people_desc">Instalați apoi activați pentru a deschide Lightning Launcher atunci când treceți butonul Persoane pe dock.</string>
+    <string name="addons_people_desc">Instalați apoi activați pentru a deschide Nexus Launcher atunci când treceți butonul Persoane pe dock.</string>
     <string name="addons_dock_suggest_title">Comenzi rapide pentru interfața cu Dock</string>
     <string name="addons_dock_suggest_0">Dock este o bară cu ora și un rând de pictograme de aplicații - <b>care este întotdeauna prezentă sub ferestrele 2D</b>.</string>
     <string name="addons_dock_suggest_1">Dock a făcut parte din interfața cu Quest de la început, dar este înlocuită de Navigator.</string>
@@ -288,11 +288,11 @@
     <string name="addons_navigator_suggest_1">Meta lansează această nouă interfață cu utilizatorul pe unele dispozitive Quest.</string>
     <string name="addons_navigator_suggest_2">Dacă aveți Navigator, <b>nu veți avea un Dock</b>.</string>
     <string name="addons_navigator_goto_button">Am Navigator</string>
-    <string name="addons_navigator_title">Deschideți Lightning Launcher cu butonul Navigator</string>
+    <string name="addons_navigator_title">Deschideți Nexus Launcher cu butonul Navigator</string>
     <string name="addons_navigator_preamble">Trebuie să instalați aplicația de serviciu, <b>apoi să o activați.</b></string>
     <string name="addons_navigator">Serviciu de redirecționare a butonului Navigator</string>
-    <string name="addons_navigator_desc">Instalați, apoi activați, pentru a deschide Lightning Launcher atunci când apăsați butonul <b>Meta / Navigator</b>.</string>
-    <string name="addons_navigator_postamble">Veți putea în continuare deschide Navigator apăsând din nou butonul - după ce Lightning Launcher este deschis</string>
+    <string name="addons_navigator_desc">Instalați, apoi activați, pentru a deschide Nexus Launcher atunci când apăsați butonul <b>Meta / Navigator</b>.</string>
+    <string name="addons_navigator_postamble">Veți putea în continuare deschide Navigator apăsând din nou butonul - după ce Nexus Launcher este deschis</string>
     <string name="addons_install">Instalați</string>
     <string name="addons_update">Actualizare</string>
     <string name="addons_activate">Activați</string>
@@ -305,15 +305,15 @@
         Quest Game Tuner sparge aceste limite, permițându-vă să profitați la maximum de hardware-ul pe care îl dețineți deja.
         De asemenea, puteți captura videoclipuri mai bune, bloca reclamele, opri automat și multe altele.
         \n
-        \nQuest Game Tuner este rezultatul a sute de ore de dezvoltare, cercetare și testare de către același dezvoltator care a realizat Lightning Launcher.</string>
+        \nQuest Game Tuner este rezultatul a sute de ore de dezvoltare, cercetare și testare de către același dezvoltator care a realizat Nexus Launcher.</string>
     <string name="tuner_info_desc_mqs_n"><b>Quest Game Tuner</b> vă permite să profitați la maximum de hardware-ul pe care îl dețineți deja cu profiluri de performanță per aplicație și o mulțime de funcții suplimentare.        
 \n        
-\n<b>Quest Game Tuner</b> activează unele funcții care pot fi accesate în Lightning Launcher.    </string>
+\n<b>Quest Game Tuner</b> activează unele funcții care pot fi accesate în Nexus Launcher.    </string>
 
     <string name="tuner_info_get">Obțineți Quest Game Tuner pe itch.io!</string>
     <string name="apk_installer_tip">Selectați un fișier APK pentru instalare</string>
     <string name="settings_workaround">Faceți clic pe Deschidere în fereastra de informații pentru a deschide Setările Android.</string>
-<string name="shortcuts_open_this_variant">Comenzile rapide deschid această variantă de Lightning Launcher</string>
+<string name="shortcuts_open_this_variant">Comenzile rapide deschid această variantă de Nexus Launcher</string>
     <string name="shortcuts_open_this_variant_details">Dacă dezactivați această opțiune, serviciile de comandă rapidă vor încerca să deschidă cealaltă instalare a Lighning Launcher.</string>
     <string name="manage_variants">Gestionați variantele instalate și transferați setările</string>
     <string name="customize_top_bar">Personalizarea barei de instrumente</string>
@@ -335,7 +335,7 @@
     <string name="variant_metastore_details">Această versiune va apărea în biblioteca de aplicații native a Quest-ului, dar îi lipsesc câteva caracteristici speciale.</string>
     <string name="variant_playstore_details">Această versiune poate fi instalată și actualizată prin Google Play pe dispozitivele Google TV.</string>
     <string name="variant_sideload_details">Această versiune a fost instalată de la un APK sau SideQuest. Este posibil să apară doar sub \"Unofficial Sources.\"</string>
-    <string name="manage_variants_details">Aveți mai multe variante de Lightning Launcher instalate. Le puteți gestiona din acest meniu.</string>
+    <string name="manage_variants_details">Aveți mai multe variante de Nexus Launcher instalate. Le puteți gestiona din acest meniu.</string>
 
     
     <string name="transfer_dialog_title">Transferați setările lansatorului</string>
@@ -360,22 +360,22 @@
     <string name="sort_recently_used_no_perm">Sortarea după lansare recentă</string>
     <string name="sort_recently_installed_no_perm">Sortarea după adăugate recent</string>
     <string name="current">★ Curent</string>
-<string name="shortcuts_promo"><b>Shortcut-urile fac Lightning Launcher mai ușor de deschis,</b> <i>fără</i> necesitatea de a căuta prin \'surse necunoscute.\'</string>
+<string name="shortcuts_promo"><b>Shortcut-urile fac Nexus Launcher mai ușor de deschis,</b> <i>fără</i> necesitatea de a căuta prin \'surse necunoscute.\'</string>
 
-<string name="dmqs_0">Înțelegeți ce poate și ce nu poate face această aplicație (Lightning Launcher) înainte de a continua</string>
+<string name="dmqs_0">Înțelegeți ce poate și ce nu poate face această aplicație (Nexus Launcher) înainte de a continua</string>
 
     <string name="dmqs_can_0">Lansarea aplicațiilor care sunt deja instalate pe dispozitivul dvs.</string>
-    <string name="dmqs_can_1">Categorizați și ajustați aspectul aplicațiilor <i>în cadrul Lightning Launcher</i></string>
-    <string name="dmqs_can_2">Reglați modul în care aplicațiile sunt deschise <i>din Lightning Launcher</i></string>
-    <string name="dmqs_can_3">Adăugați comenzi rapide la site-uri web <i>la Lightning Launcher</i></string>
+    <string name="dmqs_can_1">Categorizați și ajustați aspectul aplicațiilor <i>în cadrul Nexus Launcher</i></string>
+    <string name="dmqs_can_2">Reglați modul în care aplicațiile sunt deschise <i>din Nexus Launcher</i></string>
+    <string name="dmqs_can_3">Adăugați comenzi rapide la site-uri web <i>la Nexus Launcher</i></string>
 
     <string name="dmqs_cant_0">Afișați sau instalați aplicații pe care nu le-ați instalat în mod legitim</string>
     <string name="dmqs_cant_1">Lansarea aplicațiilor pe care le dețineți, dar pe care nu le aveți instalate</string>
-    <string name="dmqs_cant_2">Categorizați sau ajustați orice <i>în afara aplicației Lightning Launcher</i></string>
+    <string name="dmqs_cant_2">Categorizați sau ajustați orice <i>în afara aplicației Nexus Launcher</i></string>
     <string name="dmqs_cant_3">Modificarea sau înlocuirea oricăror caracteristici ale sistemului, <i>cum ar fi biblioteca de aplicații/navigatorul încorporat</i></string>
-    <string name="dmqs_can">Lightning Launcher <b>poate</b>:</string>
-    <string name="dmqs_cant">Lightning Launcher poate <b>nu</b>:</string>
-<string name="narrow_window_message">Lightning Launcher este proiectat pentru ecrane mari.        
+    <string name="dmqs_can">Nexus Launcher <b>poate</b>:</string>
+    <string name="dmqs_cant">Nexus Launcher poate <b>nu</b>:</string>
+<string name="narrow_window_message">Nexus Launcher este proiectat pentru ecrane mari.        
 \n
 \nVa funcționa pe dispozitivul dvs., dar s-ar putea să vă simțiți un pic înghesuiți.        
 \n

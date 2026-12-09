@@ -127,8 +127,8 @@ public class LcBlurCanvas extends LcContainerView {
                     renderNode.setPosition(
                             (int) (renderRect.left * MODERN_RES_MULT),
                             (int) (renderRect.top * MODERN_RES_MULT),
-                            (int) Math.ceil(renderRect.width() * MODERN_RES_MULT),
-                            (int) Math.ceil(renderRect.height() * MODERN_RES_MULT)
+                            (int) Math.ceil(renderRect.right * MODERN_RES_MULT),
+                            (int) Math.ceil(renderRect.bottom * MODERN_RES_MULT)
                     );
                 } else {
                     renderNode.setPosition(0, 0,

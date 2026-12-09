@@ -69,7 +69,7 @@ public class AddonUpdater extends RemotePackageUpdater {
     public static final String TAG_NAVIGATOR= "Navigator Redirection Service";
 
     // Addons are currently on the main repo
-    private static final String GIT_REPO_ADDONS = "threethan/LightningLauncher";
+    private static final String GIT_REPO_ADDONS = "genjutsu-one/Nexus-Launcher";
     private static final String URL_TEMPLATE =
             "https://github.com/"+ GIT_REPO_ADDONS +"/releases/download/%s/%s.apk";
     /**
