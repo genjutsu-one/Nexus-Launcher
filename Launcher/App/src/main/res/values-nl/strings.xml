@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="app_variant_unavailable">Deze functie is niet beschikbaar op de %s.  <i>Zoek Lightning Launcher op GitHub voor meer informatie.</i></string>
+    <string name="add_group">Groep toevoegen</string>
+    <string name="apps_hidden">- Verborgen</string>
+    <string name="migrated">Oude instellingen zijn gemigreerd</string>
+    <string name="force_untranslated">Brug engelsk sprog</string>
+    <string name="force_untranslated_tip">Dwing Lightning Launcher om in het Engels te zijn.\\n(Vertaal niet naar jouw taal.)</string>
+    <string name="edit_mode">Modus Bewerken</string>
+    <string name="edit_mode_tip">Wijzig groepen, voeg websites toe en meer.</string>
+    <string name="new_multitasking">Sluit het Launcher-venster na het openen van apps</string>
+    <string name="new_multitasking_tip">Als dit is ingeschakeld, sluit Lightning Launcher zichzelf wanneer je een app opent.</string>
+    <string name="allow_chain_launch">Quest Native Launching gebruiken</string>
+    <string name="allow_chain_launch_tip">Lanceert toepassingen op een vergelijkbare manier als de standaard launcher van de Quest.
+        \Als je dit uitschakelt, verandert de indeling van vensters en kunnen er problemen ontstaan.</string>
+    <string name="icon_size">Schaal</string>
+    <string name="icon_size_tip">Doelgrootte voor pictogrammen/banners.kan variëren afhankelijk van de venstergrootte.</string>
+    <string name="icon_margin">Marge</string>
+    <string name="icon_margin_tip">Doelafstand tussen pictogrammen/banners.kan variëren afhankelijk van de venstergrootte.</string>
+    <string name="icon_corners">Hoeken</string>
+    <string name="icon_corners_tip">Rondheid van app-hoeken</string>
+
+    <string name="icon_horizontal_tip">Apps verticaal of horizontaal weergeven</string>
+
+    <string name="apps_vr">VR-apps</string>
+    <string name="apps_phone">Telefoon Apps</string>
+    <string name="apps_tv">TV-apps</string>
+    <string name="apps_panel">Panel-apps</string>
+    <string name="apps_web">Websites</string>
+    <string name="default_group">Gebruik groep als standaard voor nieuw:</string>
+    <string name="app_name_icon">Onder App Pictogrammen</string>
+    <string name="app_name_wide">Onder App Banners</string>
+    <string name="settings_main">Bliksemwerper</string>
+    <string name="settings_addons_attract">Snelkoppelingen</string>
+    <string name="settings_addons">Snelkoppelingen</string>
+    <string name="settings_addons_tip">Maak Lightning Launcher gemakkelijker toegankelijk.</string>
+    <string name="settings_update">Download en installeer de nieuwste update</string>
+    <string name="settings_enable_updates">Houd me op de hoogte van nieuwe updates</string>
+    <string name="settings_enable_updates_tip">Klik om meldingen voor nieuwe updates weer te geven.
+    \Je hebt dit eerder uitgeschakeld toen je een update oversloeg.</string>
+    <string name="behavior_header">Gedrag</string>
+    <string name="background_header">Behang &amp; Stijl</string>
+    <string name="disp_wide">Weergeven als banner</string>
+    <string name="disp_icon">Weergeven als pictogram</string>
+    <string name="disp_name">Toon altijd namen</string>
+    <string name="more_options">Meer opties</string>
+    <string name="favorite_enable">Markeren als favoriet</string>
+    <string name="favorite_disable">Verwijderen als favoriet</string>
+    <string name="advanced_header">Geavanceerde instellingen</string>
+    <string name="refresh_button">Vernieuw</string>
+    <string name="advanced_interface">Interface</string>
+    <string name="advanced_reset">Vernieuwen en resetten</string>
+    <string name="advanced_launching">Startvoorkeuren</string>
+    <string name="advanced_search">Instellingen zoeken</string>
+    <string name="advanced_backup">Instellingen back-up</string>
+    <string name="advanced_alpha">Achtergrond doorschijnendheid</string>
+    <string name="advanced_alpha_preserve">Details behouden</string>
+    <string name="advanced_alpha_preserve_tip">Behoud achtergronddetails wanneer passthrough is uitgeschakeld en gebruik</string>
+    <string name="advanced_alpha_tip">doorsnedetranslucentie wanneer deze is ingeschakeld.</string>
+    <string name="advanced_alpha_clamp">Quest 3 passthrough transparantievervaging</string>
+    <string name="advanced_alpha_clamp_tip">Zorgt voor een wazige achtergrond tijdens de passthrough. <i>Beperkt de hoeveelheid doorschijnendheid.</i></string>
+    <string name="advanced_alpha_blocked_message">Je kunt hier geavanceerde transparantie-instellingen aanpassen als je een andere achtergrond hebt ingesteld.</string>
+
+    <string name="dark_mode">Donkere modus</string>
+    <string name="dark_mode_tip">Als deze optie is ingeschakeld, worden labels wit weergegeven op een donkere achtergrond.</string>
+    <string name="enable_groups">Groepen inschakelen</string>
+    <string name="enable_groups_tip">Schakel dit uit om alle apps tegelijk weer te geven, zonder te groeperen.</string>
+    <string name="group_wider">Grotere groepen</string>
+    <string name="group_wider_tip">Vergroot de breedte van groepsknoppen</string>
+    <string name="clear_labels">Alle app-labels terugzetten naar standaard</string>
+    <string name="group_defaults_button">Standaard groepen</string>
+    <string name="icons_settings_button">Pictogrammen verversen</string>
+    <string name="show_playtimes">Speeltijden</string>
+    <string name="show_playtimes_desc">Afspeeltijd weergeven op app-banners.
+    \Vereist toegang tot gebruiksgegevens</string>
+    <string name="open_usage">Toegang tot gebruiksgegevens</string>
+    <string name="open_usage_desc">Open een instellingenpagina waar je de mogelijkheid voor apps zoals Lighting Launcher om je speeltijd en gebruiksgegevens te bekijken, kunt in- of uitschakelen.</string>
+    <string name="close_fully">Bliksemwerper volledig sluiten</string>
+    <string name="close_fully_desc">Sluit Lightning Launcher volledig af.  (U kunt het dan opnieuw openen)
+        \Hiermee kun je problemen oplossen zonder opnieuw op te starten.</string>
+    <string name="playtime_charts_warn">Installeer Quest Game Tuner om speeltijdgrafieken te bekijken</string>
+    <string name="request_playtime_title">Toegang tot gebruiksgegevens vereist</string>
+    <string name="request_playtime_msg">Om je speeltijd te zien in Lighting Launcher,
+        \moet je het toegang geven tot app-gebruiksgegevens.
+        \n
+        \Als Quest Game Tuner ook is geïnstalleerd, kun je door op de speeltijd te klikken een dagelijkse of maandelijkse grafiek openen.
+        \n
+        \Je kunt de speeltijdknop verbergen in Geavanceerde instellingen.</string>
+    <string name="long_press">Lang indrukken om te bewerken</string>
+    <string name="long_press_tip">Als deze functie is ingeschakeld, wordt de bewerkingsmodus geopend en wordt de app geselecteerd door er lang op te drukken.
+    \Uitgeschakeld: als u lang op een app drukt, worden de details weergegeven.</string>
+    <string name="reduce_motion">Beweging verminderen</string>
+    <string name="reduce_motion_tip">Schakelt animaties in de app-lijst uit.</string>
+    
+    <string name="search_web">Toon webzoekmachines in zoekopdrachten</string>
+    <string name="search_hidden">Verborgen apps weergeven in zoekopdrachten</string>
+    <string name="settings_save">Instellingen exporteren</string>
+    <string name="settings_load">Instellingen importeren</string>
+    <string name="groupings_save">Exportgroepen</string>
+    <string name="groupings_load">Groepen importeren</string>
+    <string name="reload_icon">Pictogram opnieuw instellen</string>
+    <string name="open_tuning">Afstemmen met</string>
+    <string name="open_tuning_tip">Met Quest Game Tuner kun je de resolutie, FPS en nog veel meer aanpassen!</string>
+    <string name="tuner_options">⚙</string>
+    <string name="hidden_groups_message">Als u deze optie uitschakelt, wordt de bovenste balk verborgen als u niet in de bewerkingsmodus bent. \n
+        \De instellingenknop wordt ook verborgen als je niet in de bewerkingsmodus bent
+        \Druk in plaats daarvan op de terugknop om de instellingen te openen.</string>
+    <string name="custom_window_size_message">Aangepaste venstergroottes werken niet voor elke app correct.  Als een app niet met een aangepaste grootte opent,  zet u deze instelling terug naar het venster van de app zelf.</string>
+    <string name="download_browser_message">Voor de beste ervaring moet je Lightning Browser installeren om websites te openen in Lightning Launcher
+        \(U kunt ook proberen de browser te wijzigen in Instellingen -&gt; Geavanceerde instellingen)</string>
+    <string name="change_browser_message">De geselecteerde standaardbrowser is niet beschikbaar.
+\n        
+\n<i>Wijzig de browser in Instellingen &gt; Geavanceerde instellingen.</i></string>
+    <string name="update_browser_message">Voor de beste ervaring moet je Lightning Browser bijwerken.</string>
+    <string name="download_browser_toast_main">Open de website opnieuw</string>
+    <string name="download_browser_toast_bold">nadat de installatie is voltooid</string>
+    <string name="website_title">Websites in Lightning Launcher</string>
+    <string name="website_subtitle1">Gemakkelijk toegang tot websites en webapps</string>
+    <string name="website_info1">Websites verschijnen als apps in de launcher
+        \Je kunt ook op het web zoeken via de zoekbalk.</string>
+    <string name="website_subtitle2">Audio op de achtergrond</string>
+    <string name="website_info2">Na het minimaliseren kunnen toegevoegde websites blijven draaien, afspelen en geluid opnemen totdat ze volledig zijn afgesloten. (Audiovertraging kan optreden.)</string>
+    <string name="website_subtitle3">Browserselectie</string>
+    <string name="website_info3">Op Quest toestellen kan je starten in Meta Quest Browser, die VR web content ondersteunt.
+        \De standaardinstelling kan worden ingesteld in Geavanceerde instellingen.</string>
+    <string name="add_website">Website toevoegen</string>
+    <string name="add_website_url_label">Voer een willekeurige website-URL in</string>
+    <string name="add_website_bad_url">Voer een geldige URL in</string>
+    <string name="add_website_used_url">Deze website is al in %1$s</string>
+    <string name="add_website_audio_info">Toegevoegde websites kunnen achtergrondaudio afspelen</string>
+    <string name="add_website_group">Toevoegen aan %s</string>
+    <string name="service_title">Services met snelkoppelingen</string>
+    <string name="service_info_section_1_title">Gemakkelijk toegang tot Lightning Launcher</string>
+    <string name="addon_dock_infoline">Als je de snelkoppelingsdienst inschakelt, wordt Lightning Launcher geopend wanneer je met je muis over het gekozen pictogram in het dock beweegt.</string>
+    <string name="service_info_section_2_title">De snelkoppelingsdienst inschakelen</string>
+    <string name="service_info_section_2_content">1. Gebruik de onderstaande knop om de toegankelijkheidsinstellingen van Android te openen.
+        \n2. Selecteer de service die je wilt inschakelen.
+        \n3. Schakel de service in met de bovenste schakelaar.
+        \n4. Klik op "Toestaan" als daarom wordt gevraagd.</string>
+    <string name="service_info_section_3_title">Zie je een <b>Beperkte instellingen</b>-pop-up?</string>
+    <string name="service_info_section_3_content"><b>NADAT</b> je op OK hebt geklikt in de pop-up:
+    \n5. Klik hieronder op \'App-info\'.
+    \n6. Klik op <b>(⋮)</b> en dan op <i>Beperkte instellingen toestaan</i>.
+    \n7. Sluit het instellingenvenster en probeer het opnieuw vanaf stap 1.
+    </string>
+    <string name="service_open_accessibility">Doorgaan naar Toegankelijkheidsinstellingen</string>
+    <string name="warning">Belangrijke informatie</string>
+    <string name="cancel">Annuleren</string>
+    <string name="understood">Hebbes!</string>
+    <string name="understood_long">Ik begrijp het, ga verder.</string>
+    <string name="confirm">Bevestig</string>
+    <string name="size_own">Openen in eigen venster</string>
+    <string name="size_phone">Openen in een venster in telefoonstijl</string>
+    <string name="size_small">Openen in klein 4:3-venster</string>
+    <string name="size_medium">Openen in een middelgroot venster</string>
+    <string name="size_large">Openen in groot 16:9-venster</string>
+    <string name="size_huge">Openen in een enorm 16:9-venster</string>
+    <string name="size_wide">Open in breed 21:9-venster</string>
+    <string name="browser_default_setting">Standaard voor websites:</string>
+    <string name="browser_default_in">Openen in Lightning-browser</string>
+    <string name="browser_quest">Openen in Quest Browser Tab</string>
+    <string name="browser_quest_shortcut">Openen als Quest Browser Web App</string>
+    <string name="browser_system">Probeer te openen in Systeemstandaard</string>
+    <string name="browser_default_tip">Selecteer de app waarmee u de websites opent die u aan Lightning Launcher hebt toegevoegd.</string>
+    <string name="new_label_duration_setting">►Apps aangeven:</string>
+    <string name="new_label_duration_tip">Toon een tijdelijke ► indicator op nieuw toegevoegde apps en verplaats ze naar voren in de standaardsortering.</string>
+    <string name="new_label_duration_zero">Niet weergeven</string>
+    <string name="new_label_duration_template">Gedurende %d minuten</string>
+    <string name="edit_move">Verplaats</string>
+    <string name="edit_copy">Kopie</string>
+    <string name="selection_hint_none">Klik op een app om deze te selecteren of klik hier om alles te selecteren</string>
+    <string name="selection_hint_single_move">1 app geselecteerd, klik op een groep om deze te verplaatsen</string>
+    <string name="selection_hint_single_copy">1 app geselecteerd, klik op een groep om een kopie te maken</string>
+    <string name="selection_hint_multiple_move">%d apps geselecteerd, klik op een groep om ze te verplaatsen</string>
+    <string name="selection_hint_multiple_copy">%d apps geselecteerd, klik op een groep om kopieën te maken</string>
+    <string name="selection_moved_single">Een app verplaatst naar %1$s</string>
+    <string name="selection_copied_single">Een app gekopieerd naar %1$s</string>
+    <string name="selection_moved_multiple">Verplaatst %1$d apps naar %2$s</string>
+    <string name="selection_copied_multiple">%1$d apps gekopieerd naar %2$s</string>
+    <string name="selection_hint_cleared">Selectie gewist</string>
+    <string name="selection_hint_all">Alle zichtbare apps geselecteerd</string>
+    <string name="update_title">Er is een update beschikbaar!</string>
+    <string name="update_content">U kunt bijwerken van versie %1$s naar %2$s, volledig op het apparaat.</string>
+    <string name="update_button">Ga verder</string>
+    <string name="update_skip_button">Deze update overslaan</string>
+    <string name="update_skip_toast">Overgeslagen versie</string>
+    <string name="update_skip_all_toast">Alle updates verborgen</string>
+    <string name="update_downloading_title">Laatste versie downloaden van %s</string>
+    <string name="update_downloading_content">Je zou een prompt moeten krijgen om te installeren
+    \Als je het per ongeluk hebt verworpen, geen toestemming hebt gegeven, of een foutmelding kreeg,
+    kun je het opnieuw proberen via instellingen.</string>
+    <string name="update_hide_button">Verberg</string>
+    <string name="update_failed_title">Downloaden van pakket mislukt!</string>
+    <string name="update_failed_content">Zorg voor een goede internetverbinding en probeer het later nog eens.</string>
+    <string name="update_skip_title">Bijwerken naar versie %1$s overslaan?</string>
+    <string name="update_skip_content">Updates worden ten zeerste aanbevolen en kunnen belangrijke fixes bevatten.
+        \n
+        \Als je deze update vermijdt vanwege een probleem, meld dit dan op github.com/threethan/LightningLauncher
+        \n
+        \Ongeacht je keuze kun je later updaten via de instellingen.</string>
+    <string name="update_skip_all_button">Deze en toekomstige updates overslaan</string>
+    <string name="update_skip_confirm_button">Deze update overslaan</string>
+    <string name="update_skip_cancel_button">Ontsla</string>
+    <string name="saved_settings">Configuratie opgeslagen in</string>
+    <string name="saved_settings_loading">Importeren, even geduld..</string>
+    <string name="saved_settings_error">Fout tijdens kopiëren bestand!</string>
+    <string name="default_groups_title">Standaard groepsinstellingen</string>
+    <string name="default_groups_info">Huidige standaardgroepen:          \\n%1$s         \\U kunt deze wijzigen door een groep te bewerken in bewerkingsmodus.                   \\nWat wilt u nu doen?</string>
+    <string name="default_groups_reset_groups">Alle groepen en sorteren terugzetten naar standaard</string>
+    <string name="default_groups_resort_only">Verplaats alles naar de standaardgroep</string>
+    <string name="default_groups_cancel">Ga terug, doe niets</string>
+    <string name="default_groups_reset_groups_toast_main">Groepen resetten</string>
+    <string name="default_groups_reset_groups_toast_bold">volledig!</string>
+    <string name="default_groups_resort_only_toast_main">Apps zijn verplaatst naar</string>
+    <string name="default_groups_resort_only_toast_bold">je geselecteerde standaardgroepen</string>
+    <string name="toast_cant_unset_group">Stel een andere groep in als standaard om deze groep op te heffen</string>
+    <string name="clear_icons_title">Standaard instellingen pictogrammen</string>
+    <string name="clear_icons_info">Lightning Launcher slaat pictogrammen en banners voor apps op in de cache om ze sneller te laden.</string>
+    <string name="clear_icons_info_quest">Lightning Launcher downloadt pictogrammen voor Quest apps &amp; games van het internet.
+        \Door de cache van de pictogrammen te wissen, download je deze ook opnieuw.</string>
+    <string name="clear_icons_info_custom">Je kunt aangepaste pictogrammen voor apps instellen door op het pictogram in het infovenster van de app te klikken.
+        \Als je wilt, kun je deze ook resetten.</string>
+    <string name="clear_icons_clear_cache">Pictogram-cache wissen</string>
+    <string name="clear_icons_clear_all">Aangepaste pictogrammen wissen</string>
+    <string name="clear_icons_cancel">Ga terug, doe niets</string>
+    <string name="toast_cleared_icon_cache">Pictogram cache is gewist</string>
+    <string name="toast_cleared_icon_all">Alle pictogrammen zijn teruggezet naar de standaardwaarden</string>
+    <string name="tip_info_website">Over websites toevoegen</string>
+    <string name="tip_uninstall">Verwijderen</string>
+    <string name="tip_info">Info over Android-app</string>
+    <string name="tip_charts">Bekijk de speeltijd grafieken</string>
+    <string name="tip_save_settings">Een back-up maken van alle instellingen en groepen</string>
+    <string name="tip_load_settings">Alle instellingen en groepen herstellen</string>
+    <string name="tip_hide">Verberg deze app</string>
+    <string name="tip_show">Deze app verbergen</string>
+    <string name="moved_hidden">Verplaatst naar</string>
+    <string name="moved_hidden_bold">Verborgen Groep</string>
+    <string name="moved_shown">Verplaatst naar</string>
+    <string name="addons_main_vr">Snelkoppelingen</string>
+    <string name="addons_main_tv">Snelkoppelingsopties</string>
+    <string name="addons_tv_info">Helaas beperkt Android TV de functionaliteit van toegankelijkheidsdiensten en launchers van derden.</string>
+    <string name="addons_exit">Terug naar instellingen</string>
+    <string name="addons_androidtv">Android TV Launcher Manager</string>
+    <string name="addons_androidtv_desc">Installeer een toepassing van derden waarmee u de standaardthome op Android TV kunt wijzigen.
+    \Hiervoor moet ADB Debugging zijn ingeschakeld en dit werkt mogelijk niet op elk apparaat.
+    \n
+    \Als het hier niet installeert, zoek dan "Android TV Launcher Manager XDA" op en download en installeer het handmatig (werkt niet op Fire TV)</string>
+    <string name="addons_androidtv_alt">Of… Gebruik gewoon de Terug-knop!</string>
+    <string name="addons_androidtv_alt_desc">Als je gewoon de terugknop op je afstandsbediening gebruikt in plaats van de home-knop, kom je altijd terug bij Lightning Launcher.
+    \n
+    \Als je op de terugknop drukt als je bij de launcher bent, wordt alleen de bewerkingsmodus ingeschakeld, zodat je niet per ongeluk terugkeert naar de standaard launcher.</string>
+    <string name="addons_preamble">Omleidingen openen Lighting Launcher wanneer je met de muis over een dockpictogram beweegt.
+        \Elke omleiding moet afzonderlijk worden geïnstalleerd en vervolgens geactiveerd.</string>
+    <string name="addons_preamble_dock">Je kunt Lighting Launcher direct aan je dock toevoegen!</string>
+    <string name="addons_dock_button">Hoe Lightning Launcher toevoegen aan het Quest Dock</string>
+    <string name="addons_dock_title">LL toevoegen aan het Dock</string>
+    <string name="addons_dock_section_1_title">Een bestaand pictogram verwijderen</string>
+    <string name="addons_dock_section_1_content">1. Sluit alle andere 2D en VR apps.
+        \n2. Kies een pictogram dat u wilt verwijderen. (Camera of Browser)
+        \n3. Klik op het pictogram en houd het vast.
+        \n4. Sleep het naar beneden totdat \'Unpin\' verschijnt en laat los.</string>
+    <string name="addons_dock_section_1_below">Feed, Store en People kunnen niet worden verwijderd.</string>
+    <string name="addons_dock_section_2_title">Pictogram van Lightning Launcher toevoegen</string>
+    <string name="addons_dock_section_2_content">1. Zoek Lightning Launcher in recente apps.
+        \(Rechts in het dock)
+        \n2. Sleep Lightning Launcher naar de linkerkant.
+        \n3. Laat los om hem vast te zetten in het dock.</string>
+    <string name="addons_dock_section_2_below">Je kunt niet meer dan vijf apps vastpinnen.</string>
+    <string name="addons_add">Dock pictogram toevoegen</string>
+    <string name="addons_redirect">Ingebouwde pictogrammen omleiden</string>
+    <string name="addons_explore">Feed omleiden</string>
+    <string name="addons_explore_desc">Installeer en activeer vervolgens om Lightning Launcher te openen wanneer je op de knop Horizon Feed op het dock drukt.</string>
+    <string name="addons_library">Bibliotheek omleiden</string>
+    <string name="addons_library_desc">Installeer en activeer vervolgens om Lightning Launcher te openen wanneer je met de muis over de knop App Library in het dock gaat.</string>
+    <string name="addons_store">Winkel doorsturen</string>
+    <string name="addons_store_desc">Installeer en activeer vervolgens om Lightning Launcher te openen wanneer je met de muis over de Store-knop op het dock gaat.</string>
+    <string name="addons_people">Mensen omleiden</string>
+    <string name="addons_people_desc">Installeer en activeer vervolgens om Lightning Launcher te openen wanneer je met de muis over de knop Mensen op het dock gaat.</string>
+    <string name="addons_dock_suggest_title">Snelkoppelingen voor de Dock-gebruikersinterface</string>
+    <string name="addons_dock_suggest_0">Het Dock is een balk met de tijd en een rij app-pictogrammen - <b>die altijd onder 2D-vensters staat</b>.</string>
+    <string name="addons_dock_suggest_1">Het Dock maakt al sinds het begin deel uit van de Quest-gebruikersinterface, maar wordt vervangen door de Navigator.</string>
+    <string name="addons_dock_goto_button">Ik heb de Dock</string>
+    <string name="addons_navigator_suggest_title">Snelkoppelingen voor de Navigator-gebruikersinterface</string>
+    <string name="addons_navigator_suggest_0">De Navigator is een speciale overlay die voor je 2D-vensters wordt geopend en waarmee je officiële apps kunt starten.</string>
+    <string name="addons_navigator_suggest_1">Meta rolt deze nieuwe gebruikersinterface uit naar sommige Quest-apparaten.</string>
+    <string name="addons_navigator_suggest_2">Als je de Navigator hebt, <b>heb je geen Dock.</b></string>
+    <string name="addons_navigator_goto_button">Ik heb de Navigator</string>
+    <string name="addons_navigator_title">Open Lightning Launcher met de Navigator-knop</string>
+    <string name="addons_navigator_preamble">Je moet de service-app installeren en <b>vervolgens activeren</b>.</string>
+    <string name="addons_navigator">Navigator-knop omleidingsservice</string>
+    <string name="addons_navigator_desc">Installeer en activeer vervolgens om Lightning Launcher te openen wanneer je op de <b>Meta / Navigator</b>-knop drukt.</string>
+    <string name="addons_navigator_postamble">Je kunt de Navigator nog steeds openen door nogmaals op de knop te drukken - nadat Lightning Launcher is geopend.</string>
+    <string name="addons_install">Installeer</string>
+    <string name="addons_update">Update</string>
+    <string name="addons_activate">Activeer</string>
+    <string name="addons_open">Lancering</string>
+    <string name="addons_deactivate">Deactiveer</string>
+    <string name="addons_uninstall">Verwijderen</string>
+    <string name="installing">Installeren..</string>
+    <string name="installed_successfully">Succesvol geïnstalleerd</string>
+    <string name="tuner_info_desc">Meta beperkt de prestaties van apps.
+        Quest Game Tuner doorbreekt deze beperkingen, zodat je het beste haalt uit de hardware die je al bezit.
+        Je kunt ook betere video\'s opnemen, advertenties blokkeren, automatisch uitschakelen en meer.
+        \n
+        \Quest Game Tuner is het resultaat van honderden uren ontwikkeling, onderzoek en testen door dezelfde ontwikkelaar die Lightning Launcher heeft gemaakt.</string>
+    <string name="tuner_info_desc_mqs_n">Met <b>Quest Game Tuner</b> haal je het meeste uit de hardware die je al hebt met prestatieprofielen per app en een heleboel extra functies.        
+\n        
+\n<b>Quest Game Tuner</b> maakt sommige functies mogelijk die toegankelijk zijn in Lightning Launcher.    </string>
+
+    <string name="tuner_info_get">Haal Quest Game Tuner op itch.io!</string>
+    <string name="apk_installer_tip">Selecteer een APK-bestand om te installeren</string>
+    <string name="settings_workaround">Klik op Openen in het infovenster om Android-instellingen te openen.</string>
+<string name="shortcuts_open_this_variant">Snelkoppelingen openen deze variant van Lightning Launcher</string>
+    <string name="shortcuts_open_this_variant_details">Als je dit uitschakelt, zullen snelkoppelingsservices proberen om je andere installatie van Lighning Launcher te openen.</string>
+    <string name="manage_variants">Geïnstalleerde varianten beheren en instellingen overdragen</string>
+    <string name="customize_top_bar">Werkbalk aanpassen</string>
+    <string name="quest_settings">Zoektocht Instellingen</string>
+    <string name="quest_people">Mensen</string>
+    <string name="quest_chats">Praatjes</string>
+    <string name="quest_files">Zoektocht bestanden</string>
+    <string name="quest_events">Evenementen</string>
+    <string name="quest_camera">Camera</string>
+    <string name="util_apk_installer">APK Installer</string>
+    <string name="util_tv_smart_home">Slim Thuis</string>
+    <string name="launcher_settings">Lanceerinstellingen</string>
+    <string name="android_settings">Android-instellingen</string>
+    <string name="quest_browser">Zoektocht browser</string>
+    <string name="variant_sideload">LL: Geïnstalleerde versie</string>
+    <string name="variant_metastore">LL: Quest Store-versie</string>
+    <string name="variant_playstore">LL: Google Play-versie</string>
+    <string name="transfer_to_variant">Launcher-instellingen overbrengen naar deze variant</string>
+    <string name="variant_metastore_details">Deze versie verschijnt in de native app bibliotheek van je Quest, maar mist een paar speciale functies.</string>
+    <string name="variant_playstore_details">Deze versie kan worden geïnstalleerd en bijgewerkt via Google Play op Google TV-apparaten.</string>
+    <string name="variant_sideload_details">Deze versie is geïnstalleerd vanaf een APK of SideQuest. Het kan zijn dat deze alleen te zien is onder \"Unofficial Sources.\".</string>
+    <string name="manage_variants_details">Je hebt meerdere varianten van Lightning Launcher geïnstalleerd. Je kunt ze vanuit dit menu beheren.</string>
+
+    
+    <string name="transfer_dialog_title">Launcher-instellingen overbrengen</string>
+    <string name="transfer_dialog_details">Alle instellingen, <u>inclusief groepen en sorteren</u>, worden gekopieerd van de bron (boven) naar de bestemming (onder).        
+\n<b>Dit kan niet ongedaan worden gemaakt</b></string>
+    <string name="transfer_dialog_destination_disclaimer">⚠️ De huidige instellingen van deze variant gaan verloren!</string>
+    <string name="transfer_dialog_confirm">⚠️ Instellingen voor overdracht</string>
+
+    <string name="transfer_issue_generic">Er heeft zich een probleem voorgedaan en de instellingen konden niet worden overgezet!</string>
+    <string name="transfer_issue_other_older">Werk eerst de doelvariant bij!</string>
+    <string name="transfer_issue_other_newer">Werk deze variant eerst bij!</string>
+
+    
+    <string name="default_group_2d">Apps</string>
+    <string name="default_group_vr">Spelletjes</string>
+    <string name="default_group_media">Media</string>
+
+    
+    <string name="sort_standard">Standaard sorteren</string>
+    <string name="sort_recently_used">Sorteren op recent gebruikt</string>
+    <string name="sort_recently_installed">Sorteren op recent geïnstalleerd</string>
+    <string name="sort_recently_used_no_perm">Sorteren op recent gelanceerd</string>
+    <string name="sort_recently_installed_no_perm">Sorteren op recent toegevoegd</string>
+    <string name="current">★ Stroom</string>
+<string name="shortcuts_promo"><b>Snelkoppelingen maken het gemakkelijker om Lightning Launcher te openen,</b> <i>zonder</i> te hoeven zoeken in ¨onbekende bronnen.¨</string>
+
+<string name="dmqs_0">Begrijp wat deze app (Lightning Launcher) wel en niet kan doen voordat je verder gaat</string>
+
+    <string name="dmqs_can_0">Start apps die al op je apparaat zijn geïnstalleerd</string>
+    <string name="dmqs_can_1">Het uiterlijk van apps <i>binnen Lightning Launcher</i> categoriseren en aanpassen</string>
+    <string name="dmqs_can_2">Aanpassen hoe apps worden geopend <i>vanuit Lightning Launcher</i></string>
+    <string name="dmqs_can_3">Snelkoppelingen naar websites <i>aan Lightning Launcher</i> toevoegen</string>
+
+    <string name="dmqs_cant_0">Toepassingen weergeven of installeren die u niet rechtmatig hebt geïnstalleerd</string>
+    <string name="dmqs_cant_1">Applicaties starten die je bezit maar niet geïnstalleerd hebt</string>
+    <string name="dmqs_cant_2">Categoriseer of pas iets aan <i>buiten de Lightning Launcher-app</i></string>
+    <string name="dmqs_cant_3">Systeemfuncties wijzigen of vervangen, <i>zoals de ingebouwde app-bibliotheek/navigator</i></string>
+    <string name="dmqs_can">Lightning Launcher <b>kan</b>:</string>
+    <string name="dmqs_cant">Lightning Launcher kan <b>niet</b>:</string>
+<string name="narrow_window_message">Lightning Launcher is ontworpen voor grote schermen.        
+\n
+\nHet werkt op je apparaat, maar voelt misschien een beetje krap aan.        
+\n
+\nAls je een telefoon hebt, kun je misschien beter een van de vele op telefoons gerichte launchers gebruiken die beschikbaar zijn op Google Play.</string>
+</resources>

@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:clipChildren="true"
+    android:orientation="vertical"
+    android:padding="0dp"
+    tools:ignore="TextSizeCheck">
+
+    <LinearLayout
+        android:id="@+id/itemLaunch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <View
+            android:id="@+id/view"
+            android:layout_width="500dp"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            style="@style/SettingTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="2dp"
+            android:text="@string/addons_main_vr" />
+
+
+        <include
+            layout="@layout/dialog_addons_vr_variant_switch_container" />
+
+        <LinearLayout
+            android:id="@+id/addToDockSuggest"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <TextView
+                style="@style/SettingSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center|start"
+                android:text="@string/addons_add" />
+
+            <TextView
+                style="@style/SettingsText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.7"
+                android:background="@drawable/lc_bkg_button_top"
+                android:gravity="bottom|center"
+                android:minHeight="30sp"
+                android:text="@string/addons_preamble_dock" />
+
+            <TextView
+                android:id="@+id/addToDockButton"
+                style="@style/SettingButtonLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:background="@drawable/lc_bkg_button_bottom"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:singleLine="true"
+                android:text="@string/addons_dock_button"
+                android:textStyle="bold"
+                tools:ignore="NestedWeights"/>
+
+        </LinearLayout>
+
+        <TextView
+            style="@style/SettingSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center|start"
+            android:text="@string/addons_redirect" />
+
+        <TextView
+            style="@style/SettingsText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.7"
+            android:background="@drawable/lc_bkg_button_top"
+            android:gravity="bottom|center"
+            android:minHeight="50sp"
+            android:text="@string/addons_preamble" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/lc_bkg_button_middle"
+            android:backgroundTint="#8000"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="10dp"
+                android:orientation="horizontal"
+                tools:ignore="UseCompoundDrawables">
+
+                <ImageView
+                    android:id="@+id/icon"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:layout_marginEnd="10dp"
+                    android:src="@drawable/ic_icon_grey"
+                    tools:ignore="DuplicateIds" />
+
+                <TextView
+                    style="@style/SettingSubtitle"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center|start"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="0dp"
+                    android:layout_weight="1"
+                    android:paddingStart="0dp"
+                    android:paddingTop="0dp"
+                    android:paddingEnd="0dp"
+                    android:paddingBottom="0dp"
+                    android:text="@string/addons_library" />
+
+            </LinearLayout>
+
+            <include
+                android:id="@+id/addonLibrary"
+                layout="@layout/addon_buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="35dp"
+                android:layout_marginBottom="10dp" />
+
+            <TextView
+                style="@style/SettingsText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="45dp"
+                android:minHeight="60sp"
+                android:text="@string/addons_library_desc" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/lc_bkg_button_middle"
+            android:backgroundTint="#8000"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="10dp"
+                android:orientation="horizontal"
+                tools:ignore="UseCompoundDrawables">
+
+                <ImageView
+                    android:id="@+id/icon"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:layout_marginEnd="10dp"
+                    android:src="@drawable/ic_icon_orange"
+                    tools:ignore="DuplicateIds" />
+
+                <TextView
+                    style="@style/SettingSubtitle"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center|start"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="0dp"
+                    android:layout_weight="1"
+                    android:paddingStart="0dp"
+                    android:paddingTop="0dp"
+                    android:paddingEnd="0dp"
+                    android:paddingBottom="0dp"
+                    android:text="@string/addons_store" />
+
+            </LinearLayout>
+
+            <include
+                android:id="@+id/addonStore"
+                layout="@layout/addon_buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="35dp"
+                android:layout_marginBottom="10dp" />
+
+            <TextView
+                style="@style/SettingsText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="45dp"
+                android:minHeight="60sp"
+                android:text="@string/addons_store_desc" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/lc_bkg_button_middle"
+            android:backgroundTint="#8000"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="10dp"
+                android:orientation="horizontal"
+                tools:ignore="UseCompoundDrawables">
+
+                <ImageView
+                    android:id="@+id/icon"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:layout_marginEnd="10dp"
+                    android:src="@drawable/ic_icon_purple"
+                    tools:ignore="DuplicateIds" />
+
+                <TextView
+                    style="@style/SettingSubtitle"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center|start"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="0dp"
+                    android:layout_weight="1"
+                    android:paddingStart="0dp"
+                    android:paddingTop="0dp"
+                    android:paddingEnd="0dp"
+                    android:paddingBottom="0dp"
+                    android:text="@string/addons_people" />
+
+            </LinearLayout>
+
+            <include
+                android:id="@+id/addonPeople"
+                layout="@layout/addon_buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="35dp"
+                android:layout_marginBottom="10dp" />
+
+            <TextView
+                style="@style/SettingsText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="45dp"
+                android:minHeight="60sp"
+                android:text="@string/addons_people_desc" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/lc_bkg_button_bottom"
+            android:backgroundTint="#8000"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="10dp"
+                android:orientation="horizontal"
+                tools:ignore="UseCompoundDrawables">
+
+                <ImageView
+                    android:id="@+id/icon"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:layout_marginEnd="10dp"
+                    android:src="@drawable/ic_icon_blue"
+                    tools:ignore="DuplicateIds" />
+
+                <TextView
+                    style="@style/SettingSubtitle"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center|start"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="0dp"
+                    android:layout_weight="1"
+                    android:paddingStart="0dp"
+                    android:paddingTop="0dp"
+                    android:paddingEnd="0dp"
+                    android:paddingBottom="0dp"
+                    android:text="@string/addons_explore" />
+
+            </LinearLayout>
+
+            <include
+                android:id="@+id/addonFeed"
+                layout="@layout/addon_buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="35dp"
+                android:layout_marginBottom="10dp" />
+
+            <TextView
+                style="@style/SettingsText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="45dp"
+                android:layout_marginBottom="8dp"
+                android:minHeight="49sp"
+                android:text="@string/addons_explore_desc" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/addonIndeterminateGotoButton"
+            style="@style/SettingButtonLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/lc_bkg_button"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:singleLine="true"
+            android:text="@string/addons_navigator_suggest_title" />
+
+        <TextView
+            android:id="@+id/exitButton"
+            style="@style/SettingButtonLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/lc_bkg_button"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp"
+            android:singleLine="true"
+            android:text="@string/addons_exit"
+            tools:ignore="NestedWeights">
+
+        </TextView>
+
+    </LinearLayout>
+</ScrollView>

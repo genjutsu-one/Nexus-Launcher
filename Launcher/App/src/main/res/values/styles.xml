@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="ThemeOverlay.Standard" parent="android:Theme.Material.NoActionBar">
+
+        <item name="android:windowBackground">#2a2a2c</item>
+
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:fontFamily">@font/sansserif</item>
+        <item name="android:colorPrimary">#2A2A2C</item>
+
+        <item name="android:spinnerStyle">@style/customSpinner</item>
+        <item name="android:labelTextSize">24sp</item>
+        <item name="android:textSize">16sp</item>
+
+        <item name="android:windowSplashScreenBackground" tools:ignore="NewApi">#333</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:ignore="NewApi">@mipmap/splash</item>
+
+        <item name="colorControlNormal">#FFF</item>
+        <item name="android:textColor">#FFF</item>
+
+        <item name="buttonCornerRadius">13dp</item>
+    </style>
+
+    <style name="SettingTitle">
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_marginTop">-1dp</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:paddingBottom">10dp</item>
+    </style>
+    <style name="SettingSubtitle">
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">7dp</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+    </style>
+    <style name="SettingBullet">
+        <item name="android:drawableStart">@drawable/ic_bullet_inset</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:lineSpacingExtra">-4dp</item>
+        <item name="android:minLines">2</item>
+    </style>
+
+    <style name="FlipperTitle">
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:paddingStart">15dp</item>
+        <item name="android:paddingEnd">15dp</item>
+    </style>
+    <style name="FlipperText">
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:paddingStart">15dp</item>
+        <item name="android:layout_marginEnd">25dp</item>
+        <item name="android:layout_marginBottom">12dp</item>
+    </style>
+
+    <style name="SettingButtonLabel">
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:paddingRight">6dp</item>
+        <item name="android:gravity">left|center_vertical</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="SettingsText">
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingExtra">3sp</item>
+    </style>
+
+    <style name="ToastText">
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="buttonHighlight">
+        <item name="android:textColor">#000</item>
+        <item name="android:backgroundTint">@color/color_button_highlight</item>
+        <item name="android:backgroundTintMode">add</item>
+        <item name="android:drawableTint">#000</item>
+        <item name="android:foreground">@drawable/lc_fg_focusable</item>
+    </style>
+    <style name="customSpinner">
+        <item name="android:background">@drawable/lc_bkg_spinner</item>
+        <item name="android:foregroundGravity">center_vertical|right</item>
+        <item name="android:gravity">center_vertical|left</item>
+        <item name="android:popupBackground">@drawable/bkg_spinner_popup</item>
+        <item name="android:spinnerMode">dropdown</item>
+
+    </style>
+</resources>

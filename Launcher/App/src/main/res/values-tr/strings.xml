@@ -1,0 +1,383 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="app_variant_unavailable">Bu özellik %s üzerinde mevcut değil.  <i>Daha fazla bilgi için GitHub\'da Lightning Launcher\'ı arayın.</i></string>
+    <string name="add_group">Grup Ekle</string>
+    <string name="apps_hidden">- Gizli</string>
+    <string name="migrated">Eski ayarlar taşındı</string>
+    <string name="force_untranslated">İngilizce Dilini Kullan</string>
+    <string name="force_untranslated_tip">Lightning Launcher\'ın İngilizce olmasını zorunlu kılın.\\n(Kendi dilinize çevirmeyin.)</string>
+    <string name="edit_mode">Düzenleme Modu</string>
+    <string name="edit_mode_tip">Grupları değiştirin, web siteleri ekleyin ve daha fazlasını yapın.</string>
+    <string name="new_multitasking">Uygulamaları açtıktan sonra Başlatıcı penceresini kapatma</string>
+    <string name="new_multitasking_tip">Etkinleştirilirse, bir uygulamayı açtığınızda Lightning Launcher kendini kapatır.</string>
+    <string name="allow_chain_launch">Quest Native Başlatmayı Kullanın</string>
+    <string name="allow_chain_launch_tip">Uygulamaları Quest\'in varsayılan başlatıcısına benzer bir yöntemle başlatır.
+        \nBunu kapatmak pencerelerin düzenlenme şeklini değiştirir ve sorunlara neden olabilir.</string>
+    <string name="icon_size">Ölçek</string>
+    <string name="icon_size_tip">Simgeler/afişler için hedef boyut.\nPencere boyutuna göre değişebilir.</string>
+    <string name="icon_margin">Marj</string>
+    <string name="icon_margin_tip">Simgeler/afişler arasındaki hedef aralığı.\nPencere boyutuna göre değişebilir.</string>
+    <string name="icon_corners">Köşeler</string>
+    <string name="icon_corners_tip">Uygulama köşelerinin yuvarlaklığı</string>
+
+    <string name="icon_horizontal_tip">Uygulamaları dikey veya yatay olarak listeleme</string>
+
+    <string name="apps_vr">VR Uygulamaları</string>
+    <string name="apps_phone">Telefon Uygulamaları</string>
+    <string name="apps_tv">TV Uygulamaları</string>
+    <string name="apps_panel">Panel Uygulamaları</string>
+    <string name="apps_web">Web Siteleri</string>
+    <string name="default_group">Yeni için grubu varsayılan olarak kullanın:</string>
+    <string name="app_name_icon">Uygulama Simgelerinin Altında</string>
+    <string name="app_name_wide">Uygulama Afişlerinin Altında</string>
+    <string name="settings_main">Yıldırım Fırlatıcı</string>
+    <string name="settings_addons_attract">Kısayollar</string>
+    <string name="settings_addons">Kısayollar</string>
+    <string name="settings_addons_tip">Lightning Launcher\'a erişimi kolaylaştırın.</string>
+    <string name="settings_update">Son Güncellemeyi İndirin ve Yükleyin</string>
+    <string name="settings_enable_updates">Yeni Güncellemeleri Bana Bildir</string>
+    <string name="settings_enable_updates_tip">Yeni güncellemeler için bildirimleri göstermek için tıklayın.
+    \nDaha önce bir güncellemeyi atlarken bunu kapatmıştınız.</string>
+    <string name="behavior_header">Davranış</string>
+    <string name="background_header">Duvar Kağıdı &amp; Stil</string>
+    <string name="disp_wide">Banner Olarak Göster</string>
+    <string name="disp_icon">Simge Olarak Göster</string>
+    <string name="disp_name">Her Zaman İsimleri Göster</string>
+    <string name="more_options">Daha Fazla Seçenek</string>
+    <string name="favorite_enable">Favori olarak işaretle</string>
+    <string name="favorite_disable">Favori olarak işaretlemeyi kaldır</string>
+    <string name="advanced_header">Gelişmiş Ayarlar</string>
+    <string name="refresh_button">Yenile</string>
+    <string name="advanced_interface">Arayüz</string>
+    <string name="advanced_reset">Yenile ve Sıfırla</string>
+    <string name="advanced_launching">Başlatma Tercihleri</string>
+    <string name="advanced_search">Arama Ayarları</string>
+    <string name="advanced_backup">Ayarlar Yedekleme</string>
+    <string name="advanced_alpha">Arka Plan Saydamlığı</string>
+    <string name="advanced_alpha_preserve">Ayrıntıları Koru</string>
+    <string name="advanced_alpha_preserve_tip">Geçiş kapalıyken arka plan ayrıntılarını koru ve açıkken kesitsel yarı saydamlığı kullan.</string>
+    <string name="advanced_alpha_tip">Lightning Launcher\'ın arka planını geçişte yarı saydam hale getirir.</string>
+    <string name="advanced_alpha_clamp">Görev 3 geçiş şeffaflığı bulanıklığı</string>
+    <string name="advanced_alpha_clamp_tip">Geçiş sırasında bulanık bir arka plana izin verir. <i>Yarı saydamlık miktarını sınırlar.</i></string>
+    <string name="advanced_alpha_blocked_message">Farklı bir duvar kağıdı ayarlarsanız gelişmiş saydamlık ayarlarını buradan yapabilirsiniz.</string>
+
+    <string name="dark_mode">Karanlık Mod</string>
+    <string name="dark_mode_tip">Açıksa, etiketler koyu bir arka plan üzerinde beyaz görünecektir.</string>
+    <string name="enable_groups">Grupları Etkinleştir</string>
+    <string name="enable_groups_tip">Gruplama yapmadan tüm uygulamaları aynı anda göstermek için bunu kapatın.</string>
+    <string name="group_wider">Daha Geniş Gruplar</string>
+    <string name="group_wider_tip">Grup düğmelerinin genişliğini artırır</string>
+    <string name="clear_labels">Tüm Uygulama Etiketlerini Varsayılana Sıfırla</string>
+    <string name="group_defaults_button">Varsayılan Gruplar</string>
+    <string name="icons_settings_button">Yenileme Simgeleri</string>
+    <string name="show_playtimes">Oyun Saatlerini Göster</string>
+    <string name="show_playtimes_desc">Uygulama afişlerinde oynatma süresini gösterin.
+    \n\nKullanım verisi erişimi gerektirir</string>
+    <string name="open_usage">Kullanım Verisi Erişimi</string>
+    <string name="open_usage_desc">Lighting Launcher gibi uygulamaların oynatma süresi ve kullanım verilerinizi görüntüleme özelliğini açıp kapatabileceğiniz bir ayarlar sayfası açın.</string>
+    <string name="close_fully">Yıldırım Fırlatıcıyı Tamamen Kapatın</string>
+    <string name="close_fully_desc">Lightning Launcher\'ı tamamen kapatır.  (Daha sonra yeniden açabilirsiniz)
+        \n\nBu, sorunları yeniden başlatmadan gidermenizi sağlar.</string>
+    <string name="playtime_charts_warn">Oyun süresi çizelgelerini görüntülemek için Quest Game Tuner\'ı yükleyin</string>
+    <string name="request_playtime_title">Kullanım Veri Erişimi Gerekli</string>
+    <string name="request_playtime_msg">Lighting Launcher\'da oyun sürenizi görmek için,
+        \nuygulama kullanım verilerine erişim izni vermeniz gerekir.
+        \n
+        \nEğer Quest Game Tuner da yüklüyse, oyun süresine tıkladığınızda günlük veya aylık bir grafik açılır.
+        \n
+        \nGelişmiş Ayarlar\'da oynatma süresi düğmesini gizleyebilirsiniz.</string>
+    <string name="long_press">Düzenlemek için Uzun Basın</string>
+    <string name="long_press_tip">Açıkken, bir uygulamaya uzun basıldığında düzenleme moduna girilir ve uygulama seçilir.
+    \nKapalıyken, bir uygulamaya uzun basıldığında ayrıntılar gösterilir.</string>
+    <string name="reduce_motion">Hareketi Azaltın</string>
+    <string name="reduce_motion_tip">Uygulama listesindeki animasyonları devre dışı bırakır.</string>
+    
+    <string name="search_web">Aramalarda Web Arama Motorlarını Göster</string>
+    <string name="search_hidden">Aramalarda Gizli Uygulamaları Göster</string>
+    <string name="settings_save">Dışa Aktarma Ayarları</string>
+    <string name="settings_load">Ayarları İçe Aktar</string>
+    <string name="groupings_save">İhracat Gruplamaları</string>
+    <string name="groupings_load">Gruplamaları İçe Aktarma</string>
+    <string name="reload_icon">Sıfırlama Simgesi</string>
+    <string name="open_tuning">Ile ayarlayın</string>
+    <string name="open_tuning_tip">Quest Game Tuner çözünürlüğü, FPS\'yi ve daha fazlasını ayarlamanızı sağlar!</string>
+    <string name="tuner_options">⚙</string>
+    <string name="hidden_groups_message">Bu seçeneğin kapatılması, Düzenleme Modunda değilken üst çubuğu gizleyecektir. \n
+        \nAyarlar düğmesi Düzenleme Modunda değilken de gizlenecektir.\n
+        \nBunun yerine, ayarları açmak için geri düğmesine basın.</string>
+    <string name="custom_window_size_message">Özel pencere boyutları her uygulama için doğru şekilde çalışmayacaktır.  Bir uygulama özel bir boyut kullanarak açılmazsa,  bu ayarı Uygulamanın Kendi Penceresi\'ne geri döndürün.</string>
+    <string name="download_browser_message">En iyi deneyim için, Lightning Launcher\'da web sitelerini açmak için Lightning Browser\'ı yüklemeniz gerekir.\n
+        \n(Alternatif olarak, tarayıcıyı Ayarlar -&gt; Gelişmiş Ayarlar\'da değiştirmeyi deneyebilirsiniz)</string>
+    <string name="change_browser_message">Seçilen varsayılan tarayıcı kullanılamıyor.
+\n        
+\n<i>Ayarlar &gt; Gelişmiş Ayarlar bölümünden tarayıcıyı değiştirin.</i></string>
+    <string name="update_browser_message">En iyi deneyim için Lightning Browser\'ı güncellemeniz gerekir.</string>
+    <string name="download_browser_toast_main">Web sitesini tekrar açın</string>
+    <string name="download_browser_toast_bold">kurulum tamamlandıktan sonra</string>
+    <string name="website_title">Lightning Launcher\'daki Web Siteleri</string>
+    <string name="website_subtitle1">Web Sitelerine ve Web Uygulamalarına Kolayca Erişin</string>
+    <string name="website_info1">Web siteleri başlatıcıda uygulama olarak görünecektir.\n
+        \nArama çubuğundan da web\'de arama yapabilirsiniz.</string>
+    <string name="website_subtitle2">Arka Planda Ses</string>
+    <string name="website_info2">Eklenen web siteleri simge durumuna küçültüldükten sonra tamamen kapatılana kadar çalışmaya, çalmaya ve ses kaydetmeye devam edebilir. (Ses gecikmesi meydana gelebilir.)\n</string>
+    <string name="website_subtitle3">Tarayıcı Seçimi</string>
+    <string name="website_info3">Quest cihazlarında, VR web içeriğini destekleyen Meta Quest Browser\'da başlatabilirsiniz.
+        \nVarsayılan ayar Gelişmiş Ayarlar\'dan yapılabilir.</string>
+    <string name="add_website">Web Sitesi Ekleme</string>
+    <string name="add_website_url_label">Herhangi Bir Web Sitesi URL\'si Girin</string>
+    <string name="add_website_bad_url">Geçerli bir URL girin</string>
+    <string name="add_website_used_url">Bu web sitesi zaten %1$s içinde</string>
+    <string name="add_website_audio_info">Eklenen web siteleri arka plan sesi çalabilir</string>
+    <string name="add_website_group">S\'ye ekle %s</string>
+    <string name="service_title">Kısayol Hizmetleri</string>
+    <string name="service_info_section_1_title">Lightning Launcher\'a Kolayca Erişin</string>
+    <string name="addon_dock_infoline">Kısayol hizmetini etkinleştirdiğinizde, dock üzerinde seçilen simgenin üzerine geldiğinizde Lightning Launcher açılacaktır.</string>
+    <string name="service_info_section_2_title">Kısayol Hizmetini Etkinleştirme</string>
+    <string name="service_info_section_2_content">1. Android\'in erişilebilirlik ayarlarını açmak için aşağıdaki düğmeyi kullanın.
+        \n2. Etkinleştirmek istediğiniz hizmeti seçin.
+        \n3. Üstteki anahtar ile hizmeti açın.
+        \n4. İstendiğinde "İzin Ver" seçeneğine tıklayın.</string>
+    <string name="service_info_section_3_title"><b>Kısıtlanmış Ayarlar</b> açılır penceresini mi görüyorsunuz?</string>
+    <string name="service_info_section_3_content">Açılır pencerede Tamam\'a tıkladıktan <b>SONRA</b>:
+    \n5. Aşağıdaki \'Uygulama Bilgisi\'ne tıklayın.
+    \n6. <b>(⋮)</b> simgesine, ardından <i>Kısıtlanmış ayarlara izin ver</i> öğesine tıklayın.
+    \n7. Ayarlar penceresini kapatın ve 1. adımdan tekrar deneyin.
+    </string>
+    <string name="service_open_accessibility">Erişilebilirlik Ayarlarına Devam Et</string>
+    <string name="warning">Önemli Bilgiler</string>
+    <string name="cancel">İptal</string>
+    <string name="understood">Tamamdır!</string>
+    <string name="understood_long">Anladım, lütfen devam edin.</string>
+
+    <string name="confirm">Onaylayın</string>
+    <string name="size_own">App\'in Kendi Penceresinde Aç</string>
+    <string name="size_phone">Telefon Tarzı Pencerede Aç</string>
+    <string name="size_small">Küçük 4:3 Pencerede Aç</string>
+    <string name="size_medium">Orta Boyutlu Pencerede Aç</string>
+    <string name="size_large">Büyük 16:9 Pencerede Aç</string>
+    <string name="size_huge">Büyük 16:9 Pencerede Açın</string>
+    <string name="size_wide">Geniş 21:9 Pencerede Açın</string>
+    <string name="browser_default_setting">Web Siteleri için Varsayılan:</string>
+    <string name="browser_default_in">Lightning Browser\'da Aç</string>
+    <string name="browser_quest">Görev Tarayıcı Sekmesinde Aç</string>
+    <string name="browser_quest_shortcut">Quest Browser Web Uygulaması Olarak Aç</string>
+    <string name="browser_system">Sistem Varsayılanında Açmayı Deneyin</string>
+    <string name="browser_default_tip">Lightning Launcher\'a eklediğiniz web sitelerini açacak uygulamayı seçin.</string>
+    <string name="new_label_duration_setting">►Uygulamalar\'ı göster:</string>
+    <string name="new_label_duration_tip">Yeni eklenen uygulamalarda geçici\ \ ► göstergesini gösterin ve bunları standart sıralamanın önüne taşıyın.</string>
+    <string name="new_label_duration_zero">Gösterme</string>
+    <string name="new_label_duration_template">%d dakika boyunca</string>
+    <string name="edit_move">Anlaşıldı</string>
+    <string name="edit_copy">Kopyala</string>
+    <string name="selection_hint_none">Seçmek için bir uygulamaya tıklayın veya tümünü seçmek için buraya tıklayın</string>
+    <string name="selection_hint_single_move">1 uygulama seçili, taşımak için bir gruba tıklayın</string>
+    <string name="selection_hint_single_copy">1 uygulama seçili, kopyalamak için bir gruba tıklayın</string>
+    <string name="selection_hint_multiple_move">%d uygulama seçili, taşımak için bir gruba tıklayın</string>
+    <string name="selection_hint_multiple_copy">%d uygulama seçili, kopya yapmak için bir gruba tıklayın</string>
+    <string name="selection_moved_single">Bir uygulamayı %1$s\'ye taşıdı</string>
+    <string name="selection_copied_single">Bir uygulamayı %1$s\'ye kopyaladı</string>
+    <string name="selection_moved_multiple">%1$d uygulamaları %2$s\'ye taşıdı</string>
+    <string name="selection_copied_multiple">%1$d uygulamayı %2$s\'ye kopyaladı</string>
+    <string name="selection_hint_cleared">Seçim temizlendi</string>
+    <string name="selection_hint_all">Görünür tüm uygulamaları seçti</string>
+    <string name="update_title">Bir güncelleme mevcut!</string>
+    <string name="update_content">%1$s sürümünden %2$s sürümüne tamamen cihaz üzerinde güncelleme yapabilirsiniz.</string>
+    <string name="update_button">Devam et</string>
+    <string name="update_skip_button">Bu Güncellemeyi Atlayın</string>
+    <string name="update_skip_toast">Atlanan sürüm</string>
+    <string name="update_skip_all_toast">Tüm güncellemeler gizli</string>
+    <string name="update_downloading_title">En Son %s Sürümü İndiriliyor</string>
+    <string name="update_downloading_content">Kısa süre içinde yükleme için bir istem alacaksınız.\n
+    \nYanlışlıkla reddettiyseniz, izin vermediyseniz veya bir hata aldıysanız,
+    ayarlardan tekrar deneyebilirsiniz.</string>
+    <string name="update_hide_button">Gizle</string>
+    <string name="update_failed_title">Paket indirilemedi!</string>
+    <string name="update_failed_content">İyi bir internet bağlantınız olduğundan emin olun ve daha sonra tekrar deneyin.</string>
+    <string name="update_skip_title">%1$s sürümüne güncellemeyi atla?</string>
+    <string name="update_skip_content">Güncellemeler şiddetle tavsiye edilir ve önemli düzeltmeler içerebilir.
+        \n
+        \nBir sorun nedeniyle bu güncellemeden kaçınıyorsanız, lütfen github.com/threethan/LightningLauncher adresinden bildirin
+        \n
+        \nSeçiminiz ne olursa olsun, daha sonra ayarlardan güncelleme yapabilirsiniz.</string>
+    <string name="update_skip_all_button">Bunu ve Gelecek Güncellemeleri Atlayın</string>
+    <string name="update_skip_confirm_button">Bu Güncellemeyi Atlayın</string>
+    <string name="update_skip_cancel_button">Dağılın</string>
+    <string name="saved_settings">Yapılandırmayı şu adrese kaydeder</string>
+    <string name="saved_settings_loading">İçe aktarılıyor, lütfen bekleyin..</string>
+    <string name="saved_settings_error">Dosya kopyalanırken hata oluştu!</string>
+    <string name="default_groups_title">Varsayılan Grup Ayarları</string>
+    <string name="default_groups_info">Mevcut Varsayılan Gruplar:\n
+        \n%1$s\n
+        \nBunları düzenleme modunda bir grubu düzenleyerek değiştirebilirsiniz.
+        \n
+        \nŞimdi ne yapmak istersiniz?</string>
+    <string name="default_groups_reset_groups">Tüm Grupları ve Sıralamayı Varsayılana Sıfırla</string>
+    <string name="default_groups_resort_only">Her şeyi Varsayılan Grubuna taşıma</string>
+    <string name="default_groups_cancel">Geri Dön, Hiçbir Şey Yapma</string>
+    <string name="default_groups_reset_groups_toast_main">Grupları sıfırla</string>
+    <string name="default_groups_reset_groups_toast_bold">tamamen!</string>
+    <string name="default_groups_resort_only_toast_main">Uygulamalar şu adrese taşındı</string>
+    <string name="default_groups_resort_only_toast_bold">seçtiğiniz varsayılan gruplar</string>
+    <string name="toast_cant_unset_group">Bu grubun ayarını kaldırmak için başka bir grubu varsayılan olarak ayarlayın</string>
+    <string name="clear_icons_title">Varsayılan Simge Ayarları</string>
+    <string name="clear_icons_info">Lightning Launcher, daha hızlı yükleme için uygulamalar için simgeleri ve banner\'ları önbelleğe alır.</string>
+    <string name="clear_icons_info_quest">Lightning Launcher, Quest uygulamaları ve oyunları için simgeleri internetten indirecektir.
+        \Simge önbelleğini temizleyerek, bunları da yeniden indirirsiniz.</string>
+    <string name="clear_icons_info_custom">Uygulamanın bilgi açılır penceresindeki simgeye tıklayarak uygulamalar için özel simgeler ayarlayabilirsiniz.
+        \nİsterseniz bunları sıfırlayabilirsiniz de.</string>
+    <string name="clear_icons_clear_cache">Simge Önbelleğini Temizle</string>
+    <string name="clear_icons_clear_all">Özel Simgeleri Temizle</string>
+    <string name="clear_icons_cancel">Geri Dön, Hiçbir Şey Yapma</string>
+    <string name="toast_cleared_icon_cache">Simge önbelleği temizlendi</string>
+    <string name="toast_cleared_icon_all">Tüm simgeler varsayılana sıfırlandı</string>
+    <string name="tip_info_website">Web Sitesi Ekleme Hakkında</string>
+    <string name="tip_uninstall">Kaldırma / Kaldırma</string>
+    <string name="tip_info">Android Uygulama Bilgisi</string>
+    <string name="tip_charts">Oyun Süresi Çizelgelerini Görüntüle\nin Quest Oyun Ayarlayıcı</string>
+    <string name="tip_save_settings">Tüm Ayarları ve Gruplamaları Yedekle</string>
+    <string name="tip_load_settings">Tüm Ayarları ve Gruplamaları Geri Yükle</string>
+    <string name="tip_hide">Bu Uygulamayı Gizle</string>
+    <string name="tip_show">Bu Uygulamayı Gizlemeyi Kaldır</string>
+    <string name="moved_hidden">Şuraya taşındı</string>
+    <string name="moved_hidden_bold">Gizli Grup</string>
+    <string name="moved_shown">Şuraya taşındı</string>
+    <string name="addons_main_vr">Kısayollar</string>
+    <string name="addons_main_tv">Kısayol Seçenekleri</string>
+    <string name="addons_tv_info">Ne yazık ki Android TV, erişilebilirlik hizmetlerinin ve üçüncü taraf başlatıcıların işlevselliğini sınırlıyor.</string>
+    <string name="addons_exit">Ayarlara Geri Dön</string>
+    <string name="addons_androidtv">Android TV Başlatıcı Yöneticisi</string>
+    <string name="addons_androidtv_desc">Android TV\'de varsayılan ana ekranı değiştirmenize izin verebilecek üçüncü taraf bir uygulama yükleyin.
+    \nBu, ADB Hata Ayıklama\'nın etkinleştirilmesini gerektirir ve her cihazda çalışmayabilir.
+    \n
+    \Buradan yüklenmezse, "Android TV Launcher Manager XDA "ya bakın, ardından manuel olarak indirin ve yükleyin (Fire TV\'de çalışmayacaktır)</string>
+    <string name="addons_androidtv_alt">Ya da… Sadece Geri Düğmesini Kullanın!</string>
+    <string name="addons_androidtv_alt_desc">Ana ekran düğmesi yerine uzaktan kumandanızdaki geri düğmesini kullanırsanız, her zaman Lightning Launcher\'a geri dönersiniz.
+    \n
+    \nBaşlatıcıya geldiğinizde geri tuşuna basmak sadece düzenleme modunu değiştirir ve yanlışlıkla varsayılan başlatıcıya dönmenizi engeller.</string>
+    <string name="addons_preamble">Bir dock simgesinin üzerine gelindiğinde Lighting Launcher\'ı açmaya yönlendirir.
+        \nHer yönlendirme ayrı yüklenmeli ve ardından etkinleştirilmelidir.</string>
+    <string name="addons_preamble_dock">Lighting Launcher\'ı doğrudan dock\'unuza ekleyebilirsiniz!</string>
+    <string name="addons_dock_button">Lightning Launcher\'ı Quest Dock\'a Ekleme</string>
+    <string name="addons_dock_title">Dock\'a LL Ekleme</string>
+    <string name="addons_dock_section_1_title">Mevcut bir simgeyi kaldırma</string>
+    <string name="addons_dock_section_1_content">1. Diğer tüm 2D ve VR uygulamalarını kapatın.
+        \n2. Kaldırmak için bir simge seçin. (Kamera veya Tarayıcı)
+        \n3. Simgeye tıklayın ve basılı tutun.
+        \n4. \'Unpin\' yazana kadar aşağı sürükleyin, ardından bırakın.</string>
+    <string name="addons_dock_section_1_below">Yem, Depo ve İnsanlar kaldırılamaz.</string>
+    <string name="addons_dock_section_2_title">Lightning Launcher\'ın Simgesini Ekle</string>
+    <string name="addons_dock_section_2_content">1. Son uygulamalarda Lightning Launcher\'ı bulun.
+        \n\t\t(Dock\'un sağ tarafı)
+        \n2. Şimşek Başlatıcıyı sol tarafa sürükleyin.
+        \n3. Dock\'a sabitlemek için bırakın.</string>
+    <string name="addons_dock_section_2_below">Beşten fazla uygulama sabitleyemezsiniz.</string>
+    <string name="addons_add">Dock Simgesi Ekleme</string>
+    <string name="addons_redirect">Yerleşik Simgeleri Yönlendirin</string>
+    <string name="addons_explore">Yem Yönlendirme</string>
+    <string name="addons_explore_desc">Yükleyin ve ardından dock üzerindeki Horizon Feed düğmesine bastığınızda Lightning Launcher\'ı açmak için etkinleştirin.</string>
+    <string name="addons_library">Kütüphane Yönlendirme</string>
+    <string name="addons_library_desc">Yükleyin ve ardından dock üzerindeki Uygulama Kitaplığı düğmesinin üzerine geldiğinizde Lightning Launcher\'ı açmak için etkinleştirin.</string>
+    <string name="addons_store">Mağaza Yönlendirme</string>
+    <string name="addons_store_desc">Yükleyin ve ardından dock üzerindeki Mağaza düğmesinin üzerine geldiğinizde Lightning Launcher\'ı açmak için etkinleştirin.</string>
+    <string name="addons_people">Kişi Yönlendirme</string>
+    <string name="addons_people_desc">Yükleyin ve ardından dock üzerindeki Kişiler düğmesinin üzerine geldiğinizde Lightning Launcher\'ı açmak için etkinleştirin.</string>
+    <string name="addons_dock_suggest_title">Dock UI için kısayollar</string>
+    <string name="addons_dock_suggest_0">Dock, zaman ve bir sıra uygulama simgesinin bulunduğu bir çubuktur - <b>bu her zaman 2D pencerelerin altında bulunur</b>.</string>
+    <string name="addons_dock_suggest_1">Dock, Quest UI\'nin başından beri bir parçasıydı, ancak yerini Navigator alıyor.</string>
+    <string name="addons_dock_goto_button">Dock\'um var</string>
+    <string name="addons_navigator_suggest_title">Navigator UI için kısayollar</string>
+    <string name="addons_navigator_suggest_0">Navigator, 2D pencerelerinizin önünde açılan ve resmi uygulamaları başlatmanızı sağlayan özel bir katmandır.</string>
+    <string name="addons_navigator_suggest_1">Meta bu yeni kullanıcı arayüzünü bazı Quest cihazlarına sunuyor.</string>
+    <string name="addons_navigator_suggest_2">Eğer Navigator\'ınız varsa, <b>bir Dock\'unuz olmayacak.</b></string>
+    <string name="addons_navigator_goto_button">Navigator\'um var</string>
+    <string name="addons_navigator_title">Navigator Düğmesiyle Lightning Launcher\'ı açın</string>
+    <string name="addons_navigator_preamble">Hizmet uygulamasını yüklemeli ve <b>sonra etkinleştirmelisiniz.</b></string>
+    <string name="addons_navigator">Navigator Düğmesi Yönlendirme Hizmeti</string>
+    <string name="addons_navigator_desc"><b>Meta / Navigator</b> düğmesine bastığınızda Lightning Launcher\'ı açmak için yükleyin ve ardından etkinleştirin.</string>
+    <string name="addons_navigator_postamble">Lightning Launcher açıldıktan sonra düğmeye tekrar basarak Navigator\'ı açabilirsiniz</string>
+    <string name="addons_install">Kurulum</string>
+    <string name="addons_update">Güncelleme</string>
+    <string name="addons_activate">Etkinleştir</string>
+    <string name="addons_open">Fırlatma</string>
+    <string name="addons_deactivate">Devre dışı bırak</string>
+    <string name="addons_uninstall">Kaldırma</string>
+    <string name="installing">Kuruluyor</string>
+    <string name="installed_successfully">Başarıyla Kuruldu</string>
+    <string name="tuner_info_desc">Meta, uygulamaların performansını sınırlar.
+        Quest Game Tuner bu sınırları ortadan kaldırarak sahip olduğunuz donanımdan en iyi şekilde yararlanmanızı sağlar.
+        Ayrıca daha iyi videolar çekebilir, reklamları engelleyebilir, otomatik olarak kapanabilir ve daha fazlasını yapabilirsiniz.
+        \n
+        \nQuest Game Tuner, Lightning Launcher\'ı yapan aynı geliştirici tarafından yüzlerce saat süren geliştirme, araştırma ve testlerin sonucudur.</string>
+    <string name="tuner_info_desc_mqs_n"><b>Quest Game Tuner</b>, uygulama başına performans profilleri ve birçok ekstra özellik ile sahip olduğunuz donanımdan en iyi şekilde yararlanmanızı sağlar.        
+\n        
+\n<b>Quest Game Tuner</b>, Lightning Launcher\'da erişilebilen bazı özellikleri etkinleştirir.    </string>
+
+    <string name="tuner_info_get">Quest Game Tuner\'ı itch.io\'da edinin!</string>
+    <string name="apk_installer_tip">Yüklemek için bir APK dosyası seçin</string>
+    <string name="settings_workaround">Android Ayarlarını açmak için bilgi penceresinde Aç\'a tıklayın.</string>
+<string name="shortcuts_open_this_variant">Kısayollar Lightning Launcher\'ın bu varyantını açar</string>
+    <string name="shortcuts_open_this_variant_details">Bunu kapatırsanız, kısayol hizmetleri diğer Lighning Launcher yüklemenizi açmaya çalışacaktır.</string>
+    <string name="manage_variants">Yüklü Varyantları Yönetme ve Ayarları Aktarma</string>
+    <string name="customize_top_bar">Araç Çubuğunu Özelleştir</string>
+    <string name="quest_settings">Görev Ayarları</string>
+    <string name="quest_people">İnsanlar</string>
+    <string name="quest_chats">Sohbetler</string>
+    <string name="quest_files">Görev Dosyaları</string>
+    <string name="quest_events">Etkinlikler</string>
+    <string name="quest_camera">Kamera</string>
+    <string name="util_apk_installer">APK Yükleyici</string>
+    <string name="util_tv_smart_home">Akıllı Ev</string>
+    <string name="launcher_settings">Başlatıcı Ayarları</string>
+    <string name="android_settings">Android Ayarları</string>
+    <string name="quest_browser">Görev Tarayıcısı</string>
+    <string name="variant_sideload">LL: Yan Yüklenmiş Sürüm</string>
+    <string name="variant_metastore">LL: Görev Mağazası Sürümü</string>
+    <string name="variant_playstore">LL: Google Play Sürümü</string>
+    <string name="transfer_to_variant">Başlatıcı Ayarlarını Bu Varyanta Aktarın</string>
+    <string name="variant_metastore_details">Bu sürüm, Quest\'inizin yerel uygulama kitaplığında görünecektir, ancak birkaç özel özellik eksiktir.</string>
+    <string name="variant_playstore_details">Bu sürüm Google TV cihazlarına Google Play üzerinden yüklenebilir ve güncellenebilir.</string>
+    <string name="variant_sideload_details">Bu sürüm bir APK veya SideQuest\'ten yüklenmiştir. Yalnızca \"Resmi Olmayan Kaynaklar.\" altında görünebilir.</string>
+    <string name="manage_variants_details">Lightning Launcher\'ın birden fazla varyantı yüklü. Bunları bu menüden yönetebilirsiniz.</string>
+
+    
+    <string name="transfer_dialog_title">Başlatıcı Ayarlarını Aktar</string>
+    <string name="transfer_dialog_details">Tüm ayarlar, <u>gruplar ve sıralama dahil</u>, kaynaktan (üst) hedefe (alt) kopyalanacaktır.        
+\n<b>Bu geri alınamaz</b></string>
+    <string name="transfer_dialog_destination_disclaimer">⚠️ Bu varyantın mevcut ayarları kaybolacaktır!</string>
+    <string name="transfer_dialog_confirm">⚠️ Aktarım Ayarları</string>
+
+    <string name="transfer_issue_generic">Bir sorun oluştu ve ayarlar aktarılamadı!</string>
+    <string name="transfer_issue_other_older">Önce hedef varyantı güncelleyin!</string>
+    <string name="transfer_issue_other_newer">Önce bu varyantı güncelleyin!</string>
+
+    
+    <string name="default_group_2d">Uygulamalar</string>
+    <string name="default_group_vr">Oyunlar</string>
+    <string name="default_group_media">Medya</string>
+
+    
+    <string name="sort_standard">Standart Sıralama</string>
+    <string name="sort_recently_used">Son Kullanılanlara Göre Sıralama</string>
+    <string name="sort_recently_installed">Son Yüklenenlere Göre Sıralama</string>
+    <string name="sort_recently_used_no_perm">Son Başlatılanlara Göre Sıralama</string>
+    <string name="sort_recently_installed_no_perm">Son Eklenenlere Göre Sıralama</string>
+    <string name="current">★ Akım</string>
+    <string name="shortcuts_promo"><b>Kısayollar, Lightning Launcher\'ın açılmasını kolaylaştırır,</b> <i>bilinmeyen kaynaklara</i> bakmaya gerek kalmadan.</string>
+    <string name="dmqs_0"><b>Lightning Launcher, Quest Store Sürümü:\n</b>Bu uygulamanın neler yapabileceğini ve neler yapamayacağını anlayın</string>
+
+    <string name="dmqs_can_0">Cihazınızda yüklü olan uygulamaları başlatın</string>
+    <string name="dmqs_can_1">Lightning Launcher içindeki uygulamaların görünümünü kategorilere ayırın ve ayarlayın</string>
+    <string name="dmqs_can_2">Uygulamaların <i>Lightning Launcher\'dan</i> nasıl açılacağını ayarlayın</string>
+    <string name="dmqs_can_3">Lightning Launcher\'a web sitelerine kısayollar ekleyin</string>
+
+    <string name="dmqs_cant_0">Meşru olarak yüklemediğiniz uygulamaları görüntüleyin veya yükleyin</string>
+    <string name="dmqs_cant_1">Sahip olduğunuz ancak yüklü olmayan uygulamaları başlatın</string>
+    <string name="dmqs_cant_2">Dışarıdaki her şeyi kategorilere ayırın veya ayarlayın Lightning Başlatıcısı uygulamasının</string>
+    <string name="dmqs_cant_3">Yerleşik uygulama kütüphanesi/gezgin gibi herhangi bir sistem özelliğini değiştirme veya yenileme</string>
+    <string name="dmqs_can">Bu uygulama şunları <b>yapabilir</b>:</string>
+    <string name="dmqs_cant">Bu uygulama şunları <b>yapamaz</b>:</string>
+<string name="narrow_window_message">Lightning Launcher büyük ekranlar için tasarlanmıştır.        
+\n
+\nCihazınızda çalışacaktır, ancak biraz sıkışık hissedebilirsiniz.        
+\n
+\nEğer bir telefon kullanıyorsanız, Google Play\'de bulunan birçok telefon odaklı başlatıcıdan birini kullanmanız daha iyi olabilir.</string>
+</resources>
