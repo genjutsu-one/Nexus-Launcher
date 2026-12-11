@@ -22,7 +22,6 @@ import androidx.annotation.Nullable;
 import com.threethan.launcher.BuildConfig;
 import com.threethan.launcher.R;
 import com.threethan.launcher.activity.LauncherActivity;
-import com.threethan.launcher.activity.dialog.AppContextMenu;
 import com.threethan.launcher.activity.dialog.AppDetailsDialog;
 import com.threethan.launcher.activity.support.FolderManager;
 import com.threethan.launcher.activity.support.AppListCache;
@@ -331,19 +330,15 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
                 launcherActivity.openFolder(holder.app.packageName);
                 return true;
             }
-            Runnable original = () -> {
-                if (getEditMode()) {
-                    // In edit mode a long press still opens the details editor directly
-                    new AppDetailsDialog(launcherActivity, holder.app).show();
-                } else {
-                    AppContextMenu.show(launcherActivity, holder.imageView, holder.app,
-                            () -> holder.view.animate().alpha(0.5f).setDuration(300).start());
-                }
-            };
-            if (!getEditMode() && !Platform.isTv()
-                    && launcherActivity.startDockDrag(view, holder.app.packageName, original))
+            // Edit mode: a long press opens the details editor directly
+            if (getEditMode()) {
+                new AppDetailsDialog(launcherActivity, holder.app).show();
                 return true;
-            original.run();
+            }
+            // Otherwise a long press only starts dragging the app to the dock.
+            // The actions live in the menu behind the "more" (three dots) button.
+            if (!Platform.isTv())
+                launcherActivity.startDockDrag(view, holder.app.packageName, null);
             return true;
         });
 

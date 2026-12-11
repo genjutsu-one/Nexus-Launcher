@@ -5,10 +5,7 @@
     <string name="settings_section_icons">Icons</string>
     <string name="settings_section_more">More</string>
     <string name="menu_app_info">App info</string>
-    <string name="menu_app_edit">Rename &amp; customize</string>
-    <string name="menu_app_select">Select</string>
     <string name="menu_app_uninstall">Uninstall</string>
-    <string name="menu_app_remove">Remove</string>
     <string name="app_action_hide">Hide</string>
     <string name="app_action_show">Show</string>
     <string name="app_action_banner">Banner</string>

@@ -5,10 +5,7 @@
     <string name="settings_section_icons">Значки</string>
     <string name="settings_section_more">Ещё</string>
     <string name="menu_app_info">О приложении</string>
-    <string name="menu_app_edit">Изменить</string>
-    <string name="menu_app_select">Выбрать</string>
     <string name="menu_app_uninstall">Удалить</string>
-    <string name="menu_app_remove">Удалить</string>
     <string name="app_action_hide">Скрыть</string>
     <string name="app_action_show">Показать</string>
     <string name="app_action_banner">Баннер</string>
