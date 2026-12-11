@@ -42,6 +42,8 @@ public class DockBar extends FrameLayout {
     private static final int GAP_DP = 10;
     private static final int PADX_DP = 6;
     private static final int PADY_DP = 10;
+    /** Movement (dp) after which a long press counts as a real drag */
+    private static final int MOVE_SLOP_DP = 18;
 
     
 
@@ -72,6 +74,10 @@ public class DockBar extends FrameLayout {
     private int hoverIdx = -1;
     private int gapIdx = -1;
     private boolean reserved;
+    private boolean moved;
+    private boolean hasOrigin;
+    private float originX;
+    private float originY;
     
     private int cap = MAX;
 
@@ -328,6 +334,8 @@ public class DockBar extends FrameLayout {
         dragFromDock = fromDock;
         dragFallback = fallback;
         dropped = false;
+        moved = false;
+        hasOrigin = false;
         hoverIdx = -1;
         dragging = true;
         updateState();
@@ -359,6 +367,18 @@ public class DockBar extends FrameLayout {
         return Math.max(0, Math.min(cap - 1, idx));
     }
 
+    /** Remembers whether the pointer travelled far enough for this to be a real drag */
+    private void trackMove(float x, float y) {
+        if (moved) return;
+        if (!hasOrigin) {
+            originX = x;
+            originY = y;
+            hasOrigin = true;
+            return;
+        }
+        if (Math.hypot(x - originX, y - originY) > a.dp(MOVE_SLOP_DP)) moved = true;
+    }
+
     private void setHover(int idx) {
         if (idx == hoverIdx) return;
         hoverIdx = idx;
@@ -372,6 +392,7 @@ public class DockBar extends FrameLayout {
                 return true;
             case DragEvent.ACTION_DRAG_ENTERED:
             case DragEvent.ACTION_DRAG_LOCATION: {
+                trackMove(e.getX(), e.getY());
                 int h = hoverFor(e.getX(), e.getY());
                 setHover(h);
                 if (!dragFromDock && gridTarget != null && dragPkg != null) {
@@ -423,6 +444,7 @@ public class DockBar extends FrameLayout {
         String pkg = dragPkg;
         Runnable fallback = dragFallback;
         boolean wasDropped = dropped;
+        boolean wasMoved = moved;
         dragging = false;
         dragPkg = null;
         dragFallback = null;
@@ -432,7 +454,11 @@ public class DockBar extends FrameLayout {
             if (wasFromDock) {
                 order.remove(pkg);
                 save();
-            } else if (fallback != null) fallback.run();
+            } else if (fallback != null && !wasMoved) {
+                // Held and released in place: that is a long press, so show the actions.
+                // After a real drag that ended nowhere useful, the app just stays put.
+                fallback.run();
+            }
         }
         rebuild();
         animateWidth();

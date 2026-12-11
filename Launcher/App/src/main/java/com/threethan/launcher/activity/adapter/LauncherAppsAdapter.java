@@ -336,7 +336,7 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
                     // In edit mode a long press still opens the details editor directly
                     new AppDetailsDialog(launcherActivity, holder.app).show();
                 } else {
-                    AppContextMenu.show(launcherActivity, view, holder.app,
+                    AppContextMenu.show(launcherActivity, holder.imageView, holder.app,
                             () -> holder.view.animate().alpha(0.5f).setDuration(300).start());
                 }
             };
