@@ -22,6 +22,7 @@ import com.threethan.launcher.activity.LauncherActivity;
 import com.threethan.launcher.helper.LaunchExt;
 import com.threethan.launcher.helper.PlatformExt;
 import com.threethan.launchercore.metadata.IconLoader;
+import com.threethan.launchercore.util.Platform;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -42,8 +43,12 @@ public class DockBar extends FrameLayout {
     private static final int GAP_DP = 10;
     private static final int PADX_DP = 6;
     private static final int PADY_DP = 10;
-    /** Movement (dp) after which a long press counts as a real drag */
-    private static final int MOVE_SLOP_DP = 18;
+    /** Movement (dp) after which a long press counts as a real drag (finger / touch) */
+    private static final int MOVE_SLOP_TOUCH_DP = 18;
+    /** Same for a hand or controller pointer, which always jitters a little more */
+    private static final int MOVE_SLOP_POINTER_DP = 40;
+    /** Holding still this long after the drag started opens the actions menu */
+    private static final long DWELL_MS = 350;
 
     
 
@@ -75,11 +80,27 @@ public class DockBar extends FrameLayout {
     private int gapIdx = -1;
     private boolean reserved;
     private boolean moved;
+    private View dragSource;
     private boolean hasOrigin;
     private float originX;
     private float originY;
     
     private int cap = MAX;
+
+    /**
+     * The pointer stayed in place after the long press: cancel the drag and show the menu while
+     * it is still held. Together with the release-in-place case in finishDrag this gives every
+     * input (finger, pinch, controller) a way to open the menu without blocking real drags.
+     */
+    private final Runnable dwell = () -> {
+        if (!dragging || moved || dropped || hoverIdx >= 0
+                || dragFallback == null || dragSource == null) return;
+        final Runnable menu = dragFallback;
+        final View source = dragSource;
+        dragFallback = null;
+        source.cancelDragAndDrop();
+        menu.run();
+    };
 
     private final OnLayoutChangeListener parentListener = (v, l, t, r, b, ol, ot, or, ob) -> {
         if (r - l != or - ol) updateCapacity();
@@ -336,6 +357,7 @@ public class DockBar extends FrameLayout {
         dropped = false;
         moved = false;
         hasOrigin = false;
+        dragSource = source;
         hoverIdx = -1;
         dragging = true;
         updateState();
@@ -345,9 +367,14 @@ public class DockBar extends FrameLayout {
             dragging = false;
             dragPkg = null;
             dragFallback = null;
+            dragSource = null;
             updateState();
             return false;
         }
+        // Not for items dragged out of an open folder: there the fallback asks to remove the app
+        final FolderOverlay folder = a.getFolderOverlay();
+        if (!fromDock && fallback != null && (folder == null || !folder.isOpen()))
+            postDelayed(dwell, DWELL_MS);
         animateWidth();
         layoutSlots(true);
         return true;
@@ -376,7 +403,8 @@ public class DockBar extends FrameLayout {
             hasOrigin = true;
             return;
         }
-        if (Math.hypot(x - originX, y - originY) > a.dp(MOVE_SLOP_DP)) moved = true;
+        final int slop = a.dp(Platform.isPhone() ? MOVE_SLOP_TOUCH_DP : MOVE_SLOP_POINTER_DP);
+        if (Math.hypot(x - originX, y - originY) > slop) moved = true;
     }
 
     private void setHover(int idx) {
@@ -440,6 +468,8 @@ public class DockBar extends FrameLayout {
 
     private void finishDrag() {
         if (!dragging) return;
+        removeCallbacks(dwell);
+        dragSource = null;
         boolean wasFromDock = dragFromDock;
         String pkg = dragPkg;
         Runnable fallback = dragFallback;
