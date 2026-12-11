@@ -47,6 +47,8 @@ public class DockBar extends FrameLayout {
     private static final int MOVE_SLOP_TOUCH_DP = 18;
     /** Same for a hand or controller pointer, which always jitters a little more */
     private static final int MOVE_SLOP_POINTER_DP = 40;
+    /** Holding still this long after the drag started opens the actions menu */
+    private static final long DWELL_MS = 350;
 
     
 
@@ -84,6 +86,21 @@ public class DockBar extends FrameLayout {
     private float originY;
     
     private int cap = MAX;
+
+    /**
+     * The pointer stayed in place after the long press: cancel the drag and show the menu while
+     * it is still held. Together with the release-in-place case in finishDrag this gives every
+     * input (finger, pinch, controller) a way to open the menu without blocking real drags.
+     */
+    private final Runnable dwell = () -> {
+        if (!dragging || moved || dropped || hoverIdx >= 0
+                || dragFallback == null || dragSource == null) return;
+        final Runnable menu = dragFallback;
+        final View source = dragSource;
+        dragFallback = null;
+        source.cancelDragAndDrop();
+        menu.run();
+    };
 
     private final OnLayoutChangeListener parentListener = (v, l, t, r, b, ol, ot, or, ob) -> {
         if (r - l != or - ol) updateCapacity();
@@ -354,6 +371,10 @@ public class DockBar extends FrameLayout {
             updateState();
             return false;
         }
+        // Not for items dragged out of an open folder: there the fallback asks to remove the app
+        final FolderOverlay folder = a.getFolderOverlay();
+        if (!fromDock && fallback != null && (folder == null || !folder.isOpen()))
+            postDelayed(dwell, DWELL_MS);
         animateWidth();
         layoutSlots(true);
         return true;
@@ -447,6 +468,7 @@ public class DockBar extends FrameLayout {
 
     private void finishDrag() {
         if (!dragging) return;
+        removeCallbacks(dwell);
         dragSource = null;
         boolean wasFromDock = dragFromDock;
         String pkg = dragPkg;
@@ -464,9 +486,8 @@ public class DockBar extends FrameLayout {
                 save();
             } else if (fallback != null && !wasMoved) {
                 // Held and released in place: that is a long press, so show the actions.
-                // The menu never appears mid-drag, and after a real drag that ended nowhere
-                // useful the app just stays put. Posted so the grid has settled first.
-                post(fallback);
+                // After a real drag that ended nowhere useful, the app just stays put.
+                fallback.run();
             }
         }
         rebuild();

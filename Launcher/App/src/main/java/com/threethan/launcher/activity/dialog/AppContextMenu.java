@@ -2,12 +2,13 @@ package com.threethan.launcher.activity.dialog;
 
 import android.content.pm.ApplicationInfo;
 import android.graphics.Rect;
+import android.graphics.drawable.ColorDrawable;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.DecelerateInterpolator;
-import android.widget.FrameLayout;
+import android.widget.PopupWindow;
 import android.widget.TextView;
 
 import com.threethan.launcher.R;
@@ -21,33 +22,9 @@ import com.threethan.launchercore.util.App;
 /**
  * Context menu which appears when long-pressing an app on the home screen:
  * Select / Edit / App info (system settings) / Uninstall (red).
- * <p>
- * It is a view inside the launcher's own layout rather than a separate window, so on Quest it
- * shares the panel's scale and position and always opens right next to the pressed icon.
  */
 public class AppContextMenu {
-    public static final String TAG = "appContextMenu";
-    /** Gap (dp) between the icon and the menu */
-    private static final int GAP_DP = 4;
-    /** Minimum distance (dp) kept to the edges of the launcher */
-    private static final int MARGIN_DP = 8;
-
     private AppContextMenu() {}
-
-    /**
-     * Closes the menu if it is open
-     * @return True if a menu was open
-     */
-    public static boolean dismiss(LauncherActivity a) {
-        if (a == null || !(a.mainView instanceof FrameLayout frame)) return false;
-        final View scrim = frame.findViewWithTag(TAG);
-        if (scrim == null) return false;
-        scrim.setTag(null); // Prevents double dismissal while fading out
-        if (LauncherActivity.shouldReduceMotion()) frame.removeView(scrim);
-        else scrim.animate().alpha(0f).setDuration(100)
-                .withEndAction(() -> frame.removeView(scrim)).start();
-        return true;
-    }
 
     /**
      * Shows the menu next to an app icon.
@@ -61,19 +38,12 @@ public class AppContextMenu {
         if (!anchor.isAttachedToWindow()) return;
         final String pkg = app.packageName;
 
-        if (!(a.mainView instanceof FrameLayout frame)) return;
-        dismiss(a);
-
         final View content = LayoutInflater.from(a).inflate(R.layout.popup_app_menu, null);
-        content.setElevation(a.dp(12));
-
-        // Transparent full-screen layer: tapping anywhere outside the menu closes it
-        final FrameLayout scrim = new FrameLayout(a);
-        scrim.setTag(TAG);
-        scrim.setClipChildren(false);
-        scrim.setElevation(a.dp(80)); // Above the dock and folder card
-        scrim.setClickable(true);
-        scrim.setOnClickListener(v -> dismiss(a));
+        final PopupWindow popup = new PopupWindow(content,
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true);
+        popup.setBackgroundDrawable(new ColorDrawable(0));
+        popup.setOutsideTouchable(true);
+        popup.setElevation(a.dp(12));
 
         // Title
         final TextView title = content.findViewById(R.id.menuTitle);
@@ -101,59 +71,44 @@ public class AppContextMenu {
         if (type == App.Type.WEB) uninstall.setText(R.string.menu_app_remove);
 
         select.setOnClickListener(v -> {
-            dismiss(a);
+            popup.dismiss();
             a.setEditMode(true);
             a.selectApp(pkg);
             if (onSelect != null) onSelect.run();
         });
         edit.setOnClickListener(v -> {
-            dismiss(a);
+            popup.dismiss();
             new AppDetailsDialog(a, app).show();
         });
         // Opens the system "App info" settings page
         info.setOnClickListener(v -> {
-            dismiss(a);
+            popup.dismiss();
             AppExt.openInfo(a, pkg);
         });
         uninstall.setOnClickListener(v -> {
-            dismiss(a);
+            popup.dismiss();
             AppExt.uninstall(pkg);
         });
 
-        // Position (in the coordinates of the launcher layout): directly under the icon if it
-        // fits, otherwise directly above it; always kept inside the launcher
-        final int fw = frame.getWidth();
-        final int fh = frame.getHeight();
-        final int margin = a.dp(MARGIN_DP);
-        final int gap = a.dp(GAP_DP);
-        content.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, fw - 2 * margin), View.MeasureSpec.AT_MOST),
-                View.MeasureSpec.makeMeasureSpec(Math.max(1, fh - 2 * margin), View.MeasureSpec.AT_MOST));
+        // Position: under the icon if it fits, otherwise above; kept inside the window
+        final View root = a.getWindow().getDecorView();
+        content.measure(View.MeasureSpec.makeMeasureSpec(root.getWidth(), View.MeasureSpec.AT_MOST),
+                View.MeasureSpec.makeMeasureSpec(root.getHeight(), View.MeasureSpec.AT_MOST));
         final int w = content.getMeasuredWidth();
         final int h = content.getMeasuredHeight();
+        final int margin = a.dp(12);
 
         final int[] loc = new int[2];
-        final int[] frameLoc = new int[2];
         anchor.getLocationInWindow(loc);
-        frame.getLocationInWindow(frameLoc);
-        final Rect r = new Rect(loc[0] - frameLoc[0], loc[1] - frameLoc[1],
-                loc[0] - frameLoc[0] + anchor.getWidth(), loc[1] - frameLoc[1] + anchor.getHeight());
+        final Rect r = new Rect(loc[0], loc[1], loc[0] + anchor.getWidth(), loc[1] + anchor.getHeight());
 
         int x = r.centerX() - w / 2;
-        x = Math.max(margin, Math.min(fw - w - margin, x));
-        final boolean below = r.bottom + gap + h + margin <= fh;
-        int y = below ? r.bottom + gap : r.top - gap - h;
-        y = Math.max(margin, Math.min(fh - h - margin, y));
+        x = Math.max(margin, Math.min(root.getWidth() - w - margin, x));
+        final boolean below = r.bottom + h + margin <= root.getHeight();
+        int y = below ? r.bottom + a.dp(6) : r.top - h - a.dp(6);
+        y = Math.max(margin, Math.min(root.getHeight() - h - margin, y));
 
-        final FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-                Gravity.TOP | Gravity.START);
-        lp.leftMargin = x;
-        lp.topMargin = y;
-        // Swallows touches on the menu itself so they never reach the scrim
-        content.setClickable(true);
-        scrim.addView(content, lp);
-        frame.addView(scrim, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        popup.showAtLocation(root, Gravity.NO_GRAVITY, x, y);
 
         // Pop-in animation growing out of the icon
         if (!LauncherActivity.shouldReduceMotion()) {
