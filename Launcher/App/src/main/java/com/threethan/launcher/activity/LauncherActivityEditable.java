@@ -11,6 +11,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
@@ -20,6 +21,7 @@ import com.threethan.launcher.activity.adapter.GroupsAdapter;
 import com.threethan.launcher.helper.AppExt;
 import com.threethan.launcher.helper.PlatformExt;
 import com.threethan.launcher.data.Settings;
+import com.threethan.launcher.activity.support.FolderManager;
 import com.threethan.launcher.activity.support.SettingsManager;
 import com.threethan.launcher.activity.view.EditTextWatched;
 import com.threethan.launchercore.lib.StringLib;
@@ -74,6 +76,8 @@ public class LauncherActivityEditable extends LauncherActivity {
         super.init();
         View addWebsiteButton = rootView.findViewById(R.id.addWebsite);
         addWebsiteButton.setOnClickListener(view -> addWebsite());
+        View createFolderButton = rootView.findViewById(R.id.createFolder);
+        if (createFolderButton != null) createFolderButton.setOnClickListener(view -> createFolderFromSelection());
         View stopEditingButton = rootView.findViewById(R.id.stopEditing);
         stopEditingButton.setOnClickListener(view -> setEditMode(false));
     }
@@ -111,8 +115,10 @@ public class LauncherActivityEditable extends LauncherActivity {
                 if (currentSelectedApps.isEmpty()) {
                     final LauncherAppsAdapter adapter = getAppAdapter();
                     if (adapter != null)
-                        for (int i=0; i<adapter.getItemCount(); i++)
-                            currentSelectedApps.add(adapter.getItem(i).packageName);
+                        for (int i=0; i<adapter.getItemCount(); i++) {
+                            final String pkg = adapter.getItem(i).packageName;
+                            if (!FolderManager.isFolder(pkg)) currentSelectedApps.add(pkg);
+                        }
                     selectionHintText.setText(R.string.selection_hint_all);
                 } else {
                     currentSelectedApps.clear();
@@ -125,8 +131,10 @@ public class LauncherActivityEditable extends LauncherActivity {
                 if (currentSelectedApps.isEmpty()) {
                     final LauncherAppsAdapter adapter = getAppAdapter();
                     if (adapter != null)
-                        for (int i=0; i<adapter.getItemCount(); i++)
-                            currentSelectedApps.add(adapter.getItem(i).packageName);
+                        for (int i=0; i<adapter.getItemCount(); i++) {
+                            final String pkg = adapter.getItem(i).packageName;
+                            if (!FolderManager.isFolder(pkg)) currentSelectedApps.add(pkg);
+                        }
                     selectionHintText.setText(R.string.selection_hint_all);
                 } else {
                     currentSelectedApps.clear();
@@ -138,6 +146,7 @@ public class LauncherActivityEditable extends LauncherActivity {
             uninstallButton.setOnClickListener(view -> {
                 int delay = 0;
                 for (String currentSelectedApp : currentSelectedApps) {
+                    if (FolderManager.isFolder(currentSelectedApp)) continue;
                     mainView.postDelayed(() -> AppExt.uninstall(currentSelectedApp), delay);
                     if (!App.isWebsite(currentSelectedApp)) delay += 1000;
                 }
@@ -264,6 +273,46 @@ public class LauncherActivityEditable extends LauncherActivity {
                     -> !packages.contains(appPackage) && !webApps.contains(appPackage));
         } catch (ConcurrentModificationException ignored) {}
         updateSelectionHint();
+    }
+
+    private List<String> selectedPlainApps() {
+        List<String> list = new ArrayList<>();
+        for (String pkg : new ArrayList<>(currentSelectedApps))
+            if (!FolderManager.isFolder(pkg)) list.add(pkg);
+        return list;
+    }
+
+    private void createFolderFromSelection() {
+        List<String> sel = selectedPlainApps();
+        if (sel.size() < 2) {
+            Toast.makeText(this, R.string.folder_need_two, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String id = FolderManager.create(getString(R.string.folder_default_name), sel,
+                FolderManager.groupOfApp(sel.get(0)));
+        currentSelectedApps.clear();
+        updateSelectionHint();
+        refreshAllAppLists();
+        if (id != null) Toast.makeText(this, R.string.folder_created, Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    public boolean hasSelectedApps() {
+        return !selectedPlainApps().isEmpty();
+    }
+
+    @Override
+    public boolean addSelectedAppsToFolder(String folderId) {
+        List<String> sel = selectedPlainApps();
+        if (sel.isEmpty()) return false;
+        FolderManager.addApps(folderId, sel);
+        currentSelectedApps.clear();
+        updateSelectionHint();
+        refreshAllAppLists();
+        Toast.makeText(this, getString(R.string.folder_added,
+                FolderManager.getName(folderId, getString(R.string.folder_default_name))),
+                Toast.LENGTH_SHORT).show();
+        return true;
     }
 
     @Override

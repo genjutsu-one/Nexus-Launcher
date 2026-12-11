@@ -67,6 +67,7 @@ public class AppDetailsDialog extends LcDialog<LauncherActivity> {
         // Set View
         AlertDialog dialog = super.show();
         if (dialog == null) return null;
+        SettingsDialog.applyModernWindow(dialog);
         // Package Name
         TextView packageNameTextView = dialog.findViewById(R.id.packageName);
         packageNameTextView.setText(app.packageName);

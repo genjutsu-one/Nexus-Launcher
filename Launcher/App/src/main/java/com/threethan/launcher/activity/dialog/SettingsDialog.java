@@ -1,16 +1,15 @@
 package com.threethan.launcher.activity.dialog;
 
-import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.os.Build;
 import android.view.View;
-import android.view.animation.DecelerateInterpolator;
 import android.view.animation.Interpolator;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.CompoundButton;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.SeekBar;
 import android.widget.Spinner;
@@ -78,6 +77,7 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
 
         AlertDialog dialog = super.show();
         if (dialog == null) return null;
+        applyModernWindow(dialog);
         instance = new WeakReference<>(dialog);
 
         a.settingsVisible = true;
@@ -223,10 +223,12 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
         for (ImageView image : views) {
             image.setClipToOutline(true);
         }
-        final int wallpaperWidth = 32;
-        final int selectedWallpaperWidthPx = a.dp(465 + 20 - (wallpaperWidth + 4) * (views.length - 1) - wallpaperWidth);
-        views[background].getLayoutParams().width = selectedWallpaperWidthPx;
-        views[background].requestLayout();
+        // The selected wallpaper is marked with an accent ring (state_selected)
+        final HorizontalScrollView wallpaperScroll = dialog.findViewById(R.id.wallpaperScroll);
+        final View initiallySelected = views[background];
+        initiallySelected.setSelected(true);
+        wallpaperScroll.post(() -> scrollToCenter(wallpaperScroll, initiallySelected, false));
+
         for (int i = 0; i < views.length; i++) {
             int index = i;
             views[i].setOnClickListener(view -> {
@@ -261,23 +263,9 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
 
                 if (last == view) return;
 
-                ValueAnimator viewAnimator = ValueAnimator.ofInt(view.getWidth(), selectedWallpaperWidthPx);
-                viewAnimator.setDuration(250);
-                viewAnimator.setInterpolator(new DecelerateInterpolator());
-                viewAnimator.addUpdateListener(animation -> {
-                    view.getLayoutParams().width = (int) animation.getAnimatedValue();
-                    view.requestLayout();
-                });
-                viewAnimator.start();
-
-                ValueAnimator lastAnimator = ValueAnimator.ofInt(last.getWidth(), a.dp(wallpaperWidth));
-                lastAnimator.setDuration(250);
-                lastAnimator.setInterpolator(new DecelerateInterpolator());
-                lastAnimator.addUpdateListener(animation -> {
-                    last.getLayoutParams().width = (int) animation.getAnimatedValue();
-                    last.requestLayout();
-                });
-                lastAnimator.start();
+                last.setSelected(false);
+                view.setSelected(true);
+                scrollToCenter(wallpaperScroll, view, true);
 
                 // Set the background
                 a.setBackground(index);
@@ -356,7 +344,7 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
         margin.setMax(40);
         Runnable updateCornerRadius = () -> {};
         if (Platform.isPhone()) {
-            dialog.findViewById(R.id.cornerSeekBar).setVisibility(View.GONE);
+            dialog.findViewById(R.id.cornerRow).setVisibility(View.GONE);
         } else {
             SeekBar cornerRadius = dialog.findViewById(R.id.cornerSeekBar);
             updateCornerRadius = () -> {
@@ -444,11 +432,12 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
 
         AlertDialog dialog = new LcDialog<>(a, R.layout.dialog_settings_advanced).show();
         if (dialog == null) return;
+        applyModernWindow(dialog);
         advancedInstance = new WeakReference<>(dialog);
 
         dialog.findViewById(R.id.dismissButton).setOnClickListener(view -> dialog.dismiss());
 
-        dialog.findViewById(R.id.alphaLayout)
+        dialog.findViewById(R.id.alphaGroup)
                 .setVisibility(Platform.isQuest() ? View.VISIBLE : View.GONE);
 
         if (Platform.isQuest()) {
@@ -493,8 +482,7 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
                     alphaClamp.setVisibility(View.VISIBLE);
                 }
             } else if (Platform.isQuest()) {
-                // Quest 1 supports alpha but not alpha preserve
-                dialog.findViewById(R.id.alphaLayout).setBackgroundResource(R.drawable.lc_bkg_button_section);
+                // Quest 1 supports alpha but not alpha preserve: only the slider row is shown
             }
             if (PlatformExt.supportsTransparentBackgroundOpt() && a.getDataStoreEditor().getInt(
                     Settings.KEY_BACKGROUND, -1) == SettingsManager.BACKGROUND_DRAWABLES.length - 1) {
@@ -646,9 +634,6 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
             }
         }
 
-        if (!Platform.isTv() && !Platform.isVr()) {
-            dialog.findViewById(R.id.displayBannerMinimalSection).setClipToOutline(true);
-        }
         // Names
         attachSwitchToSetting(dialog.findViewById(R.id.namesSquareSwitch),
                 Settings.KEY_SHOW_NAMES_SQUARE, Settings.DEFAULT_SHOW_NAMES_SQUARE,
@@ -679,6 +664,18 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
         View groupSettings = dialog.findViewById(R.id.groupDefaultsInfoButton);
         groupSettings.setOnClickListener(view -> showGroupSettings());
 
+    }
+
+    /** Applies the modern dark-glass window background to a settings-style dialog. */
+    public static void applyModernWindow(AlertDialog dialog) {
+        if (dialog != null && dialog.getWindow() != null)
+            dialog.getWindow().setBackgroundDrawableResource(R.drawable.st_dialog_bg);
+    }
+
+    private static void scrollToCenter(HorizontalScrollView scroll, View child, boolean smooth) {
+        int target = Math.max(0, child.getLeft() + child.getWidth() / 2 - scroll.getWidth() / 2);
+        if (smooth) scroll.smoothScrollTo(target, 0);
+        else scroll.scrollTo(target, 0);
     }
 
     /**

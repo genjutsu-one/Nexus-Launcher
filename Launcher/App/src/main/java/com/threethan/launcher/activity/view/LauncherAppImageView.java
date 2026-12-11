@@ -10,6 +10,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.util.AttributeSet;
+import android.util.LruCache;
 import android.view.View;
 import android.widget.ImageView;
 
@@ -29,6 +30,34 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public class LauncherAppImageView extends ImageView {
     private Drawable drawable;
+
+    
+    private static final class BitmapKey {
+        final Drawable drawable;
+        final int w, h;
+        BitmapKey(Drawable drawable, int w, int h) {
+            this.drawable = drawable;
+            this.w = w;
+            this.h = h;
+        }
+        @Override public boolean equals(Object o) {
+            return o instanceof BitmapKey k && k.drawable == drawable && k.w == w && k.h == h;
+        }
+        @Override public int hashCode() {
+            return (System.identityHashCode(drawable) * 31 + w) * 31 + h;
+        }
+    }
+
+    
+
+
+
+    private static final LruCache<BitmapKey, Bitmap> BITMAP_CACHE = new LruCache<>(24 * 1024 * 1024) {
+        @Override
+        protected int sizeOf(BitmapKey key, Bitmap value) {
+            return value.getByteCount();
+        }
+    };
 
     public LauncherAppImageView(Context context) {
         super(context);
@@ -59,12 +88,30 @@ public class LauncherAppImageView extends ImageView {
     private synchronized void updateAsyncCache() {
         if (drawable == null) return;
         if (isPhone) setBackground(null);
+
+        final int viewWidth = getMeasuredWidth();
+        final int viewHeight = getMeasuredHeight();
+        if (viewWidth <= 0 || viewHeight <= 0) {
+            
+            cacheBitmap = null;
+            awaitingUpdate.set(false);
+            return;
+        }
+        final Drawable sourceDrawable = drawable;
+        final BitmapKey cacheKey = new BitmapKey(sourceDrawable, viewWidth, viewHeight);
+        final Bitmap hit = BITMAP_CACHE.get(cacheKey);
+        if (hit != null) {
+            
+            cacheBitmap = hit;
+            awaitingUpdate.set(false);
+            postInvalidate(); 
+            return;
+        }
+
         cacheBitmap = null;
         awaitingUpdate.set(true);
         Core.EXECUTOR.submit(() -> {
             if (drawable != null) {
-                int viewWidth = getMeasuredWidth();
-                int viewHeight = getMeasuredHeight();
                 int drawableWidth = drawable.getIntrinsicWidth();
                 int drawableHeight = drawable.getIntrinsicHeight();
 
@@ -102,6 +149,7 @@ public class LauncherAppImageView extends ImageView {
                     drawable.draw(bitmapCanvas);
                 }
 
+                if (drawable == sourceDrawable) BITMAP_CACHE.put(cacheKey, bitmap);
                 post(() -> {
                     // This must be run on the UI thread to prevent race conditions
                     cacheBitmap = bitmap;

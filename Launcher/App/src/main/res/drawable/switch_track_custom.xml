@@ -5,7 +5,7 @@
             <item android:state_checked="true" android:state_enabled="true" >
                 <shape android:dither="true" android:shape="rectangle" android:useLevel="false" android:visible="true">
                     <corners android:radius="20dp" />
-                    <solid android:color="#00B909"/>
+                    <solid android:color="#7B8CFF"/>
                 </shape>
             </item>
             <item android:state_checked="false" android:state_enabled="true">

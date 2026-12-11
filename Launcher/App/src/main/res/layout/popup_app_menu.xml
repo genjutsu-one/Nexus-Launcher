@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/st_menu_bg"
+    android:minWidth="250dp"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <TextView
+        android:id="@+id/menuTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxWidth="280dp"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:singleLine="true"
+        android:textColor="@color/st_text_secondary"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="App name" />
+
+    <TextView
+        android:id="@+id/menuSelect"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/st_menu_row_bg"
+        android:clickable="true"
+        android:drawableStart="@drawable/ic_st_check"
+        android:drawablePadding="14dp"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:paddingHorizontal="12dp"
+        android:text="@string/menu_app_select"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/menuEdit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/st_menu_row_bg"
+        android:clickable="true"
+        android:drawableStart="@drawable/ic_st_edit"
+        android:drawablePadding="14dp"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:paddingHorizontal="12dp"
+        android:text="@string/menu_app_edit"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/menuInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/st_menu_row_bg"
+        android:clickable="true"
+        android:drawableStart="@drawable/ic_st_info"
+        android:drawablePadding="14dp"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:paddingHorizontal="12dp"
+        android:text="@string/menu_app_info"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp" />
+
+    <View
+        android:id="@+id/menuDangerDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginVertical="4dp"
+        android:background="#1FFFFFFF" />
+
+    <TextView
+        android:id="@+id/menuUninstall"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/st_menu_row_danger_bg"
+        android:clickable="true"
+        android:drawableStart="@drawable/ic_st_trash"
+        android:drawablePadding="14dp"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:paddingHorizontal="12dp"
+        android:text="@string/menu_app_uninstall"
+        android:textColor="#FF6B6B"
+        android:textSize="15sp" />
+</LinearLayout>

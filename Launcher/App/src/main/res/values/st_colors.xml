@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Modern settings palette -->
+    <color name="st_accent">#7B8CFF</color>
+    <color name="st_accent_end">#B07BFF</color>
+    <color name="st_surface">#14FFFFFF</color>
+    <color name="st_stroke">#1FFFFFFF</color>
+    <color name="st_text_secondary">#99FFFFFF</color>
+</resources>

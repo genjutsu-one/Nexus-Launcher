@@ -34,27 +34,27 @@ import java.util.Map;
 public abstract class Settings {
     // Backgrounds
     public static final int[] BACKGROUND_DRAWABLES = {
-            R.drawable.bg_px_blue,
-            R.drawable.bg_px_grey,
+            R.drawable.bg_px_blue_hq,
+            R.drawable.bg_px_grey_hq,
             R.drawable.bg_px_red,
-            R.drawable.bg_px_white,
+            R.drawable.bg_px_white_hq,
             R.drawable.bg_px_orange,
             R.drawable.bg_px_green,
             R.drawable.bg_px_purple,
-            R.drawable.bg_meta_dark,
+            R.drawable.bg_meta_dark_hq,
             R.drawable.bg_meta_light,
             PlatformExt.supportsTransparentBackgroundOpt()
                 ? R.drawable.bg_trans : R.drawable.bg_warm_dark,
     };
     public static final int[] BACKGROUND_COLORS = {
-            0xFF25374f,
-            0xFFeaebea,
+            0xFF092566,
+            0xFF383E53,
             0xFFf89b94,
-            0xFFd9d4da,
+            0xFFD4DAEF,
             0xFFf9ce9b,
             0xFFe4eac8,
             0xFF74575c,
-            0xFF323232,
+            0xFF0A0D18,
             0xFFc6d1df,
             PlatformExt.supportsTransparentBackgroundOpt()
                     ? Color.TRANSPARENT :

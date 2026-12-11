@@ -500,4 +500,14 @@
         \n\nIt will work on your device, but might feel a little bit cramped.
         \n\nIf you\'re on a phone, you might be better off
         using one of the many phone-focused launchers available on Google Play.</string>
+    <string name="folder_default_name" tools:ignore="MissingTranslation">Folder</string>
+    <string name="folder_name_hint" tools:ignore="MissingTranslation">Folder name</string>
+    <string name="folder_dissolve" tools:ignore="MissingTranslation">Dissolve folder</string>
+    <string name="folder_remove_title" tools:ignore="MissingTranslation">Remove from folder</string>
+    <string name="folder_remove_message" tools:ignore="MissingTranslation">Take %s out of this folder?</string>
+    <string name="folder_remove_confirm" tools:ignore="MissingTranslation">Remove</string>
+    <string name="folder_added" tools:ignore="MissingTranslation">Added to %s</string>
+    <string name="folder_created" tools:ignore="MissingTranslation">Folder created</string>
+    <string name="folder_need_two" tools:ignore="MissingTranslation">Select at least two apps first</string>
+    <string name="create_folder" tools:ignore="MissingTranslation">Folder</string>
 </resources>

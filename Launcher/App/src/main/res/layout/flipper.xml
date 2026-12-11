@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:descendantFocusability="afterDescendants"
-    android:foreground="@drawable/flipper_fg">
+    android:foreground="@drawable/st_flipper_fg">
 
     <FrameLayout
         android:id="@+id/flipperPage1"

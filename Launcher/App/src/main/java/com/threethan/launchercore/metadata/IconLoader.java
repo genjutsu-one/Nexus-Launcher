@@ -8,8 +8,13 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.util.Log;
+import android.util.LruCache;
+
+import androidx.annotation.Nullable;
 
 import com.threethan.launcher.R;
+import com.threethan.launcher.activity.support.FolderManager;
+import com.threethan.launcher.activity.view.FolderIconRenderer;
 import com.threethan.launchercore.Core;
 import com.threethan.launchercore.adapter.UtilityApplicationInfo;
 import com.threethan.launchercore.lib.ImageLib;
@@ -20,9 +25,13 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.lang.ref.SoftReference;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
 /*
@@ -41,6 +50,86 @@ public abstract class IconLoader {
 
     private static final Drawable FALLBACK_DRAWABLE = null;
 
+    
+
+
+
+
+    private static final LruCache<String, Drawable> strongIcons = new LruCache<>(24 * 1024) {
+        @Override
+        protected int sizeOf(String key, Drawable value) {
+            if (value instanceof BitmapDrawable bd && bd.getBitmap() != null)
+                return Math.max(1, bd.getBitmap().getByteCount() / 1024);
+            return 64;
+        }
+    };
+
+    private static String iconCacheKey(ApplicationInfo app) {
+        return App.getType(app).equals(App.Type.WEB)
+                ? StringLib.baseUrl(app.packageName)
+                : app.packageName;
+    }
+
+    
+
+
+
+    public static @Nullable Drawable peekIcon(ApplicationInfo app) {
+        if (app == null || app.packageName == null) return null;
+        try {
+            final String key = iconCacheKey(app);
+            
+            if (!cachedIcons.containsKey(key)) {
+                strongIcons.remove(key);
+                return null;
+            }
+            return strongIcons.get(key);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static final ExecutorService prewarmExecutor = Executors.newSingleThreadExecutor(r -> {
+        final Thread t = new Thread(r, "icon-prewarm");
+        t.setPriority(Thread.MIN_PRIORITY);
+        t.setDaemon(true);
+        return t;
+    });
+
+    
+
+
+
+
+    public static void prewarmLocal(Collection<ApplicationInfo> apps) {
+        final ArrayList<ApplicationInfo> snapshot = new ArrayList<>(apps);
+        prewarmExecutor.submit(() -> {
+            for (ApplicationInfo app : snapshot) {
+                try {
+                    if (app == null || app.packageName == null) continue;
+                    if (app instanceof UtilityApplicationInfo) continue;
+                    if (peekIcon(app) != null) continue;
+                    final Drawable icon = loadLocalIcon(app);
+                    if (icon == null) continue;
+                    final String key = iconCacheKey(app);
+                    if (!cachedIcons.containsKey(key)) cachedIcons.put(key, new SoftReference<>(icon));
+                    strongIcons.put(key, icon);
+                } catch (Throwable ignored) {}
+            }
+        });
+    }
+
+    private static @Nullable Drawable loadLocalIcon(ApplicationInfo app) {
+        final File custom = iconCustomFileForApp(app);
+        if (custom.exists()) {
+            final Drawable d = Drawable.createFromPath(custom.getAbsolutePath());
+            if (d != null) return d;
+        }
+        final File cache = iconCacheFileForApp(app);
+        if (cache.exists()) return Drawable.createFromPath(cache.getAbsolutePath());
+        return null;
+    }
+
     /**
      * Loads the icon for an app.
      * The callback will be called immediately on this thread,
@@ -49,6 +138,11 @@ public abstract class IconLoader {
      * @param consumer Consumer which handles the icon
      */
     public static void loadIcon(ApplicationInfo app, final Consumer<Drawable> consumer) {
+        
+        if (FolderManager.isFolder(app.packageName)) {
+            FolderIconRenderer.load(app, consumer);
+            return;
+        }
         // Get synchronous icons for search urls
         if (app.packageName.startsWith("https://") && StringLib.isSearchUrl(app.packageName)) {
             if (app.packageName.startsWith("https://www.google.com/")) {
@@ -87,11 +181,9 @@ public abstract class IconLoader {
                         if (cachedBitmap.getBitmap().getHeight() > iconBitmap.getBitmap().getHeight())
                             return;
                     }
-                    cachedIcons.put(
-                            App.getType(app).equals(App.Type.WEB)
-                                    ? StringLib.baseUrl(app.packageName)
-                                    : app.packageName,
-                            new SoftReference<>(icon));
+                    final String cacheKey = iconCacheKey(app);
+                    cachedIcons.put(cacheKey, new SoftReference<>(icon));
+                    strongIcons.put(cacheKey, icon);
                 }
             }, app);
         }

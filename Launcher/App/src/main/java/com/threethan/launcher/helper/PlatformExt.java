@@ -8,6 +8,7 @@ import com.threethan.launcher.BuildConfig;
 import com.threethan.launcher.R;
 import com.threethan.launcher.activity.LauncherActivity;
 import com.threethan.launcher.activity.support.DataStoreEditor;
+import com.threethan.launcher.activity.support.FolderManager;
 import com.threethan.launcher.data.Settings;
 import com.threethan.launcher.utility.ApkInstallerUtilityApplication;
 import com.threethan.launcher.utility.LauncherSettingsApplication;
@@ -130,6 +131,14 @@ public abstract class PlatformExt {
         if (TVSmartHomeUtilityApplication.shouldShow())
             apps.add(TVSmartHomeUtilityApplication.getInstance());
         apps.add(LauncherSettingsApplication.getInstance());
+
+        
+        if (installedApps != null && !installedApps.isEmpty()) {
+            Set<String> existing = new HashSet<>();
+            for (ApplicationInfo info : apps) existing.add(info.packageName);
+            FolderManager.prune(existing);
+        }
+        apps.addAll(FolderManager.asApplicationInfos());
         return apps;
     }
 
