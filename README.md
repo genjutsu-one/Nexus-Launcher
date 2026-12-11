@@ -15,7 +15,7 @@
 ## What's different from Lightning Launcher
 
 - **Folders** for organizing apps on the home screen
-- **Redesigned app context menu** (select, rename, info, uninstall)
+- **Redesigned app context menu**
 - **Dock bar** with pinned apps at the bottom
 - **Redesigned settings UI** with a new color palette
 - **Smoother animated group switching**
