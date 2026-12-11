@@ -19,6 +19,7 @@ import com.threethan.launcher.R;
 import com.threethan.launcher.data.Settings;
 import com.threethan.launcher.activity.LauncherActivity;
 import com.threethan.launcher.activity.dialog.GroupDetailsDialog;
+import com.threethan.launcher.activity.support.FolderManager;
 import com.threethan.launcher.activity.support.SettingsManager;
 
 import java.util.Collections;
@@ -36,46 +37,37 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class GroupsAdapter extends RecyclerView.Adapter<GroupsAdapter.GroupViewHolder> {
     private static final long TEXT_ANIM_MS = 260;
-
-    /** Активити просит плавно перекрасить вкладки при ближайшей пересборке адаптера */
-    private static boolean transitionRequested = false;
-    /** Какие вкладки были выбраны при прошлой пересборке (нужно, чтобы понять, что именно поменялось) */
-    private static Set<String> lastRenderedSelection = null;
-
-    /**
-     * Вызывается перед пересборкой адаптера после клика по вкладке:
-     * вкладки, у которых изменился выбор, плавно перекрасят текст, а не щёлкнут мгновенно.
-     */
-    public static void requestTransition() {
-        transitionRequested = true;
-    }
+    private static final Object PAYLOAD_SELECTION = "selection";
 
     private LauncherActivity launcherActivity;
     private final List<String> appGroups;
-    private final Set<String> selectedGroups;
-    /** Выбор до этого адаптера, либо null, если анимировать ничего не нужно */
-    private final Set<String> previousSelection;
-    private final Set<String> transitionedGroups = new HashSet<>();
+    private Set<String> selectedGroups;
+    
+    private Set<String> previousSelection = null;
     private final boolean isEditMode;
+
+    
+    private static List<String> buildGroupList(LauncherActivity activity, boolean editMode) {
+        final SettingsManager settings = SettingsManager.getInstance(activity);
+        final List<String> groups = Collections.synchronizedList(settings.getAppGroupsSorted(false));
+        if (!editMode) groups.remove(Settings.HIDDEN_GROUP);
+        if (editMode && groups.size() <= Settings.MAX_GROUPS)
+            groups.add("+ " + activity.getString(R.string.add_group));
+        return groups;
+    }
+
+    private static Set<String> readSelection(LauncherActivity activity, boolean editMode, List<String> groups) {
+        final Set<String> selected = SettingsManager.getInstance(activity).getSelectedGroups();
+        if (!editMode) selected.remove(Settings.HIDDEN_GROUP);
+        if (selected.isEmpty()) selected.addAll(groups);
+        return selected;
+    }
+
     public GroupsAdapter(LauncherActivity activity, boolean editMode) {
         launcherActivity = activity;
         isEditMode = editMode;
-
-        SettingsManager settings = SettingsManager.getInstance(launcherActivity);
-        appGroups = Collections.synchronizedList(settings.getAppGroupsSorted(false));
-
-        if (!editMode) appGroups.remove(Settings.HIDDEN_GROUP);
-        if (editMode && appGroups.size() <= Settings.MAX_GROUPS) appGroups.add("+ " + launcherActivity.getString(R.string.add_group));
-
-        selectedGroups = settings.getSelectedGroups();
-        if (!editMode) selectedGroups.remove(Settings.HIDDEN_GROUP);
-        if (selectedGroups.isEmpty()) selectedGroups.addAll(appGroups);
-
-        final boolean animate = transitionRequested;
-        transitionRequested = false;
-        previousSelection = animate && lastRenderedSelection != null
-                ? new HashSet<>(lastRenderedSelection) : null;
-        lastRenderedSelection = new HashSet<>(selectedGroups);
+        appGroups = buildGroupList(activity, editMode);
+        selectedGroups = readSelection(activity, editMode, appGroups);
 
         if (appGroups.isEmpty()) {
             Log.w("GroupsAdapter", "No app groups found!");
@@ -87,6 +79,22 @@ public class GroupsAdapter extends RecyclerView.Adapter<GroupsAdapter.GroupViewH
             }, 500);
         }
     }
+
+    
+    public boolean hasSameGroups(LauncherActivity activity, boolean editMode) {
+        return editMode == isEditMode && buildGroupList(activity, editMode).equals(appGroups);
+    }
+
+    
+
+
+
+    public void refreshSelection() {
+        previousSelection = selectedGroups;
+        selectedGroups = readSelection(launcherActivity, isEditMode, appGroups);
+        notifyItemRangeChanged(0, appGroups.size(), PAYLOAD_SELECTION);
+    }
+
     public void setLauncherActivity(LauncherActivity val) {
         launcherActivity = val;
     }
@@ -133,11 +141,23 @@ public class GroupsAdapter extends RecyclerView.Adapter<GroupsAdapter.GroupViewH
     @Override
     public void onBindViewHolder(@NonNull GroupViewHolder holder,
                                  @SuppressLint("RecyclerView") int position) {
-        setLook(position, holder);
+        bind(holder, position, false);
+    }
+
+    /** @noinspection ClassEscapesDefinedScope*/
+    @Override
+    public void onBindViewHolder(@NonNull GroupViewHolder holder, int position,
+                                 @NonNull List<Object> payloads) {
+        
+        bind(holder, position, payloads.contains(PAYLOAD_SELECTION));
+    }
+
+    private void bind(GroupViewHolder holder, int position, boolean animateSelection) {
+        setLook(position, holder, animateSelection);
         TextView textView = holder.view.findViewById(R.id.itemLabel);
         setTextViewValue(textView, appGroups.get(position));
 
-        if (Objects.equals(launcherActivity.lastSelectedGroup, position))
+        if (!animateSelection && Objects.equals(launcherActivity.lastSelectedGroup, position))
             holder.view.post(holder.view::requestFocus);
 
         holder.position = position;
@@ -157,7 +177,7 @@ public class GroupsAdapter extends RecyclerView.Adapter<GroupsAdapter.GroupViewH
         final View menu;
         final View view;
         int position;
-        /** Текущая анимация цвета текста, чтобы отменить её при повторной привязке */
+        
         ObjectAnimator colorAnimator;
         ObjectAnimator menuAnimator;
 
@@ -208,6 +228,7 @@ public class GroupsAdapter extends RecyclerView.Adapter<GroupsAdapter.GroupViewH
     }
 
     private void moveToHiddenGroup(String packageName) {
+        FolderManager.forgetApp(packageName);
         ConcurrentHashMap<String, Set<String>> gam = SettingsManager.getGroupAppsMap();
 
         // Remove from old group(s)
@@ -218,10 +239,17 @@ public class GroupsAdapter extends RecyclerView.Adapter<GroupsAdapter.GroupViewH
         if (hg != null) hg.add(packageName);
     }
 
-    /**
-     * Выбрана ли вкладка на этой позиции.
-     * Нужно активити, чтобы понять, под какими вкладками рисовать скользящую таблетку.
-     */
+    
+    public String getSelectionSignature() {
+        final StringBuilder sb = new StringBuilder();
+        for (String g : appGroups) if (selectedGroups.contains(g)) sb.append(g).append('\u0001');
+        return sb.toString();
+    }
+
+    
+
+
+
     public boolean isPositionSelected(int position) {
         if (position < 0 || position >= appGroups.size()) return false;
         return selectedGroups.contains(appGroups.get(position));
@@ -233,24 +261,23 @@ public class GroupsAdapter extends RecyclerView.Adapter<GroupsAdapter.GroupViewH
         return dm ? 0x99FFFFFF : 0x99000000;
     }
 
-    private void setLook(int position, GroupViewHolder holder) {
+    private void setLook(int position, GroupViewHolder holder, boolean animateSelection) {
         final String group = appGroups.get(position);
         final boolean isSelected = selectedGroups.contains(group);
         final TextView textView = holder.textView;
         final View menu = holder.menu;
 
-        // Фон выбранной вкладки теперь рисует GroupsSliderView (он ездит под вкладками),
-        // поэтому сам элемент всегда прозрачный
+        
+        
         holder.view.setBackgroundColor(Color.TRANSPARENT);
 
         if (holder.colorAnimator != null) holder.colorAnimator.cancel();
         if (holder.menuAnimator != null) holder.menuAnimator.cancel();
 
         final boolean wasSelected = previousSelection != null && previousSelection.contains(group);
-        final boolean changed = previousSelection != null && wasSelected != isSelected
-                && transitionedGroups.add(group);
+        final boolean changed = animateSelection && previousSelection != null && wasSelected != isSelected;
 
-        // Цвет текста: если выбор поменялся, плавно перетекает вместе с таблеткой
+        
         final int target = textColor(isSelected);
         if (changed) {
             textView.setTextColor(textColor(wasSelected));
@@ -268,7 +295,7 @@ public class GroupsAdapter extends RecyclerView.Adapter<GroupsAdapter.GroupViewH
             textView.setTypeface(Typeface.create(textView.getTypeface(), Typeface.NORMAL));
         }
 
-        // Кнопка "три точки" в режиме редактирования: у только что выбранной вкладки появляется плавно
+        
         final boolean showMenu = isSelected && isEditMode && (position < getCount() - 2);
         menu.setAlpha(1f);
         if (showMenu) {

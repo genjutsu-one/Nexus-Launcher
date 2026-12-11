@@ -380,4 +380,14 @@
 \nОн будет работать на вашем устройстве, но может показаться немного тесным.        
 \n
 \nЕсли вы пользуетесь телефоном, лучше использовать одну из многочисленных программ запуска, ориентированных на телефоны, доступных в Google Play.</string>
+    <string name="folder_default_name">Папка</string>
+    <string name="folder_name_hint">Название папки</string>
+    <string name="folder_dissolve">Расформировать папку</string>
+    <string name="folder_remove_title">Убрать из папки</string>
+    <string name="folder_remove_message">Убрать «%s» из папки?</string>
+    <string name="folder_remove_confirm">Убрать</string>
+    <string name="folder_added">Добавлено в «%s»</string>
+    <string name="folder_created">Папка создана</string>
+    <string name="folder_need_two">Сначала выберите минимум два приложения</string>
+    <string name="create_folder">Папка</string>
 </resources>

@@ -22,7 +22,10 @@ import androidx.annotation.Nullable;
 import com.threethan.launcher.BuildConfig;
 import com.threethan.launcher.R;
 import com.threethan.launcher.activity.LauncherActivity;
+import com.threethan.launcher.activity.dialog.AppContextMenu;
 import com.threethan.launcher.activity.dialog.AppDetailsDialog;
+import com.threethan.launcher.activity.support.FolderManager;
+import com.threethan.launcher.activity.support.AppListCache;
 import com.threethan.launcher.activity.support.SettingsManager;
 import com.threethan.launcher.activity.support.SortHandler;
 import com.threethan.launcher.activity.view.FocusDirectionAwareContainer;
@@ -34,6 +37,7 @@ import com.threethan.launcher.helper.LaunchExt;
 import com.threethan.launcher.helper.PlatformExt;
 import com.threethan.launcher.helper.PlaytimeHelper;
 import com.threethan.launchercore.adapter.AppsAdapter;
+import com.threethan.launchercore.metadata.IconLoader;
 import com.threethan.launchercore.lib.StringLib;
 import com.threethan.launchercore.util.Platform;
 
@@ -93,16 +97,59 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
     }
     protected void updateSortAndGroupsInternal() {
         if (sortMode == null || completeAppSet == null) return;
+        final SettingsManager sm = SettingsManager.getInstance(launcherActivity);
+        final SortHandler.SortMode mode = sortMode;
+        final Set<ApplicationInfo> appSet = completeAppSet;
+
+        
+        final boolean cacheable = mode == SortHandler.SortMode.STANDARD;
+        final String key = cacheable ? AppListCache.key(mode, sm.getAppGroupsSorted(true), appSet) : null;
+        final int version = AppListCache.version();
+
+        
+        if (cacheable && !launcherActivity.isEditing()) {
+            final List<ApplicationInfo> cached = AppListCache.get(key);
+            if (cached != null) {
+                fullSortedAppList = cached;
+                setAppList(cached);
+            }
+        }
+
+        
         SortHandler.getVisibleAppsSorted(
-                SettingsManager.getInstance(launcherActivity),
+                sm,
                 true,
-                completeAppSet,
-                sortMode,
+                appSet,
+                mode,
                 newItems -> {
+                    if (cacheable) AppListCache.put(key, newItems, version);
+                    
+                    if (cacheable && !key.equals(AppListCache.key(
+                            sortMode, sm.getAppGroupsSorted(true), completeAppSet))) return;
                     fullSortedAppList = newItems;
-                    setAppList(fullSortedAppList);
+                    setAppList(newItems);
+                    if (cacheable) schedulePrewarm(sm, mode, appSet, version);
                 }
         );
+    }
+
+    
+    private void schedulePrewarm(SettingsManager sm, SortHandler.SortMode mode,
+                                 Set<ApplicationInfo> appSet, int version) {
+        final String token = mode.name() + '|' + System.identityHashCode(appSet) + '|' + version;
+        if (!AppListCache.claimPrewarm(token)) return;
+        launcherActivity.postDelayed(() -> {
+            if (version != AppListCache.version()) return;
+            for (String group : sm.getAppGroupsSorted(false)) {
+                if (Settings.HIDDEN_GROUP.equals(group)) continue;
+                final List<String> single = Collections.singletonList(group);
+                final String groupKey = AppListCache.key(mode, single, appSet);
+                if (AppListCache.get(groupKey) != null) continue;
+                SortHandler.getVisibleAppsSortedForGroups(sm, single, appSet, mode,
+                        list -> AppListCache.put(groupKey, list, version));
+            }
+            IconLoader.prewarmLocal(appSet);
+        }, 800);
     }
 
     public synchronized void setOnListReadyOneShot(Runnable onListReadyOneShot) {
@@ -264,7 +311,12 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
         // Launch app on click
         holder.view.setOnClickListener(view -> {
             if (holder.app != null && holder.app.packageName != null) {
-                if (getEditMode()) {
+                if (FolderManager.isFolder(holder.app.packageName)) {
+                    
+                    if (getEditMode() && launcherActivity.hasSelectedApps())
+                        launcherActivity.addSelectedAppsToFolder(holder.app.packageName);
+                    else launcherActivity.openFolder(holder.app.packageName);
+                } else if (getEditMode()) {
                     boolean selected = launcherActivity.selectApp(holder.app.packageName);
                     holder.view.animate().alpha(selected ? 0.5f : 1).setDuration(150).start();
                 } else {
@@ -275,15 +327,17 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
         });
         holder.view.setOnLongClickListener(view -> {
             if (holder.app == null || holder.app.packageName == null) return false;
+            if (FolderManager.isFolder(holder.app.packageName)) {
+                launcherActivity.openFolder(holder.app.packageName);
+                return true;
+            }
             Runnable original = () -> {
-                if (getEditMode() || !launcherActivity.canEdit() || launcherActivity.getDataStoreEditor()
-                        .getBoolean(Settings.KEY_DETAILS_LONG_PRESS, Settings.
-                                DEFAULT_DETAILS_LONG_PRESS)) {
+                if (getEditMode()) {
+                    // In edit mode a long press still opens the details editor directly
                     new AppDetailsDialog(launcherActivity, holder.app).show();
                 } else {
-                    launcherActivity.setEditMode(true);
-                    launcherActivity.selectApp(holder.app.packageName);
-                    holder.view.animate().alpha(0.5f).setDuration(300).start();
+                    AppContextMenu.show(launcherActivity, view, holder.app,
+                            () -> holder.view.animate().alpha(0.5f).setDuration(300).start());
                 }
             };
             if (!getEditMode() && !Platform.isTv()
@@ -368,7 +422,11 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
 
 
         holder.view.findViewById(R.id.moreButton).setOnClickListener(
-                view -> new AppDetailsDialog(launcherActivity, holder.app).show());
+                view -> {
+                    if (FolderManager.isFolder(holder.app.packageName))
+                        launcherActivity.openFolder(holder.app.packageName);
+                    else new AppDetailsDialog(launcherActivity, holder.app).show();
+                });
 
         holder.view.findViewById(R.id.playtimeButton).setOnClickListener(v
                 -> PlaytimeHelper.openFor(holder.app.packageName));

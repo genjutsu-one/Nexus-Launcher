@@ -56,8 +56,40 @@ public abstract class SortHandler {
                          Consumer<List<ApplicationInfo>> onSorted) {
 
 
-        Consumer<List<ApplicationInfo>> onSortedWrapper = applicationInfos -> {
+        final Consumer<List<ApplicationInfo>> onSortedWrapper = wrapOnMainThread(onSorted);
 
+        sortExecutor.submit(() -> getVisibleAppsSortedInternal(
+                settingsManager,
+                selectedOnly,
+                null,
+                allApps,
+                sortMode,
+                onSortedWrapper));
+    }
+
+    
+
+
+
+    public static void
+    getVisibleAppsSortedForGroups(SettingsManager settingsManager,
+                                  List<String> groups,
+                                  Collection<ApplicationInfo> allApps,
+                                  SortMode sortMode,
+                                  Consumer<List<ApplicationInfo>> onSorted) {
+        final Consumer<List<ApplicationInfo>> onSortedWrapper = wrapOnMainThread(onSorted);
+        sortExecutor.submit(() -> getVisibleAppsSortedInternal(
+                settingsManager,
+                true,
+                groups,
+                allApps,
+                sortMode,
+                onSortedWrapper));
+    }
+
+    private static Consumer<List<ApplicationInfo>>
+    wrapOnMainThread(Consumer<List<ApplicationInfo>> onSorted) {
+        return applicationInfos -> {
             // Call the callback on the main thread
             try {
                 Objects.requireNonNull(LauncherActivity.getForegroundInstance()).runOnUiThread(() -> onSorted.accept(applicationInfos));
@@ -65,18 +97,12 @@ public abstract class SortHandler {
                 Log.e("SortHandler", "Error calling onSorted callback", e);
             }
         };
-
-        sortExecutor.submit(() -> getVisibleAppsSortedInternal(
-                settingsManager,
-                selectedOnly,
-                allApps,
-                sortMode,
-                onSortedWrapper));
     }
 
     protected static void
         getVisibleAppsSortedInternal(SettingsManager settingsManager,
                                      boolean selectedOnly,
+                                     @Nullable List<String> groupsOverride,
                                      Collection<ApplicationInfo> allApps,
                                      SortMode sortMode,
                                      Consumer<List<ApplicationInfo>> onSorted) {
@@ -90,8 +116,9 @@ public abstract class SortHandler {
         long startTime = System.currentTimeMillis();
 
         List<ApplicationInfo> apps = settingsManager.getVisibleApps(
-                settingsManager.getAppGroupsSorted(selectedOnly),
-                allApps
+                groupsOverride != null ? groupsOverride : settingsManager.getAppGroupsSorted(selectedOnly),
+                allApps,
+                sortMode == SortMode.SEARCH 
         );
 
         if (apps.isEmpty()) {
@@ -107,6 +134,11 @@ public abstract class SortHandler {
                 boolean bIsBanner = App.isBanner(b);
                 if (aIsBanner && !bIsBanner) return -1;
                 if (!aIsBanner && bIsBanner) return 1;
+                
+                boolean aIsFolder = FolderManager.isFolder(a.packageName);
+                boolean bIsFolder = FolderManager.isFolder(b.packageName);
+                if (aIsFolder && !bIsFolder) return -1;
+                if (!aIsFolder && bIsFolder) return 1;
                 return 0;
             });
             Log.d("SortHandler", "Sorting took " + (System.currentTimeMillis() - startTime) + "ms");

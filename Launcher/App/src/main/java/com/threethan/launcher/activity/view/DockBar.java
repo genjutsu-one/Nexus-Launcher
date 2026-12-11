@@ -10,9 +10,11 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.view.DragEvent;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewOutlineProvider;
 import android.view.animation.DecelerateInterpolator;
+import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
@@ -30,7 +32,10 @@ import java.util.Set;
 
 public class DockBar extends FrameLayout {
     public static final String TAG = "dockBar";
-    public static final int MAX = 5;
+    
+    public static final int MAX = 9;
+    
+    public static final int MIN_VISIBLE = 4;
     public static final int MARGIN_BOTTOM_DP = 14;
     private static final String KEY = "KEY_DOCK_APPS";
     private static final int ICON_DP = 56;
@@ -38,7 +43,19 @@ public class DockBar extends FrameLayout {
     private static final int PADX_DP = 6;
     private static final int PADY_DP = 10;
 
+    
+
+
+
+    public interface GridDropTarget {
+        void onGridDragMove(String pkg, float x, float y);
+        
+        boolean onGridDrop(String pkg, float x, float y);
+        void onGridDragEnd();
+    }
+
     private final LauncherActivity a;
+    private GridDropTarget gridTarget;
     private final List<String> order = new ArrayList<>();
     private final Map<String, ImageView> views = new HashMap<>();
     private final Map<String, ApplicationInfo> infos = new HashMap<>();
@@ -55,6 +72,12 @@ public class DockBar extends FrameLayout {
     private int hoverIdx = -1;
     private int gapIdx = -1;
     private boolean reserved;
+    
+    private int cap = MAX;
+
+    private final OnLayoutChangeListener parentListener = (v, l, t, r, b, ol, ot, or, ob) -> {
+        if (r - l != or - ol) updateCapacity();
+    };
 
     public DockBar(LauncherActivity a) {
         super(a);
@@ -63,7 +86,12 @@ public class DockBar extends FrameLayout {
         setVisibility(GONE);
         setWillNotDraw(false);
         setClipChildren(false);
+        setClipToPadding(false);
         setElevation(a.dp(12));
+        
+        
+        setClickable(true);
+        setFocusable(false);
         setPadding(a.dp(PADX_DP) + a.dp(GAP_DP / 2f), a.dp(PADY_DP), 0, 0);
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(0x992A2A30);
@@ -72,6 +100,47 @@ public class DockBar extends FrameLayout {
         loadOrder();
         shownSlots = order.size();
     }
+
+    public void setGridDropTarget(GridDropTarget target) { gridTarget = target; }
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (getParent() instanceof View) {
+            View parent = (View) getParent();
+            parent.addOnLayoutChangeListener(parentListener);
+            updateCapacity();
+        }
+        
+        android.view.ViewParent vp = getParent();
+        for (int i = 0; i < 3 && vp instanceof android.view.ViewGroup; i++, vp = vp.getParent()) {
+            ((android.view.ViewGroup) vp).setClipChildren(false);
+            ((android.view.ViewGroup) vp).setClipToPadding(false);
+        }
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        if (getParent() instanceof View) ((View) getParent()).removeOnLayoutChangeListener(parentListener);
+        super.onDetachedFromWindow();
+    }
+
+    
+    private void updateCapacity() {
+        if (!(getParent() instanceof View)) return;
+        int w = ((View) getParent()).getWidth();
+        if (w <= 0) return;
+        int avail = w - 2 * a.dp(24) - 2 * a.dp(PADX_DP);
+        int n = Math.max(MIN_VISIBLE, Math.min(MAX, avail / slot()));
+        if (n == cap) return;
+        cap = n;
+        rebuild();
+        animateWidth();
+        layoutSlots(false);
+        invalidate();
+    }
+
+    private int shownCount() { return Math.min(order.size(), cap); }
 
     private int slot() { return a.dp(ICON_DP + GAP_DP); }
 
@@ -107,7 +176,7 @@ public class DockBar extends FrameLayout {
         if (!dragging) return;
         float r = a.dp(14);
         float icon = a.dp(ICON_DP);
-        for (int p = 0; p < MAX; p++) {
+        for (int p = 0; p < cap; p++) {
             float l = a.dp(PADX_DP) + p * slot() + a.dp(GAP_DP / 2f);
             float t = a.dp(PADY_DP);
             slotRect.set(l, t, l + icon, t + icon);
@@ -140,7 +209,7 @@ public class DockBar extends FrameLayout {
     }
 
     private void animateWidth() {
-        float target = dragging ? MAX : order.size();
+        float target = dragging ? cap : shownCount();
         if (target == shownSlots) return;
         if (widthAnimator != null) widthAnimator.cancel();
         widthAnimator = ValueAnimator.ofFloat(shownSlots, target);
@@ -156,7 +225,7 @@ public class DockBar extends FrameLayout {
 
     private void rebuild() {
         Set<String> want = new LinkedHashSet<>();
-        for (String p : order) if (infos.containsKey(p)) want.add(p);
+        for (String p : order.subList(0, shownCount())) if (infos.containsKey(p)) want.add(p);
         for (String p : new ArrayList<>(views.keySet())) {
             if (want.contains(p)) continue;
             ImageView old = views.remove(p);
@@ -173,10 +242,10 @@ public class DockBar extends FrameLayout {
     }
 
     private void layoutSlots(boolean animate) {
-        List<String> preview = new ArrayList<>(order);
+        List<String> preview = new ArrayList<>(order.subList(0, shownCount()));
         if (dragPkg != null) preview.remove(dragPkg);
         boolean replace = dragging && !dragFromDock && dragPkg != null
-                && !order.contains(dragPkg) && order.size() >= MAX;
+                && !order.contains(dragPkg) && order.size() >= cap;
         gapIdx = -1;
         if (dragging && hoverIdx >= 0 && !replace) gapIdx = Math.min(hoverIdx, preview.size());
 
@@ -217,10 +286,35 @@ public class DockBar extends FrameLayout {
             }
         });
         v.setFocusable(true);
+        v.setOnHoverListener((x, e) -> {
+            int act = e.getActionMasked();
+            if (act == MotionEvent.ACTION_HOVER_ENTER) pop(x, true);
+            else if (act == MotionEvent.ACTION_HOVER_EXIT) pop(x, x.isFocused());
+            return false;
+        });
+        v.setOnFocusChangeListener((x, focused) -> pop(x, focused));
+        v.setOnTouchListener((x, e) -> {
+            int act = e.getActionMasked();
+            if (act == MotionEvent.ACTION_DOWN) x.animate().scaleX(0.92f).scaleY(0.92f)
+                    .setDuration(90).start();
+            else if (act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) pop(x, x.isHovered() || x.isFocused());
+            return false;
+        });
         v.setOnClickListener(x -> LaunchExt.launchApp(a, app));
         v.setOnLongClickListener(x -> beginDrag(v, app.packageName, true, null));
         IconLoader.loadIcon(app, d -> a.runOnUiThread(() -> v.setImageDrawable(copy(d))));
         return v;
+    }
+
+    
+    private void pop(View v, boolean up) {
+        if (dragging) up = false;
+        if (up) v.bringToFront();
+        v.setElevation(up ? a.dp(10) : 0);
+        v.setTranslationZ(up ? a.dp(10) : 0);
+        v.animate().scaleX(up ? 1.3f : 1f).scaleY(up ? 1.3f : 1f)
+                .translationY(up ? -a.dp(16) : 0)
+                .setDuration(180).setInterpolator(new OvershootInterpolator(2f)).start();
     }
 
     private static Drawable copy(Drawable d) {
@@ -254,7 +348,7 @@ public class DockBar extends FrameLayout {
     private int hoverFor(float x, float y) {
         int mw = a.mainView.getWidth();
         int mh = a.mainView.getHeight();
-        float dockW = 2 * a.dp(PADX_DP) + MAX * slot();
+        float dockW = 2 * a.dp(PADX_DP) + cap * slot();
         float dockH = a.dp(ICON_DP) + 2 * a.dp(PADY_DP);
         float left = (mw - dockW) / 2f;
         float bottom = mh - a.dp(MARGIN_BOTTOM_DP);
@@ -262,7 +356,7 @@ public class DockBar extends FrameLayout {
         if (y < top - a.dp(40) || y > bottom + a.dp(40)
                 || x < left - a.dp(30) || x > left + dockW + a.dp(30)) return -1;
         int idx = (int) Math.floor((x - left - a.dp(PADX_DP)) / slot());
-        return Math.max(0, Math.min(MAX - 1, idx));
+        return Math.max(0, Math.min(cap - 1, idx));
     }
 
     private void setHover(int idx) {
@@ -277,21 +371,38 @@ public class DockBar extends FrameLayout {
             case DragEvent.ACTION_DRAG_STARTED:
                 return true;
             case DragEvent.ACTION_DRAG_ENTERED:
-            case DragEvent.ACTION_DRAG_LOCATION:
-                setHover(hoverFor(e.getX(), e.getY()));
+            case DragEvent.ACTION_DRAG_LOCATION: {
+                int h = hoverFor(e.getX(), e.getY());
+                setHover(h);
+                if (!dragFromDock && gridTarget != null && dragPkg != null) {
+                    if (h >= 0) gridTarget.onGridDragMove(dragPkg, -1f, -1f);
+                    else gridTarget.onGridDragMove(dragPkg, e.getX(), e.getY());
+                }
                 return true;
+            }
             case DragEvent.ACTION_DRAG_EXITED:
                 setHover(-1);
+                if (!dragFromDock && gridTarget != null && dragPkg != null)
+                    gridTarget.onGridDragMove(dragPkg, -1f, -1f);
                 return true;
             case DragEvent.ACTION_DROP: {
                 int idx = hoverFor(e.getX(), e.getY());
-                if (idx < 0) return false;
+                if (idx < 0) {
+                    
+                    if (!dragFromDock && gridTarget != null && dragPkg != null
+                            && gridTarget.onGridDrop(dragPkg, e.getX(), e.getY())) {
+                        dropped = true;
+                        return true;
+                    }
+                    return false;
+                }
                 commitDrop(idx);
                 dropped = true;
                 return true;
             }
             case DragEvent.ACTION_DRAG_ENDED:
                 finishDrag();
+                if (gridTarget != null) gridTarget.onGridDragEnd();
                 return true;
         }
         return false;
@@ -299,8 +410,10 @@ public class DockBar extends FrameLayout {
 
     private void commitDrop(int idx) {
         order.remove(dragPkg);
-        if (order.size() < MAX) order.add(Math.min(idx, order.size()), dragPkg);
-        else order.set(Math.min(idx, order.size() - 1), dragPkg);
+        
+        if (order.size() < cap || (dragFromDock && order.size() < MAX))
+            order.add(Math.min(idx, order.size()), dragPkg);
+        else order.set(Math.min(idx, cap - 1), dragPkg);
         save();
     }
 

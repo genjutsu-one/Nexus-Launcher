@@ -84,9 +84,12 @@ public class WallpaperLoader {
             int cropMarginWidth = imageBitmap.getWidth() - cropWidth;
             int cropMarginHeight = imageBitmap.getHeight() - cropHeight;
 
-            imageBitmap = Bitmap.createBitmap(imageBitmap, cropMarginWidth, cropMarginHeight,
-                    imageBitmap.getWidth() - cropMarginWidth,
-                    imageBitmap.getHeight() - cropMarginHeight);
+            // Center the crop instead of anchoring it to one corner,
+            // so the wallpaper stays centered when the window is resized.
+            int cropX = cropMarginWidth / 2;
+            int cropY = cropMarginHeight / 2;
+
+            imageBitmap = Bitmap.createBitmap(imageBitmap, cropX, cropY, cropWidth, cropHeight);
 
             BitmapDrawable wallpaperDrawable = new BitmapDrawable(Resources.getSystem(), imageBitmap);
 

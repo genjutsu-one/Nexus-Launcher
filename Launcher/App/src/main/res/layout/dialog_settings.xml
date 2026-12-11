@@ -4,634 +4,796 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
     android:overScrollMode="never"
     android:padding="0dp"
     tools:ignore="TextSizeCheck">
 
     <LinearLayout
         android:id="@+id/itemLaunch"
-        android:layout_width="match_parent"
-        android:layout_height="39dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:clipToPadding="false"
         android:orientation="vertical"
-        android:paddingHorizontal="20dp"
-        android:paddingTop="17dp"
-        android:paddingBottom="15dp">
+        android:paddingHorizontal="22dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="22dp">
 
+        <!-- Width spacer: defines dialog content width -->
         <View
-            android:layout_width="465dp"
-            android:layout_height="wrap_content" />
+            android:layout_width="450dp"
+            android:layout_height="0dp" />
 
-        <ImageView
-            android:id="@+id/dismissButton"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:layout_marginBottom="-32dp"
-            android:background="@drawable/bkg_hover_button"
-            android:foreground="@drawable/lc_fg_focusable"
-            android:src="@drawable/ic_back" />
-
-        <TextView
-            style="@style/SettingTitle"
+        <!-- Header -->
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="-9dp"
-            android:text="@string/settings_main" />
+            android:layout_height="wrap_content">
 
-        <TextView
-            android:id="@+id/versionLabel"
-            android:layout_width="wrap_content"
-            android:layout_height="20dp"
-            android:layout_gravity="end"
-            android:layout_marginTop="-28dp"
-            android:layout_marginEnd="5dp"
-            android:layout_marginBottom="18dp"
-            android:alpha="0.5"
-            tools:text="0.0.0" />
+            <ImageView
+                android:id="@+id/dismissButton"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="start|center_vertical"
+                android:background="@drawable/st_btn_icon_bg"
+                android:padding="8dp"
+                android:src="@drawable/ic_back"
+                tools:ignore="ContentDescription" />
 
-        <TextView
-            android:id="@+id/variantLabel"
-            android:layout_width="wrap_content"
-            android:layout_height="20dp"
-            android:layout_gravity="bottom|center_horizontal"
-            android:layout_marginTop="-28dp"
-            android:layout_marginBottom="5dp"
-            android:alpha="0.5"
-            android:text="@string/app_variant_name"/>
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-        <include
-            layout="@layout/flipper"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_title"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/StCaption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/app_name" />
+
+                    <TextView
+                        android:id="@+id/versionLabel"
+                        style="@style/StCaption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        tools:text="v0.0.0" />
+
+                    <TextView
+                        android:id="@+id/variantLabel"
+                        style="@style/StCaption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="@string/app_variant_name" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Banner -->
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="100dp" />
+            android:layout_height="108dp"
+            android:layout_marginTop="16dp"
+            android:clipToOutline="true"
+            android:background="@drawable/st_card">
 
+            <include
+                layout="@layout/flipper"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </FrameLayout>
+
+        <!-- Updates -->
         <com.threethan.launcher.activity.view.WidthAdaptiveLinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="5dp"
+            android:layout_marginTop="12dp"
             android:orientation="horizontal"
             app:childMargin="10dp"
             app:widthThreshold="400dp">
 
             <com.threethan.launchercore.view.LcButton
-                android:layout_weight="1"
                 android:id="@+id/updateButton"
-                style="@style/buttonHighlight"
                 android:layout_width="0dp"
-                android:layout_height="39dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:background="@drawable/st_btn_accent"
                 android:drawableEnd="@drawable/ic_update"
                 android:drawablePadding="10dp"
+                android:paddingHorizontal="16dp"
+                android:stateListAnimator="@null"
                 android:text="@string/settings_update"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
                 android:visibility="gone"
                 tools:ignore="UnusedAttribute"
                 tools:visibility="visible" />
 
             <com.threethan.launchercore.view.LcButton
-                android:layout_weight="1"
                 android:id="@+id/notifyUpdateButton"
                 android:layout_width="0dp"
-                android:layout_height="39dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:background="@drawable/st_btn_tonal"
+                android:paddingHorizontal="16dp"
+                android:stateListAnimator="@null"
                 android:text="@string/settings_enable_updates"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
                 android:tooltipText="@string/settings_enable_updates_tip"
                 android:visibility="gone"
                 tools:ignore="UnusedAttribute"
                 tools:visibility="visible" />
         </com.threethan.launcher.activity.view.WidthAdaptiveLinearLayout>
 
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+        
+    <TextView
+        style="@style/StSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/behavior_header" />
 
-            <TextView
-                style="@style/SettingSubtitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="0dp"
-                android:paddingTop="0dp"
-                android:text="@string/behavior_header" />
+        
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/st_card"
+        android:clipToOutline="true"
+        android:divider="@drawable/st_divider"
+        android:dividerPadding="16dp"
+        android:orientation="vertical"
+        android:showDividers="middle"
+        tools:ignore="UnusedAttribute">
 
-            <com.threethan.launchercore.view.LcSwitch
-                android:id="@+id/multitaskSwitch"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom|end"
-                android:layout_marginEnd="-6dp"
-                android:layout_marginBottom="5dp"
-                android:background="@android:color/transparent"
-                android:ellipsize="end"
-                android:gravity="end"
-                android:scaleX="0.85"
-                android:scaleY="0.85"
-                android:switchPadding="5dp"
-                android:text="@string/new_multitasking"
-                android:tooltipText="@string/new_multitasking_tip"
-                tools:ignore="UnusedAttribute" />
-        </FrameLayout>
-
-
-        <LinearLayout
-            android:layout_marginTop="-10dp"
-            android:paddingTop="10dp"
+        <com.threethan.launchercore.view.LcSwitch
+            android:id="@+id/editModeSwitch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@android:color/transparent"
-            android:orientation="vertical"
-            android:clipChildren="false"
-            android:clipToPadding="false">
+            android:background="@drawable/st_row_bg"
+            android:drawableStart="@drawable/ic_st_edit"
+            android:drawablePadding="14dp"
+            android:minHeight="54dp"
+            android:paddingHorizontal="16dp"
+            android:switchPadding="10dp"
+            android:text="@string/edit_mode"
+            android:textSize="15sp"
+            android:tooltipText="@string/edit_mode_tip"
+            tools:ignore="UnusedAttribute,UseSwitchCompatOrMaterialXml" />
 
+        <com.threethan.launchercore.view.LcButton
+            android:id="@+id/addWebsiteButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/st_row_bg"
+            android:drawableStart="@drawable/ic_st_add"
+            android:drawablePadding="14dp"
+            android:gravity="start|center_vertical"
+            android:minWidth="0dp"
+            android:minHeight="54dp"
+            android:paddingHorizontal="16dp"
+            android:singleLine="true"
+            android:stateListAnimator="@null"
+            android:text="@string/add_website"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:visibility="gone"
+            tools:ignore="UnusedAttribute" />
 
+        <com.threethan.launchercore.view.LcSwitch
+            android:id="@+id/multitaskSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/st_row_bg"
+            android:drawableStart="@drawable/ic_st_exit"
+            android:drawablePadding="14dp"
+            android:minHeight="54dp"
+            android:paddingHorizontal="16dp"
+            android:switchPadding="10dp"
+            android:text="@string/new_multitasking"
+            android:textSize="15sp"
+            android:tooltipText="@string/new_multitasking_tip"
+            tools:ignore="UnusedAttribute,UseSwitchCompatOrMaterialXml" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:baselineAligned="false"
-                android:clipChildren="false"
-                android:clipToPadding="false"
-                android:orientation="horizontal">
+        <com.threethan.launchercore.view.LcButton
+            android:id="@+id/addonsButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/st_row_bg"
+            android:drawableStart="@drawable/ic_st_bolt"
+            android:drawableEnd="@drawable/ic_st_chevron"
+            android:drawablePadding="14dp"
+            android:gravity="start|center_vertical"
+            android:minWidth="0dp"
+            android:minHeight="54dp"
+            android:paddingHorizontal="16dp"
+            android:singleLine="true"
+            android:stateListAnimator="@null"
+            android:text="@string/settings_addons"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:tooltipText="@string/settings_addons_tip"
+            tools:ignore="UnusedAttribute" />
 
-                <com.threethan.launchercore.view.LcSwitch
-                    android:id="@+id/editModeSwitch"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="3"
-                    android:background="@drawable/lc_bkg_button_section"
-                    android:drawableStart="@drawable/ic_edit"
-                    android:drawablePadding="10dp"
-                    android:switchPadding="7dp"
-                    android:text="@string/edit_mode"
-                    android:tooltipText="@string/edit_mode_tip"
-                    tools:ignore="UnusedAttribute" />
-
-                <com.threethan.launchercore.view.LcButton
-                    android:id="@+id/addWebsiteButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="3"
-                    android:background="@drawable/lc_bkg_button_section"
-                    android:drawableStart="@drawable/ic_add"
-                    android:drawablePadding="10dp"
-                    android:foreground="@drawable/lc_fg_focusable"
-                    android:text="@string/add_website"
-                    android:visibility="gone">
-
-                </com.threethan.launchercore.view.LcButton>
-
-                <com.threethan.launchercore.view.LcButton
-                    android:id="@+id/addonsButton"
-                    style="@style/buttonHighlight"
-                    android:layout_width="0dp"
-                    android:background="@drawable/lc_bkg_button"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="8dp"
-                    android:layout_weight="2"
-                    android:drawableEnd="@drawable/ic_dialog"
-                    android:text="@string/settings_addons"
-                    android:tooltipText="@string/settings_addons_tip"
-                    tools:ignore="UnusedAttribute" />
-            </LinearLayout>
-            <FrameLayout
-                android:id="@+id/addonsAttract"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:layout_marginBottom="5dp"
-                android:visibility="gone"
-                tools:visibility="visible"
-
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_marginTop="9dp"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minLines="2"
-                    android:gravity="start|center_vertical"
-                    android:drawablePadding="8dp"
-
-                    android:backgroundTint="#111"
-                    android:backgroundTintMode="add"
-                    android:background="@drawable/lc_bkg_tooltip"
-                    android:drawableStart="@drawable/ic_info"
-                    android:lineSpacingExtra="-2sp"
-                    android:text="@string/shortcuts_promo"/>
-                <FrameLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="11dp"
-                    android:layout_gravity="end|top"
-                    android:layout_marginEnd="80dp">
-
-                    <View
-                        android:backgroundTint="#111"
-                        android:backgroundTintMode="add"
-                        android:id="@+id/view"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_gravity="clip_vertical|center_horizontal"
-                        android:background="@drawable/lc_bkg_tooltip_chevron" />
-                </FrameLayout>
-            </FrameLayout>
-
-
-        </LinearLayout>
         <com.threethan.launchercore.view.LcSwitch
             android:id="@+id/forceUntranslatedSwitch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/lc_bkg_button_section"
-            android:switchPadding="7dp"
+            android:background="@drawable/st_row_bg"
+            android:drawableStart="@drawable/ic_st_globe"
+            android:drawablePadding="14dp"
+            android:minHeight="54dp"
+            android:paddingHorizontal="16dp"
+            android:switchPadding="10dp"
             android:text="@string/force_untranslated"
+            android:textSize="15sp"
             android:tooltipText="@string/force_untranslated_tip"
             android:visibility="gone"
-            tools:ignore="UnusedAttribute"
-            tools:visibility="visible" />
+            tools:visibility="visible"
+            tools:ignore="UnusedAttribute,UseSwitchCompatOrMaterialXml" />
+
+    </LinearLayout>
+
+
+        <!-- Shortcuts promo (shown by code) -->
         <FrameLayout
+            android:id="@+id/addonsAttract"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:visibility="gone"
+            tools:visibility="visible">
 
             <TextView
-                style="@style/SettingSubtitle"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/background_header" />
+                android:layout_marginTop="9dp"
+                android:background="@drawable/lc_bkg_tooltip"
+                android:backgroundTint="#111"
+                android:backgroundTintMode="add"
+                android:drawablePadding="8dp"
+                android:drawableStart="@drawable/ic_info"
+                android:gravity="start|center_vertical"
+                android:lineSpacingExtra="-2sp"
+                android:minLines="2"
+                android:text="@string/shortcuts_promo" />
 
-            <com.threethan.launchercore.view.LcSwitch
-                android:id="@+id/darkModeSwitch"
-                android:layout_width="150dp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom|end"
-                android:layout_marginEnd="-4dp"
-                android:layout_marginBottom="5dp"
-                android:background="@android:color/transparent"
-                android:ellipsize="end"
-                android:gravity="end"
-                android:scaleX="0.85"
-                android:scaleY="0.85"
-                android:switchPadding="5dp"
-                android:text="@string/dark_mode"
-                android:tooltipText="@string/dark_mode_tip"
-                tools:ignore="UnusedAttribute,UseSwitchCompatOrMaterialXml" />
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="11dp"
+                android:layout_gravity="end|top"
+                android:layout_marginEnd="40dp">
+
+                <View
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="clip_vertical|center_horizontal"
+                    android:background="@drawable/lc_bkg_tooltip_chevron"
+                    android:backgroundTint="#111"
+                    android:backgroundTintMode="add" />
+            </FrameLayout>
         </FrameLayout>
 
+        
+    <TextView
+        style="@style/StSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/background_header" />
+
+        
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/st_card"
+        android:clipToOutline="true"
+        android:divider="@drawable/st_divider"
+        android:dividerPadding="16dp"
+        android:orientation="vertical"
+        android:showDividers="middle"
+        tools:ignore="UnusedAttribute">
+
         <HorizontalScrollView
+            android:id="@+id/wallpaperScroll"
             android:layout_width="match_parent"
-            android:layout_height="42dp"
-            android:background="@drawable/lc_bkg_button"
-            android:padding="0dp"
+            android:layout_height="wrap_content"
+            android:overScrollMode="never"
             android:scrollbars="none"
             tools:ignore="SpeakableTextPresentCheck">
 
             <LinearLayout
                 android:layout_width="wrap_content"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:padding="6dp">
+                android:padding="14dp">
 
                 <ImageView
                     android:id="@+id/background0"
-                    android:layout_width="30dp"
-                    android:layout_height="match_parent"
-                    android:background="@drawable/bkg_button_wallpaper"
-                    android:foreground="@drawable/bkg_hover_button_wp"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/st_wallpaper_bg"
+                    android:foreground="@drawable/st_wallpaper_fg"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:padding="0dp"
                     android:scaleType="centerCrop"
                     android:src="@drawable/bg_px_blue_icon"
-                    tools:ignore="ImageContrastCheck" />
+                    tools:ignore="ContentDescription,ImageContrastCheck" />
 
                 <ImageView
                     android:id="@+id/background1"
-                    android:layout_width="32dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/bkg_button_wallpaper"
-                    android:foreground="@drawable/bkg_hover_button_wp"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/st_wallpaper_bg"
+                    android:foreground="@drawable/st_wallpaper_fg"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:padding="0dp"
                     android:scaleType="centerCrop"
                     android:src="@drawable/bg_px_grey_icon"
-                    tools:ignore="ImageContrastCheck" />
+                    tools:ignore="ContentDescription,ImageContrastCheck" />
 
                 <ImageView
                     android:id="@+id/background2"
-                    android:layout_width="32dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/bkg_button_wallpaper"
-                    android:foreground="@drawable/bkg_hover_button_wp"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/st_wallpaper_bg"
+                    android:foreground="@drawable/st_wallpaper_fg"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:padding="0dp"
                     android:scaleType="centerCrop"
                     android:src="@drawable/bg_px_red_icon"
-                    tools:ignore="ImageContrastCheck" />
+                    tools:ignore="ContentDescription,ImageContrastCheck" />
 
                 <ImageView
                     android:id="@+id/background3"
-                    android:layout_width="32dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/bkg_button_wallpaper"
-                    android:foreground="@drawable/bkg_hover_button_wp"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/st_wallpaper_bg"
+                    android:foreground="@drawable/st_wallpaper_fg"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:padding="0dp"
                     android:scaleType="centerCrop"
                     android:src="@drawable/bg_px_white_icon"
-                    tools:ignore="ImageContrastCheck" />
+                    tools:ignore="ContentDescription,ImageContrastCheck" />
 
                 <ImageView
                     android:id="@+id/background4"
-                    android:layout_width="32dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/bkg_button_wallpaper"
-                    android:foreground="@drawable/bkg_hover_button_wp"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/st_wallpaper_bg"
+                    android:foreground="@drawable/st_wallpaper_fg"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:padding="0dp"
                     android:scaleType="centerCrop"
                     android:src="@drawable/bg_px_orange_icon"
-                    tools:ignore="ImageContrastCheck" />
+                    tools:ignore="ContentDescription,ImageContrastCheck" />
 
                 <ImageView
                     android:id="@+id/background5"
-                    android:layout_width="32dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/bkg_button_wallpaper"
-                    android:foreground="@drawable/bkg_hover_button_wp"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/st_wallpaper_bg"
+                    android:foreground="@drawable/st_wallpaper_fg"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:padding="0dp"
                     android:scaleType="centerCrop"
                     android:src="@drawable/bg_px_green_icon"
-                    tools:ignore="ImageContrastCheck" />
+                    tools:ignore="ContentDescription,ImageContrastCheck" />
 
                 <ImageView
                     android:id="@+id/background6"
-                    android:layout_width="32dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/bkg_button_wallpaper"
-                    android:foreground="@drawable/bkg_hover_button_wp"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/st_wallpaper_bg"
+                    android:foreground="@drawable/st_wallpaper_fg"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:padding="0dp"
                     android:scaleType="centerCrop"
                     android:src="@drawable/bg_px_purple_icon"
-                    tools:ignore="ImageContrastCheck" />
+                    tools:ignore="ContentDescription,ImageContrastCheck" />
 
                 <ImageView
                     android:id="@+id/background7"
-                    android:layout_width="32dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/bkg_button_wallpaper"
-                    android:foreground="@drawable/bkg_hover_button_wp"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/st_wallpaper_bg"
+                    android:foreground="@drawable/st_wallpaper_fg"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:padding="0dp"
                     android:scaleType="centerCrop"
                     android:src="@drawable/bg_meta_dark_icon"
-                    tools:ignore="ImageContrastCheck" />
+                    tools:ignore="ContentDescription,ImageContrastCheck" />
 
                 <ImageView
                     android:id="@+id/background8"
-                    android:layout_width="32dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/bkg_button_wallpaper"
-                    android:foreground="@drawable/bkg_hover_button_wp"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/st_wallpaper_bg"
+                    android:foreground="@drawable/st_wallpaper_fg"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:padding="0dp"
                     android:scaleType="centerCrop"
                     android:src="@drawable/bg_meta_light_icon"
-                    tools:ignore="ImageContrastCheck" />
+                    tools:ignore="ContentDescription,ImageContrastCheck" />
 
                 <ImageView
                     android:id="@+id/background9"
-                    android:layout_width="32dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/bkg_button_wallpaper"
-                    android:foreground="@drawable/bkg_hover_button_wp"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/st_wallpaper_bg"
+                    android:foreground="@drawable/st_wallpaper_fg"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:padding="0dp"
                     android:scaleType="centerCrop"
                     android:src="@drawable/bg_warm_dark_icon"
-                    tools:ignore="ImageContrastCheck" />
+                    tools:ignore="ContentDescription,ImageContrastCheck" />
 
                 <ImageView
                     android:id="@+id/background_custom"
-                    android:layout_width="32dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/bkg_button_wallpaper"
-                    android:foreground="@drawable/bkg_hover_button_wp"
-                    android:paddingTop="3dp"
-                    android:paddingBottom="6dp"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/st_wallpaper_bg"
+                    android:foreground="@drawable/st_wallpaper_fg"
+                    android:focusable="true"
+                    android:clickable="true"
+                    android:padding="12dp"
                     android:scaleType="centerInside"
                     android:src="@drawable/bkg_custom"
-                    tools:ignore="ImageContrastCheck" />
+                    tools:ignore="ContentDescription,ImageContrastCheck" />
+
             </LinearLayout>
         </HorizontalScrollView>
+
+        <com.threethan.launchercore.view.LcSwitch
+            android:id="@+id/darkModeSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/st_row_bg"
+            android:drawableStart="@drawable/ic_st_moon"
+            android:drawablePadding="14dp"
+            android:minHeight="54dp"
+            android:paddingHorizontal="16dp"
+            android:switchPadding="10dp"
+            android:text="@string/dark_mode"
+            android:textSize="15sp"
+            android:tooltipText="@string/dark_mode_tip"
+            tools:ignore="UnusedAttribute,UseSwitchCompatOrMaterialXml" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            >
+            android:gravity="center_vertical"
+            android:minHeight="54dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="14dp"
+                android:src="@drawable/ic_st_layout" />
+
+            <TextView
+                style="@style/SettingsText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/settings_layout"
+                android:textSize="15sp" />
 
             <com.threethan.launchercore.view.LcToggleButton
                 android:id="@+id/iconHorizontalSwitch"
-                android:layout_width="65dp"
-                android:layout_height="match_parent"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/lc_bkg_button"
+                android:layout_width="72dp"
+                android:layout_height="36dp"
+                android:background="@drawable/st_pill"
                 android:drawableStart="@drawable/ic_icon_list_vert_sel"
                 android:drawableEnd="@drawable/ic_icon_list_horiz_sel"
-                android:paddingHorizontal="10dp"
-                android:textOff=''
-                android:textOn=''
-                android:tooltipText="@string/icon_horizontal_tip" />
-            <com.threethan.launcher.activity.view.WidthAdaptiveLinearLayout
-                android:layout_width="match_parent"
+                android:paddingHorizontal="12dp"
+                android:textOff=""
+                android:textOn=""
+                android:tooltipText="@string/icon_horizontal_tip"
+                tools:ignore="UnusedAttribute" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+        
+    <TextView
+        style="@style/StSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_section_icons" />
+
+        
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/st_card"
+        android:clipToOutline="true"
+        android:divider="@drawable/st_divider"
+        android:dividerPadding="16dp"
+        android:orientation="vertical"
+        android:showDividers="middle"
+        tools:ignore="UnusedAttribute">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                style="@style/StCaption"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/lc_bkg_button_section"
-                android:backgroundTint="#0000"
-                android:baselineAligned="false"
-                android:orientation="horizontal"
-                android:padding="0dp"
-                app:childMargin="2dp"
-                app:widthThreshold="-1dp">
-
-                <com.threethan.launcher.activity.view.LcSliderLinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/lc_bkg_button_middle"
-                    android:gravity="center"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="5dp"
-                    android:tooltipText="@string/icon_size_tip"
-                    tools:ignore="RtlSymmetry,UnusedAttribute">
-
-                    <ImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:src="@drawable/ic_icon_scale_l" />
-
-                    <SeekBar
-                        android:id="@+id/scaleSeekBar"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center_vertical"
-                        android:layout_marginHorizontal="3dp"
-                        android:layout_weight="1"
-                        android:foreground="@drawable/lc_fg_focusable"
-                        android:max="255"
-                        android:padding="0dp"
-                        android:progressBackgroundTint="@android:color/white"
-                        android:progressDrawable="@drawable/seekbar_custom"
-                        android:thumb="@null" />
-
-                    <ImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:src="@drawable/ic_icon_scale_h" />
-                </com.threethan.launcher.activity.view.LcSliderLinearLayout>
-
-
+                android:text="@string/icon_size" />
 
             <com.threethan.launcher.activity.view.LcSliderLinearLayout
-                android:paddingHorizontal="5dp"
-                android:gravity="center"
-                android:layout_width="0dp"
-                android:layout_height="39dp"
-                android:layout_weight="1"
-                android:background="@drawable/lc_bkg_button_middle"
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:tooltipText="@string/icon_margin_tip"
-                tools:ignore="RtlSymmetry,UnusedAttribute">
+                android:tooltipText="@string/icon_size_tip"
+                tools:ignore="UnusedAttribute">
 
                 <ImageView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/ic_icon_margin_l"/>
+                    android:alpha="0.7"
+                    android:src="@drawable/ic_icon_scale_l" />
 
                 <SeekBar
-                    android:id="@+id/marginSeekBar"
+                    android:id="@+id/scaleSeekBar"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
-                    android:layout_weight="2"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="10dp"
                     android:foreground="@drawable/lc_fg_focusable"
                     android:max="255"
-                    android:layout_marginHorizontal="3dp"
                     android:padding="0dp"
-                    android:progressBackgroundTint="@android:color/white"
-                    android:progressDrawable="@drawable/seekbar_custom"
+                    android:progressDrawable="@drawable/st_seekbar"
                     android:thumb="@null" />
 
                 <ImageView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/ic_icon_margin_h"/>
+                    android:alpha="0.7"
+                    android:src="@drawable/ic_icon_scale_h" />
             </com.threethan.launcher.activity.view.LcSliderLinearLayout>
-                <com.threethan.launcher.activity.view.LcSliderLinearLayout
-                    android:paddingHorizontal="5dp"
-                    android:layout_width="0dp"
-                    android:layout_height="39dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/lc_bkg_button_middle"
-                    android:orientation="horizontal"
-                    android:tooltipText="@string/icon_corners_tip"
-                    android:gravity="center"
-                    tools:ignore="RtlSymmetry,UnusedAttribute">
-
-                    <ImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:src="@drawable/ic_icon_corner_l"/>
-
-                    <SeekBar
-                        android:id="@+id/cornerSeekBar"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center_vertical"
-                        android:layout_weight="1"
-                        android:foreground="@drawable/lc_fg_focusable"
-                        android:padding="0dp"
-                        android:layout_marginHorizontal="3dp"
-                        android:progressBackgroundTint="@android:color/white"
-                        android:progressDrawable="@drawable/seekbar_custom"
-                        android:thumb="@null" />
-                    <ImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:src="@drawable/ic_icon_corner_h"/>
-
-                </com.threethan.launcher.activity.view.LcSliderLinearLayout>
-        </com.threethan.launcher.activity.view.WidthAdaptiveLinearLayout>
         </LinearLayout>
-
-        <TextView
-            style="@style/SettingSubtitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/more_options" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:baselineAligned="false"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="8dp">
 
-            <com.threethan.launcher.activity.view.WidthAdaptiveLinearLayout
-                android:layout_width="0dp"
+            <TextView
+                style="@style/StCaption"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:layout_weight="1"
-                android:background="@drawable/lc_bkg_button_section"
-                android:backgroundTint="#0000"
+                android:text="@string/icon_margin" />
+
+            <com.threethan.launcher.activity.view.LcSliderLinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="0dp"
-                app:childMargin="2dp"
-                app:widthThreshold="300dp"
+                android:tooltipText="@string/icon_margin_tip"
                 tools:ignore="UnusedAttribute">
-
-                <com.threethan.launchercore.view.LcButton
-                    android:id="@+id/editTopBarButton"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/lc_bkg_button_middle"
-                    android:drawableEnd="@drawable/ic_dialog"
-                    android:text="@string/customize_top_bar" />
-
-                <com.threethan.launchercore.view.LcButton
-                    android:id="@+id/advancedSettingsButton"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/lc_bkg_button_middle"
-                    android:drawableEnd="@drawable/ic_dialog"
-                    android:text="@string/advanced_header" />
-            </com.threethan.launcher.activity.view.WidthAdaptiveLinearLayout>
-
-            <FrameLayout
-                android:layout_width="54dp"
-                android:layout_height="match_parent">
-
-                <com.threethan.launchercore.view.LcText
-                    android:id="@+id/refreshButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@drawable/lc_bkg_button"
-                    android:tooltipText="@string/refresh_button"
-                    tools:ignore="UnusedAttribute" />
 
                 <ImageView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_refresh" />
-            </FrameLayout>
+                    android:alpha="0.7"
+                    android:src="@drawable/ic_icon_margin_l" />
+
+                <SeekBar
+                    android:id="@+id/marginSeekBar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="10dp"
+                    android:foreground="@drawable/lc_fg_focusable"
+                    android:max="255"
+                    android:padding="0dp"
+                    android:progressDrawable="@drawable/st_seekbar"
+                    android:thumb="@null" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.7"
+                    android:src="@drawable/ic_icon_margin_h" />
+            </com.threethan.launcher.activity.view.LcSliderLinearLayout>
         </LinearLayout>
+
+        <LinearLayout
+        android:id="@+id/cornerRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                style="@style/StCaption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/icon_corners" />
+
+            <com.threethan.launcher.activity.view.LcSliderLinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:tooltipText="@string/icon_corners_tip"
+                tools:ignore="UnusedAttribute">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.7"
+                    android:src="@drawable/ic_icon_corner_l" />
+
+                <SeekBar
+                    android:id="@+id/cornerSeekBar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="10dp"
+                    android:foreground="@drawable/lc_fg_focusable"
+                    android:padding="0dp"
+                    android:progressDrawable="@drawable/st_seekbar"
+                    android:thumb="@null" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.7"
+                    android:src="@drawable/ic_icon_corner_h" />
+            </com.threethan.launcher.activity.view.LcSliderLinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+        
+    <TextView
+        style="@style/StSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_section_more" />
+
+        
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/st_card"
+        android:clipToOutline="true"
+        android:divider="@drawable/st_divider"
+        android:dividerPadding="16dp"
+        android:orientation="vertical"
+        android:showDividers="middle"
+        tools:ignore="UnusedAttribute">
+
+        <com.threethan.launchercore.view.LcButton
+            android:id="@+id/editTopBarButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/st_row_bg"
+            android:drawableStart="@drawable/ic_st_layout"
+            android:drawableEnd="@drawable/ic_st_chevron"
+            android:drawablePadding="14dp"
+            android:gravity="start|center_vertical"
+            android:minWidth="0dp"
+            android:minHeight="54dp"
+            android:paddingHorizontal="16dp"
+            android:singleLine="true"
+            android:stateListAnimator="@null"
+            android:text="@string/customize_top_bar"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            tools:ignore="UnusedAttribute" />
+
+        <com.threethan.launchercore.view.LcButton
+            android:id="@+id/advancedSettingsButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/st_row_bg"
+            android:drawableStart="@drawable/ic_st_tune"
+            android:drawableEnd="@drawable/ic_st_chevron"
+            android:drawablePadding="14dp"
+            android:gravity="start|center_vertical"
+            android:minWidth="0dp"
+            android:minHeight="54dp"
+            android:paddingHorizontal="16dp"
+            android:singleLine="true"
+            android:stateListAnimator="@null"
+            android:text="@string/advanced_header"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            tools:ignore="UnusedAttribute" />
 
         <com.threethan.launchercore.view.LcButton
             android:id="@+id/manageVariantsButton"
             android:layout_width="match_parent"
-            android:layout_height="39dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/lc_bkg_button"
-            android:drawableEnd="@drawable/ic_dialog"
-            android:text="@string/manage_variants" />
+            android:layout_height="wrap_content"
+            android:background="@drawable/st_row_bg"
+            android:drawableStart="@drawable/ic_st_layers"
+            android:drawableEnd="@drawable/ic_st_chevron"
+            android:drawablePadding="14dp"
+            android:gravity="start|center_vertical"
+            android:minWidth="0dp"
+            android:minHeight="54dp"
+            android:paddingHorizontal="16dp"
+            android:singleLine="true"
+            android:stateListAnimator="@null"
+            android:text="@string/manage_variants"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            tools:ignore="UnusedAttribute" />
+
+        <com.threethan.launchercore.view.LcButton
+            android:id="@+id/refreshButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/st_row_bg"
+            android:drawableStart="@drawable/ic_st_refresh"
+            android:drawableEnd="@drawable/ic_st_chevron"
+            android:drawablePadding="14dp"
+            android:gravity="start|center_vertical"
+            android:minWidth="0dp"
+            android:minHeight="54dp"
+            android:paddingHorizontal="16dp"
+            android:singleLine="true"
+            android:stateListAnimator="@null"
+            android:text="@string/refresh_button"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:tooltipText="@string/refresh_button"
+            tools:ignore="UnusedAttribute" />
+
+    </LinearLayout>
+
     </LinearLayout>
 </ScrollView>

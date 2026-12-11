@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_layout">List layout</string>
+    <string name="settings_section_icons">Icons</string>
+    <string name="settings_section_more">More</string>
+    <string name="menu_app_info">App info</string>
+    <string name="menu_app_edit">Rename &amp; customize</string>
+    <string name="menu_app_select">Select</string>
+    <string name="menu_app_uninstall">Uninstall</string>
+    <string name="menu_app_remove">Remove</string>
+    <string name="app_action_hide">Hide</string>
+    <string name="app_action_show">Show</string>
+    <string name="app_action_banner">Banner</string>
+    <string name="app_action_icon">Icon</string>
+    <string name="app_action_stats">Playtime</string>
+    <string name="app_action_reset_icon">Reset icon</string>
+</resources>

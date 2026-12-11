@@ -14,6 +14,7 @@ import com.threethan.launcher.helper.AppExt;
 import com.threethan.launcher.helper.Compat;
 import com.threethan.launcher.helper.PlatformExt;
 import com.threethan.launcher.helper.QuestGameTuner;
+import com.threethan.launcher.R;
 import com.threethan.launchercore.Core;
 import com.threethan.launchercore.lib.StringLib;
 import com.threethan.launchercore.metadata.MetaMetadata;
@@ -116,6 +117,7 @@ public class SettingsManager extends Settings {
      */
     public static String getAppLabel(ApplicationInfo app) {
         if (app == null) return "";
+        if (FolderManager.isFolder(app.packageName)) return folderLabel(app);
         if (appLabelCache.containsKey(app.packageName)) return appLabelCache.get(app.packageName);
         final String customLabel = dataStoreEditorPerApp.getString(app.packageName, "");
         if (customLabel.isEmpty()) fetchLabelAsync(app, l -> {}, () -> {});
@@ -129,7 +131,19 @@ public class SettingsManager extends Settings {
      * @param onLabel Called when the label is ready, may be called more than once!
      */
     public static void getAppLabel(ApplicationInfo app, Consumer<String> onLabel) {
-        if (appLabelCache.containsKey(app.packageName)) onLabel.accept(appLabelCache.get(app.packageName));
+        if (app != null && FolderManager.isFolder(app.packageName)) {
+            onLabel.accept(folderLabel(app));
+            return;
+        }
+        
+        
+        if (appLabelCache.containsKey(app.packageName)) {
+            final String cachedLabel = appLabelCache.get(app.packageName);
+            if (cachedLabel != null && !cachedLabel.isEmpty()) {
+                onLabel.accept(cachedLabel);
+                return;
+            }
+        }
         dataStoreEditorPerApp.getString(app.packageName, "", customLabel -> {
             onLabel.accept(processAppLabel(app, customLabel));
             if (customLabel.isEmpty()) fetchLabelAsync(app, onLabel, () -> {});
@@ -195,6 +209,11 @@ public class SettingsManager extends Settings {
         });
     }
     private static void formatSortableAppLabel(ApplicationInfo app, Consumer<String> onLabel) {
+        if (FolderManager.isFolder(app.packageName)) {
+            
+            onLabel.accept('\0' + folderLabel(app));
+            return;
+        }
         getAppLabel(app, base -> {
             final boolean isStarred = StringLib.hasPreChar(base, StringLib.STAR);
 
@@ -218,6 +237,12 @@ public class SettingsManager extends Settings {
         rv[0] = '\0';
         base.getChars(0, base.length(), rv, 1);
         return new String(rv);
+    }
+
+    
+    private static String folderLabel(ApplicationInfo app) {
+        return FolderManager.getName(app.packageName,
+                Core.context().getString(R.string.folder_default_name));
     }
 
     private static @Nullable String processAppLabel(ApplicationInfo app, String name) {
@@ -300,6 +325,8 @@ public class SettingsManager extends Settings {
     }
 
     public void setAppGroup(String packageName, String group) {
+        
+        if (Settings.HIDDEN_GROUP.equals(group)) FolderManager.forgetApp(packageName);
         ConcurrentHashMap<String, Set<String>> gam = SettingsManager.getGroupAppsMap();
         // Remove from old group(s)
         for (String from : gam.keySet())
@@ -323,6 +350,16 @@ public class SettingsManager extends Settings {
      */
     public List<ApplicationInfo>
     getVisibleApps(List<String> selectedGroups, Collection<ApplicationInfo> allApps) {
+        return getVisibleApps(selectedGroups, allApps, false);
+    }
+
+    
+
+
+
+    public List<ApplicationInfo>
+    getVisibleApps(List<String> selectedGroups, Collection<ApplicationInfo> allApps,
+                   boolean flattenFolders) {
         // Get list of installed apps
         Map<String, Set<String>> gam = getGroupAppsMap();
 
@@ -338,12 +375,15 @@ public class SettingsManager extends Settings {
 
         // Sort unsorted apps if needed
         for (ApplicationInfo app : unsorted) {
+            final boolean isFolder = FolderManager.isFolder(app.packageName);
             App.Type type = App.getType(app);
-            String targetGroup = type == App.Type.UNSUPPORTED
+            String targetGroup = isFolder
+                    ? SettingsManager.getDefaultGroupFor(App.Type.PHONE) 
+                    : type == App.Type.UNSUPPORTED
                     ? Settings.UNSUPPORTED_GROUP
                     : SettingsManager.getDefaultGroupFor(AppExt.getType(app));
 
-            SettingsManager.registerNewlyAddedApp(app);
+            if (!isFolder) SettingsManager.registerNewlyAddedApp(app);
 
             // Create group if needed
             if (!gam.containsKey(targetGroup))
@@ -354,7 +394,8 @@ public class SettingsManager extends Settings {
                 group.add(app.packageName);
         }
 
-        setGroupAppsMap(gam);
+        
+        if (!unsorted.isEmpty()) setGroupAppsMap(gam);
 
         Map<String, ApplicationInfo> appByPackageName = allApps.stream()
                 .collect(Collectors.toMap(ai -> ai.packageName, x -> x, (a, b) -> a));
@@ -376,6 +417,15 @@ public class SettingsManager extends Settings {
         // Remove disabled/uninstalled apps
         currentApps.removeIf(Objects::isNull);
         currentApps.removeIf(app -> Platform.excludedPackageNames.contains(app.packageName));
+
+        
+        if (flattenFolders) {
+            currentApps.removeIf(app -> FolderManager.isFolder(app.packageName));
+        } else {
+            final Set<String> inFolders = FolderManager.allMembers();
+            if (!inFolders.isEmpty())
+                currentApps.removeIf(app -> inFolders.contains(app.packageName));
+        }
 
         return currentApps;
     }
@@ -487,7 +537,9 @@ public class SettingsManager extends Settings {
      */
     public void setSelectedGroups(Set<String> appGroups) {
         selectedGroupsSet = Collections.synchronizedSet(appGroups);
-        storeValues();
+        
+        
+        dataStoreEditor.putStringSet(KEY_SELECTED_GROUPS, selectedGroupsSet);
     }
 
     /**
@@ -524,6 +576,7 @@ public class SettingsManager extends Settings {
      * Resets all groups and sorting
      */
     public void resetGroupsAndSort(){
+        FolderManager.clearAll();
         dataStoreEditorSort.asyncWrite = false;
         for (String group : appGroupsSet)
             dataStoreEditorSort.removeStringSet(KEY_GROUP_APP_LIST + group);
@@ -595,6 +648,7 @@ public class SettingsManager extends Settings {
      * Writes the current sorting of apps and set of groups to the dataStore
      */
     public synchronized static void writeGroupsAndSort() {
+        AppListCache.invalidate();
         try {
             DataStoreEditor editor = dataStoreEditorSort;
             editor.putStringSet(KEY_GROUPS, appGroupsSet);
@@ -739,6 +793,7 @@ public class SettingsManager extends Settings {
     /** Call getAppOverridesBanner first! @return True, if the app overrides & is a banner */
     public static boolean getAppIsBanner(ApplicationInfo app) {
         if (app == null) return false;
+        if (FolderManager.isFolder(app.packageName)) return false; 
         if (SettingsManager.isTypeBanner(AppExt.getType(app))) {
             return !forcedSquareApps.contains(app.packageName);
         } else {

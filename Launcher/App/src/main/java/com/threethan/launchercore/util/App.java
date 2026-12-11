@@ -5,6 +5,7 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.util.Log;
 
+import com.threethan.launcher.activity.support.FolderManager;
 import com.threethan.launcher.activity.support.SettingsManager;
 import com.threethan.launcher.helper.PlatformExt;
 import com.threethan.launchercore.Core;
@@ -39,6 +40,7 @@ public abstract class App {
      * @return Type of the app
      */
     public static Type getType(ApplicationInfo app) {
+        if (FolderManager.isFolder(app.packageName)) return Type.SHORTCUT;
         if (packageTypeCache.containsKey(app.packageName))
             return packageTypeCache.get(app.packageName);
         SettingsManager.sortableLabelCache.remove(app.packageName);
@@ -58,6 +60,7 @@ public abstract class App {
      * @return Type of the app
      */
     public static Type getType(String packageName) {
+        if (FolderManager.isFolder(packageName)) return Type.SHORTCUT; 
         // Censor DocumentsUI to prevent access to file system for Meta's requirements...
         if (PlatformExt.censorLinking() && packageName.equals("com.android.documentsui"))
             return Type.UNSUPPORTED;
@@ -131,6 +134,7 @@ public abstract class App {
 
     public static boolean isWebsite(String packageName) {
         return packageName.contains("://")
+                && !FolderManager.isFolder(packageName)
                 && !packageName.startsWith("systemux:")
                 && !isShortcut(packageName);
     }

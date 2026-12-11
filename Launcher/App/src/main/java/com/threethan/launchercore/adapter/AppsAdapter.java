@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.threethan.launcher.activity.LauncherActivity;
+import com.threethan.launcher.activity.support.SettingsManager;
 import com.threethan.launcher.activity.view.LauncherAppImageViewAspect;
 import com.threethan.launcher.helper.AppBackgroundHelper;
 import com.threethan.launchercore.Core;
@@ -173,6 +174,16 @@ public class AppsAdapter<VH extends AppsAdapter.AppViewHolder>
                 holder.textView.setText("", TextView.BufferType.NORMAL);
             }
 
+            
+            
+            final Drawable fastIcon = IconLoader.peekIcon(app);
+            if (fastIcon != null) onIconChanged(holder, fastIcon, app.packageName);
+            String cachedLabel = null;
+            if (SettingsManager.appLabelCache.containsKey(app.packageName))
+                cachedLabel = SettingsManager.appLabelCache.get(app.packageName);
+            final boolean hasFastLabel = cachedLabel != null && !cachedLabel.isEmpty();
+            if (hasFastLabel) holder.textView.setText(cachedLabel, TextView.BufferType.NORMAL);
+
             // Offload everything possible to background thread
             executorService.submit(() -> {
                 final boolean darkMode = LauncherActivity.darkMode;
@@ -193,10 +204,10 @@ public class AppsAdapter<VH extends AppsAdapter.AppViewHolder>
                     holder.showName = showName;
                 }
 
-                App.getLabel(app, label -> {
+                if (!hasFastLabel) App.getLabel(app, label -> {
                     if (holder.textView != null) onLabelChanged(holder, label);
                 });
-                IconLoader.loadIcon(holder.app, drawable -> {
+                if (fastIcon == null) IconLoader.loadIcon(holder.app, drawable -> {
                     if (holder.imageView != null)
                         onIconChanged(holder, drawable, app.packageName);
                 });

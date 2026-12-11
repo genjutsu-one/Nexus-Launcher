@@ -47,7 +47,7 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:orientation="vertical"
             android:layout_marginTop="19dp"
             android:clipChildren="false"
@@ -57,7 +57,7 @@
             <FrameLayout
                 android:id="@+id/groupsContainerNarrowWindow"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:paddingHorizontal="19dp"
                 android:layout_marginBottom="4dp"
                 android:clipChildren="false"
@@ -76,7 +76,7 @@
                     android:nextFocusUp="@id/blurViewGroups"
                     android:visibility="visible">
 
-                    <!-- Скользящая таблетка выбранной вкладки (рисуется под текстом вкладок) -->
+                    
                     <com.threethan.launcher.activity.view.GroupsSliderView
                         android:id="@+id/groupsSlider"
                         android:layout_width="match_parent"
@@ -232,7 +232,7 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:orientation="horizontal">
 
                 <com.threethan.launcher.activity.view.status.StatusAdaptableImageView

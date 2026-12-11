@@ -76,6 +76,19 @@ public class LcBlurCanvas extends LcContainerView {
         LcBlurCanvas.overlayColor = overlayColor;
     }
 
+    
+
+
+
+    private static boolean frozen = false;
+
+    
+    public static void setFrozen(boolean value) {
+        if (frozen == value) return;
+        frozen = value;
+        if (!value) invalidateAll();
+    }
+
     /** Invalidates all existing LcBlurCanvas instances, causing them to redraw */
     public static void invalidateAll() {
         instances.forEach(LcBlurCanvas::notifyShouldForceRender);
@@ -102,6 +115,7 @@ public class LcBlurCanvas extends LcContainerView {
     public boolean useStaticBlur = false;
     /** Renders the canvas as-needed */
     private final ViewTreeObserver.OnPreDrawListener listener = () -> {
+        if (frozen) return true;
         if (useStaticBlur && !shouldForceRender) return true;
         try {
             if (getChildCount() == 0) return true;
@@ -127,8 +141,8 @@ public class LcBlurCanvas extends LcContainerView {
                     renderNode.setPosition(
                             (int) (renderRect.left * MODERN_RES_MULT),
                             (int) (renderRect.top * MODERN_RES_MULT),
-                            (int) Math.ceil(renderRect.right * MODERN_RES_MULT),
-                            (int) Math.ceil(renderRect.bottom * MODERN_RES_MULT)
+                            (int) Math.ceil(renderRect.width() * MODERN_RES_MULT),
+                            (int) Math.ceil(renderRect.height() * MODERN_RES_MULT)
                     );
                 } else {
                     renderNode.setPosition(0, 0,

@@ -60,6 +60,8 @@ import com.threethan.launcher.activity.support.WallpaperLoader;
 import com.threethan.launcher.activity.support.DataStoreEditor;
 import com.threethan.launcher.activity.support.SettingsManager;
 import com.threethan.launcher.activity.view.DockBar;
+import com.threethan.launcher.activity.view.FolderOverlay;
+import com.threethan.launcher.activity.support.FolderDragController;
 import com.threethan.launcher.activity.view.GroupsSliderView;
 import com.threethan.launcher.activity.view.SortCycler;
 import com.threethan.launcher.data.sync.SyncCoordinator;
@@ -132,10 +134,8 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     public boolean queueOpenSettings = false;
     protected RecyclerView appsRecycler;
     protected RecyclerView groupsRecycler;
-    /** Скользящая таблетка под выбранной вкладкой группы */
+    
     protected GroupsSliderView groupsSlider;
-    /** Следующая синхронизация таблетки должна быть плавной (после клика по вкладке) */
-    private boolean groupsSliderAnimate = false;
     private View.OnLayoutChangeListener groupsSliderLayoutListener;
     private RecyclerView.OnScrollListener groupsSliderScrollListener;
     protected View groupsBlurView;
@@ -192,7 +192,54 @@ public class LauncherActivity extends Launch.LaunchingActivity {
 
     /** Notify necessary components that an app has changed (eg. label update) */
     public boolean startDockDrag(View source, String packageName, Runnable fallback) {
+        if (folderDrag != null) folderDrag.setSourceFolder(null);
         return dockBar != null && dockBar.beginDrag(source, packageName, false, fallback);
+    }
+
+    private FolderOverlay folderOverlay;
+    private FolderDragController folderDrag;
+
+    public RecyclerView getAppsRecycler() {
+        return appsRecycler;
+    }
+
+    @Nullable
+    public FolderOverlay getFolderOverlay() {
+        return folderOverlay;
+    }
+
+    /** Opens the folder card on top of the grid */
+    public void openFolder(String folderId) {
+        if (!(mainView instanceof FrameLayout)) return;
+        if (folderOverlay == null) {
+            folderOverlay = new FolderOverlay(this);
+            ((FrameLayout) mainView).addView(folderOverlay, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        folderOverlay.show(folderId);
+    }
+
+    /** Refreshes app lists in every launcher activity (or just this one) */
+    public void refreshAllAppLists() {
+        if (launcherService != null) launcherService.forEachActivity(LauncherActivity::refreshAppList);
+        else refreshAppList();
+    }
+
+    /** Starts dragging an app out of an open folder */
+    public boolean startFolderItemDrag(View source, String folderId, String packageName, Runnable fallback) {
+        if (folderDrag == null || dockBar == null) return false;
+        folderDrag.setSourceFolder(folderId);
+        if (dockBar.beginDrag(source, packageName, false, fallback)) return true;
+        folderDrag.setSourceFolder(null);
+        return false;
+    }
+
+    /** Overridden in the editable activity */
+    public boolean hasSelectedApps() {
+        return false;
+    }
+    public boolean addSelectedAppsToFolder(String folderId) {
+        return false;
     }
 
     public void notifyAppChanged(ApplicationInfo app, boolean maybeEffectsStandardSort) {
@@ -277,6 +324,10 @@ public class LauncherActivity extends Launch.LaunchingActivity {
         });
     }
     protected void handleBackPressed() {
+        if (folderOverlay != null && folderOverlay.isOpen()) {
+            folderOverlay.close();
+            return;
+        }
         if (!settingsVisible) new SettingsDialog(this).show();
     }
     public View rootView;
@@ -338,7 +389,12 @@ public class LauncherActivity extends Launch.LaunchingActivity {
         FrameLayout mainFrame = (FrameLayout) mainView;
         View oldDock = mainFrame.findViewWithTag(DockBar.TAG);
         if (oldDock != null) mainFrame.removeView(oldDock);
+        View oldFolder = mainFrame.findViewWithTag(FolderOverlay.TAG);
+        if (oldFolder != null) mainFrame.removeView(oldFolder);
+        folderOverlay = null;
         dockBar = new DockBar(this);
+        folderDrag = new FolderDragController(this);
+        dockBar.setGridDropTarget(folderDrag);
         FrameLayout.LayoutParams dockParams = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
@@ -351,6 +407,9 @@ public class LauncherActivity extends Launch.LaunchingActivity {
         appsRecycler.setItemAnimator(reduceMotion ? null : new CustomItemAnimator());
         appsRecycler.setNestedScrollingEnabled(false);
         appsRecycler.setItemViewCacheSize(128);
+        
+        appsRecycler.getRecycledViewPool().setMaxRecycledViews(1, 48);
+        appsRecycler.getRecycledViewPool().setMaxRecycledViews(2, 48);
 
         //noinspection InvalidSetHasFixedSize
         if (appsRecycler.getLayoutManager() instanceof GridLayoutManager)
@@ -358,8 +417,17 @@ public class LauncherActivity extends Launch.LaunchingActivity {
 
         groupsRecycler = rootView.findViewById(R.id.groupsRecycler);
         groupsSlider = rootView.findViewById(R.id.groupsSlider);
-        // Таблетка следит за реальным положением вкладок: после любой раскладки и при скролле списка
-        // (init() может вызываться повторно на том же view, поэтому сначала снимаем старые слушатели)
+        
+        groupsRecycler.setItemAnimator(null);
+        
+        groupsSlider.setMotionListener(moving -> {
+            LcBlurCanvas.setFrozen(moving);
+            if (moving) groupsSlider.postDelayed(() -> {
+                if (!groupsSlider.isMoving()) LcBlurCanvas.setFrozen(false);
+            }, 1200);
+        });
+        
+        
         if (groupsSliderLayoutListener != null)
             groupsRecycler.removeOnLayoutChangeListener(groupsSliderLayoutListener);
         if (groupsSliderScrollListener != null)
@@ -368,7 +436,7 @@ public class LauncherActivity extends Launch.LaunchingActivity {
         groupsSliderScrollListener = new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@androidx.annotation.NonNull RecyclerView rv, int dx, int dy) {
-                syncGroupsSlider(true);
+                syncGroupsSlider(false);
             }
         };
         groupsRecycler.addOnLayoutChangeListener(groupsSliderLayoutListener);
@@ -778,6 +846,7 @@ public class LauncherActivity extends Launch.LaunchingActivity {
             queueOpenSettings = false;
         });
         if (dockBar != null) dockBar.refresh();
+        if (folderOverlay != null && folderOverlay.isOpen()) folderOverlay.refresh();
     }
 
     /**
@@ -817,43 +886,57 @@ public class LauncherActivity extends Launch.LaunchingActivity {
         updateGridLayouts(false);
     }
 
+    
+    private static final int APPS_SWAP_DELAY_MS = 110;
+    
+    private static final int APPS_FADE_FALLBACK_MS = 450;
+    private int pendingAppsSwapDelay = 0;
+
     protected void updateSelectedGroupsAnimated() {
-        updateSelectedGroups();
-        if (isEditing()) return;
-        if (reduceMotion) return;
+        if (isEditing() || reduceMotion || getAppAdapter() == null) {
+            updateSelectedGroups();
+            return;
+        }
+        
+        
+        appsRecycler.setItemAnimator(null);
+        appsRecycler.animate().cancel();
+        appsRecycler.animate().alpha(0f).setDuration(90).start();
+
+        final Runnable fadeIn = () -> {
+            appsRecycler.animate().cancel();
+            appsRecycler.animate().alpha(1f).setDuration(170).start();
+            appsRecycler.postDelayed(() -> {
+                if (!reduceMotion) appsRecycler.setItemAnimator(new CustomItemAnimator());
+            }, 220);
+        };
         try {
-            appsRecycler.setAlpha(0f);
-            LcBlurCanvas.invalidateAll();
             Objects.requireNonNull(getAppAdapter()).setOnListReadyOneShot(()
                     -> appsRecycler.post(()
-                    -> appsRecycler.post(() // Double post to ensure it runs after layout
-                    -> appsRecycler.animate().alpha(1f).setDuration(200).start())));
+                    -> appsRecycler.post(fadeIn))); 
         } catch (Exception ignored) {}
-        // Fallback
-        appsRecycler.postDelayed(() -> appsRecycler.setAlpha(1f), 500);
-    }
-    /**
-     * Просит плавный переход вкладок: таблетка поедет на новое место, а текст перекрасится.
-     * Вызывать прямо перед тем, как поменять выбранные группы.
-     */
-    private void requestGroupsTransition() {
-        if (reduceMotion) return;
-        groupsSliderAnimate = true;
-        GroupsAdapter.requestTransition();
+        
+        appsRecycler.postDelayed(() -> {
+            if (appsRecycler.getAlpha() < 1f) fadeIn.run();
+        }, APPS_FADE_FALLBACK_MS);
+
+        pendingAppsSwapDelay = APPS_SWAP_DELAY_MS;
+        updateSelectedGroups();
     }
 
-    /**
-     * Ставит скользящую таблетку под выбранные вкладки.
-     * Безопасно вызывать сколько угодно раз: если положение не изменилось, ничего не происходит.
-     * @param fromScroll true, если вызвано скроллом списка вкладок (тогда без анимации)
-     */
-    private void syncGroupsSlider(boolean fromScroll) {
+    
+
+
+
+
+    private void syncGroupsSlider(boolean animate) {
         if (groupsSlider == null || groupsRecycler == null) return;
         final GroupsAdapter adapter = getGroupAdapter();
-        // Сразу после setAdapter вкладок ещё нет: ждём раскладки, а не гасим таблетку
+        
         if (adapter == null || groupsRecycler.getChildCount() == 0) return;
 
         groupsSlider.setFillColor(Boolean.TRUE.equals(darkMode) ? 0x88222222 : 0xFFFFFFFF);
+        groupsSlider.setStrokeColor(Boolean.TRUE.equals(darkMode) ? 0x26FFFFFF : 0x1F000000);
 
         final int ox = groupsRecycler.getLeft();
         final int oy = groupsRecycler.getTop();
@@ -867,7 +950,7 @@ public class LauncherActivity extends Launch.LaunchingActivity {
                     ox + child.getRight(), oy + child.getBottom()));
         }
 
-        // Слева направо, сверху вниз, и склеиваем соседние выбранные вкладки в одну таблетку
+        
         rects.sort((a, b) -> Math.abs(a.top - b.top) > 2f
                 ? Float.compare(a.top, b.top) : Float.compare(a.left, b.left));
         final List<RectF> merged = new ArrayList<>();
@@ -880,26 +963,46 @@ public class LauncherActivity extends Launch.LaunchingActivity {
 
         groupsSlider.setContentBounds(new Rect(ox, oy,
                 ox + groupsRecycler.getWidth(), oy + groupsRecycler.getHeight()));
-        groupsSlider.setTargets(merged, groupsSliderAnimate && !fromScroll && !reduceMotion);
-        if (!fromScroll) groupsSliderAnimate = false;
+        groupsSlider.setTargets(merged, animate);
     }
 
     protected void updateSelectedGroups() {
-        groupsRecycler.setAdapter(new GroupsAdapter(this, isEditing()));
-        // Подстраховка: гарантированно подогнать таблетку после раскладки новых вкладок
-        groupsRecycler.post(() -> groupsRecycler.post(() -> syncGroupsSlider(false)));
-        if (getAppAdapter() == null) {
-            appsRecycler.setAdapter(new LauncherAppsAdapter(this));
-            getAppAdapter().setOnListReadyEveryTime(() -> appsRecycler.scrollToPosition(0));
+        final GroupsAdapter currentGroups = getGroupAdapter();
+        final boolean sliderWillMove;
+        if (currentGroups != null && groupsRecycler.getChildCount() > 0
+                && currentGroups.hasSameGroups(this, isEditing())) {
+            
+            
+            currentGroups.refreshSelection();
+            syncGroupsSlider(!reduceMotion);
+            sliderWillMove = groupsSlider != null && groupsSlider.isMoving();
         } else {
-            getAppAdapter().updateSelectedGroups();
+            groupsRecycler.setAdapter(new GroupsAdapter(this, isEditing()));
+            
+            groupsRecycler.post(() -> groupsRecycler.post(() -> syncGroupsSlider(false)));
+            sliderWillMove = false;
         }
-        getAppAdapter().setContainer(findViewById(R.id.appsContainer));
 
-        // Apply sort mode
-        post(() -> {
-            if (getAppAdapter() != null) getAppAdapter().setSortMode(getCurrentSortMode());
-        });
+        final Runnable updateApps = () -> {
+            if (getAppAdapter() == null) {
+                appsRecycler.setAdapter(new LauncherAppsAdapter(this));
+                getAppAdapter().setOnListReadyEveryTime(() -> appsRecycler.scrollToPosition(0));
+            } else {
+                getAppAdapter().updateSelectedGroups();
+            }
+            getAppAdapter().setContainer(findViewById(R.id.appsContainer));
+
+            // Apply sort mode
+            post(() -> {
+                if (getAppAdapter() != null) getAppAdapter().setSortMode(getCurrentSortMode());
+            });
+        };
+        
+        final int swapDelay = pendingAppsSwapDelay;
+        pendingAppsSwapDelay = 0;
+        if (swapDelay > 0 && getAppAdapter() != null) postDelayed(updateApps, swapDelay);
+        else if (sliderWillMove && getAppAdapter() != null) postDelayed(updateApps, 48);
+        else updateApps.run();
     }
 
 
@@ -1166,7 +1269,6 @@ public class LauncherActivity extends Launch.LaunchingActivity {
         // This method is replaced with a greatly expanded one in the child class
         final List<String> groupsSorted = settingsManager.getAppGroupsSorted(false);
         final String group = groupsSorted.get(position);
-        requestGroupsTransition();
         boolean doAnimation = settingsManager.selectGroup(group);
 
         if (doAnimation) {
@@ -1196,7 +1298,6 @@ public class LauncherActivity extends Launch.LaunchingActivity {
             return true;
         }
         settingsManager.setSelectedGroups(selectedGroups);
-        requestGroupsTransition();
         refreshAdapters();
         return false;
     }
@@ -1313,6 +1414,7 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     @Override
     protected void onPause() {
         isActive = false;
+        if (groupsSlider != null) groupsSlider.finishAnimation();
         super.onPause();
     }
 
