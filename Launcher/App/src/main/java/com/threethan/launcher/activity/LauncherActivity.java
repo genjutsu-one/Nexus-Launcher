@@ -60,6 +60,7 @@ import com.threethan.launcher.activity.support.WallpaperLoader;
 import com.threethan.launcher.activity.support.DataStoreEditor;
 import com.threethan.launcher.activity.support.SettingsManager;
 import com.threethan.launcher.activity.view.DockBar;
+import com.threethan.launcher.activity.dialog.AppContextMenu;
 import com.threethan.launcher.activity.view.FolderOverlay;
 import com.threethan.launcher.activity.support.FolderDragController;
 import com.threethan.launcher.activity.view.GroupsSliderView;
@@ -324,6 +325,7 @@ public class LauncherActivity extends Launch.LaunchingActivity {
         });
     }
     protected void handleBackPressed() {
+        if (AppContextMenu.dismiss(this)) return;
         if (folderOverlay != null && folderOverlay.isOpen()) {
             folderOverlay.close();
             return;
@@ -392,6 +394,8 @@ public class LauncherActivity extends Launch.LaunchingActivity {
         View oldFolder = mainFrame.findViewWithTag(FolderOverlay.TAG);
         if (oldFolder != null) mainFrame.removeView(oldFolder);
         folderOverlay = null;
+        View oldMenu = mainFrame.findViewWithTag(AppContextMenu.TAG);
+        if (oldMenu != null) mainFrame.removeView(oldMenu);
         dockBar = new DockBar(this);
         folderDrag = new FolderDragController(this);
         dockBar.setGridDropTarget(folderDrag);
