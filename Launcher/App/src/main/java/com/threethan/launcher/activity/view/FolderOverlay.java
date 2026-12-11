@@ -58,6 +58,11 @@ import java.util.Objects;
 public class FolderOverlay extends FrameLayout {
     public static final String TAG = "folderOverlay";
 
+    /** Blur radius (dp) applied to everything behind the open folder */
+    private static final float BLUR_DP = 20f;
+    /** How much the dock fades while a folder is open (0 = untouched, 1 = invisible) */
+    private static final float DOCK_FADE = 0.7f;
+
     private final LauncherActivity a;
     private final View scrim;
     private final LinearLayout card;
@@ -274,7 +279,7 @@ public class FolderOverlay extends FrameLayout {
     private void animateBlur(boolean on, int duration) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return;
         if (blurAnim != null) blurAnim.cancel();
-        final float to = on ? a.dp(30) : 0f;
+        final float to = on ? a.dp(BLUR_DP) : 0f;
         if (duration <= 0 || LauncherActivity.shouldReduceMotion()) {
             applyBlur(to);
             return;
@@ -290,11 +295,20 @@ public class FolderOverlay extends FrameLayout {
         blurNow = radius;
         if (!(getParent() instanceof ViewGroup)) return;
         final ViewGroup parent = (ViewGroup) getParent();
+        final float progress = Math.max(0f, Math.min(1f, radius / a.dp(BLUR_DP)));
         final RenderEffect fx = radius < 0.5f ? null
                 : RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP);
         for (int i = 0; i < parent.getChildCount(); i++) {
             final View child = parent.getChildAt(i);
-            if (child != this) child.setRenderEffect(fx);
+            if (child == this) continue;
+            if (child instanceof DockBar) {
+                // Blurring the small translucent dock smears it into a big hazy rectangle,
+                // so it stays crisp and simply fades back while the folder is open
+                child.setRenderEffect(null);
+                child.setAlpha(1f - DOCK_FADE * progress);
+                continue;
+            }
+            child.setRenderEffect(fx);
         }
     }
 

@@ -132,11 +132,13 @@ public abstract class FolderIconRenderer {
         canvas.drawRect(0, 0, SIZE, SIZE, bg);
 
         
-        final Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
-        rim.setStyle(Paint.Style.STROKE);
-        rim.setStrokeWidth(SIZE * 0.012f);
-        rim.setColor(dark ? 0x30FFFFFF : 0x40FFFFFF);
-        canvas.drawRoundRect(new RectF(2, 2, SIZE - 2, SIZE - 2), SIZE * 0.2f, SIZE * 0.2f, rim);
+        // Soft top-down gloss. It has no rounded shape of its own on purpose: the outer corners
+        // of the tile come from the icon corner radius setting, and a second rounded outline
+        // here made folders look like they had 8 corners
+        final Paint gloss = new Paint(Paint.ANTI_ALIAS_FLAG);
+        gloss.setShader(new LinearGradient(0, 0, 0, SIZE,
+                dark ? 0x22FFFFFF : 0x55FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
+        canvas.drawRect(0, 0, SIZE, SIZE, gloss);
 
         final int count = icons.length;
         final int grid = count <= 4 ? 2 : 3;
