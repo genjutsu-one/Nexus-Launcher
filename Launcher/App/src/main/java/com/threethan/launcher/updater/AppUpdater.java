@@ -151,7 +151,7 @@ public abstract class AppUpdater extends RemotePackageUpdater {
      */
     private void storeLatestVersionAndPromptUpdate(String newVersionName) {
         final String installedVersion = getInstalledVersion();
-        if (!Objects.equals(newVersionName, installedVersion)) {
+        if (!versionsMatch(newVersionName, installedVersion)) {
             updateAvailable = true;
             if (newVersionName.equals(getIgnoredUpdateTag())) return;
             Log.v(TAG, "New version available!");
@@ -172,10 +172,25 @@ public abstract class AppUpdater extends RemotePackageUpdater {
      */
     public void updateApp(String newVersionName) {
         final String installedVersion = getInstalledVersion();
-        if (!Objects.equals(newVersionName, installedVersion)) {
+        if (!versionsMatch(newVersionName, installedVersion)) {
             Log.i(TAG, "Installing version "+newVersionName+" of "+getAppPackageName());
             downloadPackage(getAppPackage(newVersionName));
         }
+    }
+
+    private static boolean versionsMatch(String releaseTag, String installedVersion) {
+        return Objects.equals(normalizeVersion(releaseTag), normalizeVersion(installedVersion));
+    }
+
+    private static String normalizeVersion(String version) {
+        if (version == null) return null;
+        String normalized = version.trim();
+        if (normalized.length() > 1
+                && (normalized.charAt(0) == 'v' || normalized.charAt(0) == 'V')
+                && Character.isDigit(normalized.charAt(1))) {
+            return normalized.substring(1);
+        }
+        return normalized;
     }
 
     /**
