@@ -651,6 +651,7 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        parallax.onResume();
 
         Core.init(this);
         isActive = true;
@@ -1427,6 +1428,7 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     protected void onPause() {
         isActive = false;
         if (groupsSlider != null) groupsSlider.finishAnimation();
+        parallax.onPause();
         super.onPause();
     }
 
