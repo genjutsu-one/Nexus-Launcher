@@ -12,4 +12,6 @@
     <string name="app_action_icon">Значок</string>
     <string name="app_action_stats">Время в игре</string>
     <string name="app_action_reset_icon">Сбросить значок</string>
+    <string name="settings_parallax">Параллакс</string>
+    <string name="settings_parallax_tip">Обои и значки смещаются при движении указателя</string>
 </resources>

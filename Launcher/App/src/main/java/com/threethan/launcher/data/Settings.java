@@ -217,4 +217,7 @@ public abstract class Settings {
 
     public static final String KEY_REDUCE_MOTION = "KEY_REDUCE_MOTION";
     public static final boolean DEFAULT_REDUCE_MOTION = false;
+    /** Parallax of wallpaper and icons (pointer movement) */
+    public static final String KEY_PARALLAX = "KEY_PARALLAX";
+    public static final boolean DEFAULT_PARALLAX = true;
 }
