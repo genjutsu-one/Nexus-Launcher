@@ -167,6 +167,9 @@ public class AppsAdapter<VH extends AppsAdapter.AppViewHolder>
         boolean clearImmediate = holder.app != null && appList.size() > 100
                 && !Objects.equals(app.packageName, holder.app.packageName);
 
+        final boolean packageChanged = holder.app != null
+                && !Objects.equals(app.packageName, holder.app.packageName);
+
         holder.app = app;
         holder.whenReady(() -> {
             if (clearImmediate) {
@@ -183,6 +186,10 @@ public class AppsAdapter<VH extends AppsAdapter.AppViewHolder>
                 cachedLabel = SettingsManager.appLabelCache.get(app.packageName);
             final boolean hasFastLabel = cachedLabel != null && !cachedLabel.isEmpty();
             if (hasFastLabel) holder.textView.setText(cachedLabel, TextView.BufferType.NORMAL);
+            else if (packageChanged && !clearImmediate) {
+                // Не показываем название предыдущего приложения, пока не пришло новое
+                holder.textView.setText("", TextView.BufferType.NORMAL);
+            }
 
             // Offload everything possible to background thread
             executorService.submit(() -> {
@@ -205,7 +212,7 @@ public class AppsAdapter<VH extends AppsAdapter.AppViewHolder>
                 }
 
                 if (!hasFastLabel) App.getLabel(app, label -> {
-                    if (holder.textView != null) onLabelChanged(holder, label);
+                    if (holder.textView != null) onLabelChanged(holder, label, app.packageName);
                 });
                 if (fastIcon == null) IconLoader.loadIcon(holder.app, drawable -> {
                     if (holder.imageView != null)
@@ -225,8 +232,14 @@ public class AppsAdapter<VH extends AppsAdapter.AppViewHolder>
                 holder.imageView.setImageDrawable(icon);
         });
     }
-    protected void onLabelChanged(VH holder, String label) {
+    /**
+     * Название приходит асинхронно, а ViewHolder к этому моменту может быть уже переиспользован
+     * для другого приложения. Поэтому применяем его, только если holder всё ещё показывает
+     * то же самое приложение (так же, как это сделано для иконок).
+     */
+    protected void onLabelChanged(VH holder, String label, String packageName) {
         holder.textView.post(() -> {
+            if (holder.app == null || !Objects.equals(holder.app.packageName, packageName)) return;
             if (!holder.textView.getText().toString().equals(label))
                 holder.textView.setText(label, TextView.BufferType.NORMAL);
         });

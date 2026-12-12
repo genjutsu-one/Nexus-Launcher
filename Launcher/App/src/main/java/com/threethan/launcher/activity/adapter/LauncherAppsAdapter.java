@@ -352,7 +352,8 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
                 hovered = false;
             } else {
                 if (event.getAction() == MotionEvent.ACTION_HOVER_MOVE
-                        && !LauncherActivity.shouldReduceMotion()) {
+                        && !LauncherActivity.shouldReduceMotion()
+                        && com.threethan.launcher.activity.support.ParallaxController.isEnabled()) {
                     // Depth effect on hover
                     float oy = view == holder.view ? 0f : view.getY();
                     float ox = view == holder.view ? 0f : view.getX();

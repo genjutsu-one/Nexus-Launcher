@@ -233,7 +233,8 @@ public class LauncherAppImageView extends ImageView {
         } else {
             canvas.drawBitmap(cacheBitmap, 0, 0, bitmapPaint);
 
-            if (translationZ <= 0.001f && translationZ >= -0.001f || translationParent == null || isPhone) {
+            if (translationZ <= 0.001f && translationZ >= -0.001f || translationParent == null || isPhone
+                    || !com.threethan.launcher.activity.support.ParallaxController.isEnabled()) {
                 return;
             }
             float translationX = translationParent.getRotationY() * -40f;

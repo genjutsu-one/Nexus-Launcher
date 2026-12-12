@@ -492,6 +492,21 @@
             android:tooltipText="@string/dark_mode_tip"
             tools:ignore="UnusedAttribute,UseSwitchCompatOrMaterialXml" />
 
+        <com.threethan.launchercore.view.LcSwitch
+            android:id="@+id/parallaxSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/st_row_bg"
+            android:drawableStart="@drawable/ic_st_layers"
+            android:drawablePadding="14dp"
+            android:minHeight="54dp"
+            android:paddingHorizontal="16dp"
+            android:switchPadding="10dp"
+            android:text="@string/settings_parallax"
+            android:textSize="15sp"
+            android:tooltipText="@string/settings_parallax_tip"
+            tools:ignore="UnusedAttribute,UseSwitchCompatOrMaterialXml" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
