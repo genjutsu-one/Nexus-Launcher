@@ -12,6 +12,4 @@
     <string name="app_action_icon">Icon</string>
     <string name="app_action_stats">Playtime</string>
     <string name="app_action_reset_icon">Reset icon</string>
-    <string name="settings_parallax">Parallax</string>
-    <string name="settings_parallax_tip">Wallpaper and icons react to head movement in VR (or the pointer)</string>
 </resources>

@@ -1,6 +1,5 @@
 package com.threethan.launcher.activity.view;
 
-import com.threethan.launcher.activity.support.ParallaxController;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
@@ -161,21 +160,9 @@ public class LauncherAppImageView extends ImageView {
         });
     }
 
-    /** Depth of icons which are not focused, used while head tracking is active */
-    private static final float HEAD_BASE_DEPTH = 6f;
-    /** How strongly the head offset (-1..1) moves the icon art */
-    private static final float HEAD_GAIN = 120f;
-
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        ParallaxController.registerIcon(this);
-    }
-
-    @Override
-    protected void onDetachedFromWindow() {
-        ParallaxController.unregisterIcon(this);
-        super.onDetachedFromWindow();
     }
 
     private boolean hasMeasured = false;
@@ -246,29 +233,17 @@ public class LauncherAppImageView extends ImageView {
         } else {
             canvas.drawBitmap(cacheBitmap, 0, 0, bitmapPaint);
 
-            if (isPhone || !ParallaxController.isEnabled()) return;
-
-            // With head tracking every icon gets a base depth, so the whole screen has 3D parallax
-            final boolean head = ParallaxController.isHeadActive();
-            float z = translationZ;
-            if (Math.abs(z) <= 0.001f && head) z = HEAD_BASE_DEPTH;
-            if (Math.abs(z) <= 0.001f || (translationParent == null && !head)) return;
-
-            float translationX = 0f, translationY = 0f;
-            if (translationParent != null) {
-                translationX = translationParent.getRotationY() * -40f;
-                translationY = -translationParent.getRotationX() * -40f;
+            if (translationZ <= 0.001f && translationZ >= -0.001f || translationParent == null || isPhone) {
+                return;
             }
-            if (head) {
-                translationX += ParallaxController.getOffsetX() * HEAD_GAIN;
-                translationY += ParallaxController.getOffsetY() * HEAD_GAIN;
-            }
+            float translationX = translationParent.getRotationY() * -40f;
+            float translationY = -translationParent.getRotationX() * -40f;
 
             // apply parallax
             canvas.save();
-            float scale = (float) (1+(Math.sqrt(Math.abs(z)) * getMeasuredWidth() / 15000f));
+            float scale = (float) (1+(Math.sqrt(Math.abs(translationZ)) * getMeasuredWidth() / 15000f));
             canvas.scale(scale, scale, getMeasuredWidth() / 2f, getMeasuredHeight() / 2f);
-            float transM = getWidth() * z / 15000f;
+            float transM = getWidth() * translationZ / 15000f;
             canvas.drawBitmap(cacheBitmap, translationX*transM, translationY*transM, bitmapPaint);
             canvas.restore();
         }
