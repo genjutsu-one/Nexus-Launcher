@@ -19,6 +19,8 @@ import com.threethan.launchercore.util.CustomDialog;
 import com.threethan.launchercore.util.LcDialog;
 
 import java.util.Calendar;
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -70,6 +72,66 @@ public abstract class PlaytimeHelper {
             onTotalPlaytime.accept(formatSeconds(seconds));
         });
     }
+
+    /** Play time summary for a set of apps, used by the activity widget */
+    public static class GameStats {
+        /** Seconds played on each of the last days, oldest first. The last entry is today. */
+        public long[] daily;
+        public long recentTotal;
+        public long allTime;
+        public String topPackage;
+        public long topSeconds;
+    }
+
+    /**
+     * Collects play time of the given apps over the last few days, plus their all-time total.
+     * Slow: call off the main thread.
+     * @return Stats, or null if usage access hasn't been granted
+     */
+    public static GameStats getGameStats(Collection<String> packageNames, int days) {
+        if (!hasUsagePermission()) return null;
+        UsageStatsManager usageStatsManager = (UsageStatsManager)
+                Core.context().getSystemService(Context.USAGE_STATS_SERVICE);
+        if (usageStatsManager == null) return null;
+
+        GameStats stats = new GameStats();
+        stats.daily = new long[days];
+        Map<String, Long> perPackage = new HashMap<>();
+
+        Calendar dayStart = Calendar.getInstance();
+        dayStart.set(Calendar.HOUR_OF_DAY, 0);
+        dayStart.set(Calendar.MINUTE, 0);
+        dayStart.set(Calendar.SECOND, 0);
+        dayStart.set(Calendar.MILLISECOND, 0);
+        dayStart.add(Calendar.DAY_OF_YEAR, -(days - 1));
+
+        for (int i = 0; i < days; i++) {
+            long start = dayStart.getTimeInMillis();
+            dayStart.add(Calendar.DAY_OF_YEAR, 1);
+            long end = Math.min(dayStart.getTimeInMillis(), System.currentTimeMillis() + 1);
+
+            Map<String, UsageStats> dayStats = usageStatsManager.queryAndAggregateUsageStats(start, end);
+            if (dayStats == null) continue;
+            for (String pkg : packageNames) {
+                UsageStats usage = dayStats.get(pkg);
+                if (usage == null) continue;
+                long seconds = usage.getTotalTimeInForeground() / 1000;
+                stats.daily[i] += seconds;
+                perPackage.merge(pkg, seconds, Long::sum);
+            }
+            stats.recentTotal += stats.daily[i];
+        }
+
+        for (Map.Entry<String, Long> entry : perPackage.entrySet()) {
+            if (entry.getValue() > stats.topSeconds) {
+                stats.topSeconds = entry.getValue();
+                stats.topPackage = entry.getKey();
+            }
+        }
+        for (String pkg : packageNames) stats.allTime += getTotalSeconds(pkg);
+        return stats;
+    }
+
     public static Long getLastOpenedTime(String pkgName) {
         Map<String, UsageStats> statsMap = getUsageStatsMap();
         if (statsMap == null) return 0L;
