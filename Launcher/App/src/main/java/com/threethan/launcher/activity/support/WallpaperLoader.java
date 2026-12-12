@@ -111,9 +111,7 @@ public class WallpaperLoader {
             // Apply
             BitmapDrawable finalWallpaperDrawable = wallpaperDrawable;
             owner.runOnUiThread(() -> {
-                    final ParallaxDrawable parallaxWallpaper = new ParallaxDrawable(finalWallpaperDrawable);
-                    owner.getParallax().setDrawable(parallaxWallpaper);
-                    owner.getWindow().setBackgroundDrawable(parallaxWallpaper);
+                    owner.getWindow().setBackgroundDrawable(finalWallpaperDrawable);
                     owner.getWindow().getDecorView().invalidate();
                     LcBlurCanvas.invalidateAll();
             });

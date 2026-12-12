@@ -183,9 +183,6 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
         // Wallpaper and style
         Switch darkSwitch = dialog.findViewById(R.id.darkModeSwitch);
         darkSwitchRef = new WeakReference<>(darkSwitch);
-        // Parallax of wallpaper and icons (applied by refreshInterface after the write)
-        attachSwitchToSetting(dialog.findViewById(R.id.parallaxSwitch),
-                Settings.KEY_PARALLAX, Settings.DEFAULT_PARALLAX);
         attachSwitchToSetting(darkSwitch,
                 Settings.KEY_DARK_MODE, Settings.DEFAULT_DARK_MODE,
                 value -> {

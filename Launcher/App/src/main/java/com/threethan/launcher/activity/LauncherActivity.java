@@ -56,7 +56,6 @@ import com.threethan.launcher.activity.dialog.AppDetailsDialog;
 import com.threethan.launcher.activity.dialog.MQSDialog;
 import com.threethan.launcher.activity.dialog.SettingsDialog;
 import com.threethan.launcher.activity.support.SortHandler;
-import com.threethan.launcher.activity.support.ParallaxController;
 import com.threethan.launcher.activity.support.WallpaperLoader;
 import com.threethan.launcher.activity.support.DataStoreEditor;
 import com.threethan.launcher.activity.support.SettingsManager;
@@ -164,9 +163,6 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     public boolean settingsVisible;
     public LauncherService launcherService;
     private WallpaperLoader wallpaperLoader;
-    private final ParallaxController parallax = new ParallaxController(this);
-
-    public ParallaxController getParallax() { return parallax; }
     protected static final String TAG = "Nexus Launcher";
     private MarginDecoration marginDecoration;
     private DockBar dockBar;
@@ -651,7 +647,6 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        parallax.onResume();
 
         Core.init(this);
         isActive = true;
@@ -880,8 +875,6 @@ public class LauncherActivity extends Launch.LaunchingActivity {
 
         setReduceMotion(getDataStoreEditor()
                 .getBoolean(Settings.KEY_REDUCE_MOTION, Settings.DEFAULT_REDUCE_MOTION));
-        parallax.setEnabled(getDataStoreEditor()
-                .getBoolean(Settings.KEY_PARALLAX, Settings.DEFAULT_PARALLAX));
         try {
             WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
             controller.setAppearanceLightStatusBars(!darkMode);
@@ -1419,16 +1412,9 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     }
 
     @Override
-    public boolean dispatchGenericMotionEvent(android.view.MotionEvent ev) {
-        parallax.onHover(ev);
-        return super.dispatchGenericMotionEvent(ev);
-    }
-
-    @Override
     protected void onPause() {
         isActive = false;
         if (groupsSlider != null) groupsSlider.finishAnimation();
-        parallax.onPause();
         super.onPause();
     }
 
