@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widgetsScroll"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:overScrollMode="never"
+    android:padding="0dp"
+    tools:ignore="TextSizeCheck">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingHorizontal="22dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="22dp">
+
+        <!-- Width spacer: defines dialog content width -->
+        <View
+            android:layout_width="450dp"
+            android:layout_height="0dp" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/dismissButton"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="start|center_vertical"
+                android:background="@drawable/st_btn_icon_bg"
+                android:padding="8dp"
+                android:src="@drawable/ic_back"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/widgets_title"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/st_card"
+            android:clipToOutline="true"
+            android:orientation="vertical"
+            tools:ignore="UnusedAttribute">
+
+            <com.threethan.launchercore.view.LcSwitch
+                android:id="@+id/widgetsEnabledSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/st_row_bg"
+                android:drawableStart="@drawable/ic_st_widgets"
+                android:drawablePadding="14dp"
+                android:minHeight="54dp"
+                android:paddingHorizontal="16dp"
+                android:switchPadding="10dp"
+                android:text="@string/widgets_enable"
+                android:textSize="15sp"
+                tools:ignore="UseSwitchCompatOrMaterialXml" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/StCaption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:paddingHorizontal="8dp"
+            android:text="@string/widgets_hint" />
+
+        <TextView
+            style="@style/StSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/widgets_section_list" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/st_card"
+            android:clipToOutline="true"
+            android:divider="@drawable/st_divider"
+            android:dividerPadding="16dp"
+            android:orientation="vertical"
+            android:showDividers="middle"
+            tools:ignore="UnusedAttribute">
+
+            <LinearLayout
+                android:id="@+id/widgetList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/st_divider"
+                android:dividerPadding="16dp"
+                android:orientation="vertical"
+                android:showDividers="middle" />
+
+            <TextView
+                android:id="@+id/widgetsEmpty"
+                style="@style/StCaption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="18dp"
+                android:text="@string/widgets_empty" />
+
+            <com.threethan.launchercore.view.LcButton
+                android:id="@+id/widgetAddButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/st_row_bg"
+                android:drawableStart="@drawable/ic_st_add"
+                android:drawablePadding="14dp"
+                android:gravity="start|center_vertical"
+                android:minWidth="0dp"
+                android:minHeight="54dp"
+                android:paddingHorizontal="16dp"
+                android:singleLine="true"
+                android:stateListAnimator="@null"
+                android:text="@string/widgets_add"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                tools:ignore="UnusedAttribute" />
+        </LinearLayout>
+
+        <!-- Editor for the selected or new widget -->
+        <LinearLayout
+            android:id="@+id/widgetEditor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                android:id="@+id/widgetEditorTitle"
+                style="@style/StSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/widgets_editor_new" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/st_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <FrameLayout
+                    android:id="@+id/widgetPreviewHolder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="6dp" />
+
+                <LinearLayout
+                    android:id="@+id/widgetTypeGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/StCaption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="6dp"
+                        android:text="@string/widgets_label_type" />
+
+                    <LinearLayout
+                        android:id="@+id/widgetTypeChips"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/StCaption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/widgets_label_size" />
+
+                <LinearLayout
+                    android:id="@+id/widgetSizeChips"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    style="@style/StCaption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/widgets_label_color" />
+
+                <LinearLayout
+                    android:id="@+id/widgetColorSwatches"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+
+                <com.threethan.launchercore.view.LcButton
+                    android:id="@+id/widgetPhotoButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/st_btn_tonal"
+                    android:drawableStart="@drawable/ic_st_image"
+                    android:drawablePadding="10dp"
+                    android:gravity="center"
+                    android:paddingHorizontal="16dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/widgets_choose_photo"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:visibility="gone"
+                    tools:ignore="UnusedAttribute"
+                    tools:visibility="visible" />
+
+                <!-- Actions for an existing widget -->
+                <LinearLayout
+                    android:id="@+id/widgetEditActions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/widgetMoveUp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/st_btn_icon_bg"
+                        android:contentDescription="@string/widgets_move_up"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_st_arrow_up" />
+
+                    <ImageView
+                        android:id="@+id/widgetMoveDown"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/st_btn_icon_bg"
+                        android:contentDescription="@string/widgets_move_down"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_st_arrow_down" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <com.threethan.launchercore.view.LcButton
+                        android:id="@+id/widgetRemove"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:background="@drawable/st_btn_tonal"
+                        android:drawableStart="@drawable/ic_st_trash"
+                        android:drawablePadding="8dp"
+                        android:paddingHorizontal="16dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/widgets_remove"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        tools:ignore="UnusedAttribute" />
+                </LinearLayout>
+
+                <!-- Actions for a widget which is still being created -->
+                <LinearLayout
+                    android:id="@+id/widgetNewActions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <com.threethan.launchercore.view.LcButton
+                        android:id="@+id/widgetCancel"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/st_btn_tonal"
+                        android:stateListAnimator="@null"
+                        android:text="@string/widgets_cancel"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        tools:ignore="UnusedAttribute" />
+
+                    <com.threethan.launchercore.view.LcButton
+                        android:id="@+id/widgetConfirm"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/st_btn_accent"
+                        android:stateListAnimator="@null"
+                        android:text="@string/widgets_confirm_add"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        tools:ignore="UnusedAttribute" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

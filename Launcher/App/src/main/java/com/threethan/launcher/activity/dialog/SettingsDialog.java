@@ -399,6 +399,12 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
             dialog.findViewById(R.id.manageVariantsButton).setVisibility(View.GONE);
         }
 
+        // Widgets
+        dialog.findViewById(R.id.widgetsButton).setOnClickListener(view -> {
+            new WidgetsDialog(a).show();
+            dialog.dismiss();
+        });
+
         // Top bar settings
         dialog.findViewById(R.id.editTopBarButton).setOnClickListener(view -> {
             new EditTopBarDialog(a).show();

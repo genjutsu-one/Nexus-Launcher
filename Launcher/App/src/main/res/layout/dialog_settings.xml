@@ -717,6 +717,25 @@
         tools:ignore="UnusedAttribute">
 
         <com.threethan.launchercore.view.LcButton
+            android:id="@+id/widgetsButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/st_row_bg"
+            android:drawableStart="@drawable/ic_st_widgets"
+            android:drawableEnd="@drawable/ic_st_chevron"
+            android:drawablePadding="14dp"
+            android:gravity="start|center_vertical"
+            android:minWidth="0dp"
+            android:minHeight="54dp"
+            android:paddingHorizontal="16dp"
+            android:singleLine="true"
+            android:stateListAnimator="@null"
+            android:text="@string/widgets_title"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            tools:ignore="UnusedAttribute" />
+
+        <com.threethan.launchercore.view.LcButton
             android:id="@+id/editTopBarButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

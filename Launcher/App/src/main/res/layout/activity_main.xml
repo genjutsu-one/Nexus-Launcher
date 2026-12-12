@@ -20,6 +20,24 @@
     </com.threethan.launcher.activity.view.LauncherAppListContainer>
 
 
+    <!-- Widget panel on the left. Padding and visibility are set by LauncherActivity. -->
+    <ScrollView
+        android:id="@+id/widgetScroll"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="start|top"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        android:visibility="gone"
+        tools:visibility="gone">
+
+        <com.threethan.launcher.activity.view.widget.WidgetBoard
+            android:id="@+id/widgetBoard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </ScrollView>
+
     <com.threethan.launcher.activity.view.TopGradientBlurView
         android:id="@+id/topGradient"
         android:layout_width="match_parent"

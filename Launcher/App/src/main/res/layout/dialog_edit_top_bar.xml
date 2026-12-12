@@ -69,6 +69,43 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/tbeVpn"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/lc_bkg_button_section"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:foreground="@drawable/lc_fg_focusable"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:tooltipText="@string/vpn_icon_tip"
+                tools:ignore="UnusedAttribute">
+
+                <FrameLayout
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bkg_blur_view">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/vpn_active"
+                        android:src="@drawable/ic_status_vpn" />
+                </FrameLayout>
+
+                <com.threethan.launchercore.view.LcSwitch
+                    android:id="@+id/toggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-5dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@android:color/transparent"
+                    tools:ignore="DuplicateIds" />
+            </LinearLayout>
+
+            <LinearLayout
                 android:layout_height="match_parent"
                 android:layout_width="0dp"
                 android:layout_weight="1"

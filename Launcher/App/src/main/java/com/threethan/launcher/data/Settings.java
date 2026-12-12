@@ -206,6 +206,8 @@ public abstract class Settings {
     // Top bar
     public static final String KEY_SHOW_STATUS = "KEY_SHOW_STATUS";
     public static final boolean DEFAULT_SHOW_STATUS = !Platform.isPhone();
+    public static final String KEY_SHOW_VPN = "KEY_SHOW_VPN";
+    public static final boolean DEFAULT_SHOW_VPN = true;
     public static final String KEY_SHOW_SEARCH = "KEY_SHOW_SEARCH";
     public static final boolean DEFAULT_SHOW_SEARCH = true;
     public static final String KEY_SHOW_SORT = "KEY_SHOW_SORT";
@@ -214,6 +216,13 @@ public abstract class Settings {
     public static final boolean DEFAULT_SHOW_SETTINGS = true;
     public static final String KEY_SORT = "KEY_SORT_MODE";
     public static final int DEFAULT_SORT = 0; // Standard
+
+    // Widgets
+    public static final String KEY_WIDGETS_ENABLED = "KEY_WIDGETS_ENABLED";
+    public static final boolean DEFAULT_WIDGETS_ENABLED = true;
+    public static final String KEY_WIDGETS = "KEY_WIDGETS";
+    /** Widgets are only shown if the launcher window is at least this wide */
+    public static final int WIDGETS_MIN_WINDOW_DP = 900;
 
     public static final String KEY_REDUCE_MOTION = "KEY_REDUCE_MOTION";
     public static final boolean DEFAULT_REDUCE_MOTION = false;
