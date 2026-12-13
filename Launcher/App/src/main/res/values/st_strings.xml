@@ -17,7 +17,7 @@
     <!-- Widgets -->
     <string name="widgets_title">Widgets</string>
     <string name="widgets_enable">Show widgets</string>
-    <string name="widgets_hint">Widgets appear on the left of the home screen when the window is wide enough. Sizes are columns:rows.</string>
+    <string name="widgets_hint">Widgets sit in the app grid, in front of your apps. A size is columns:rows of app icons. Not shown while searching, editing or in the horizontal layout.</string>
     <string name="widgets_section_list">Your widgets</string>
     <string name="widgets_empty">No widgets yet</string>
     <string name="widgets_add">Add widget</string>
@@ -63,5 +63,15 @@
     <string name="widget_ctrl_charging">Charging</string>
     <string name="widget_ctrl_connected">Connected</string>
     <string name="widget_ctrl_disconnected">Not connected</string>
+    <string name="widget_ctrl_need_permission">Tap to allow access</string>
     <string name="widget_photo_add">Add photo</string>
+    <string name="shizuku_title_missing">Shizuku is needed</string>
+    <string name="shizuku_text_missing">Quest doesn\'t let apps read the controller battery by themselves. The Controllers widget gets it through Shizuku, a free helper app. Install it, then add this widget again.</string>
+    <string name="shizuku_download">Download Shizuku</string>
+    <string name="shizuku_title_ready">Almost there</string>
+    <string name="shizuku_text_ready">1. Open Shizuku and start it with Wireless debugging (it must be started again after each headset reboot).\n2. Add the widget.\n3. Tap the widget on the home screen and allow access. After that the battery shows up by itself.</string>
+    <string name="shizuku_open">Open Shizuku</string>
+    <string name="shizuku_close">Got it</string>
+    <string name="widget_ctrl_start_shizuku">Start Shizuku, then tap</string>
+    <string name="widget_ctrl_install_shizuku">Tap to set up</string>
 </resources>
