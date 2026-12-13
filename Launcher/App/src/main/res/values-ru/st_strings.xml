@@ -17,7 +17,7 @@
     <!-- Widgets -->
     <string name="widgets_title">Виджеты</string>
     <string name="widgets_enable">Показывать виджеты</string>
-    <string name="widgets_hint">Виджеты появляются слева на главном экране, если окно достаточно широкое. Размеры — столбцы:строки.</string>
+    <string name="widgets_hint">Виджеты стоят в сетке приложений перед иконками. Размер — столбцы:строки иконок. Не показываются при поиске, в режиме редактирования и в горизонтальной раскладке.</string>
     <string name="widgets_section_list">Ваши виджеты</string>
     <string name="widgets_empty">Виджетов пока нет</string>
     <string name="widgets_add">Добавить виджет</string>
@@ -63,5 +63,15 @@
     <string name="widget_ctrl_charging">Заряжается</string>
     <string name="widget_ctrl_connected">Подключён</string>
     <string name="widget_ctrl_disconnected">Не подключён</string>
+    <string name="widget_ctrl_need_permission">Нажмите для доступа</string>
     <string name="widget_photo_add">Добавить фото</string>
+    <string name="shizuku_title_missing">Нужен Shizuku</string>
+    <string name="shizuku_text_missing">Quest не даёт приложениям самим читать заряд контроллеров. Виджет контроллеров получает его через Shizuku, это бесплатное вспомогательное приложение. Установи его и добавь виджет ещё раз.</string>
+    <string name="shizuku_download">Скачать Shizuku</string>
+    <string name="shizuku_title_ready">Почти готово</string>
+    <string name="shizuku_text_ready">1. Открой Shizuku и запусти его через беспроводную отладку (после каждой перезагрузки шлема его надо запускать заново).\n2. Добавь виджет.\n3. Нажми на виджет на главном экране и разреши доступ. Дальше заряд будет показываться сам.</string>
+    <string name="shizuku_open">Открыть Shizuku</string>
+    <string name="shizuku_close">Понятно</string>
+    <string name="widget_ctrl_start_shizuku">Запусти Shizuku и нажми</string>
+    <string name="widget_ctrl_install_shizuku">Нажми для настройки</string>
 </resources>

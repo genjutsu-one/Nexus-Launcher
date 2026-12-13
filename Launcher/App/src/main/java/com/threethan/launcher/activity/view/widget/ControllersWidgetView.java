@@ -4,12 +4,16 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
 import com.threethan.launcher.R;
+import com.threethan.launcher.activity.LauncherActivity;
+import com.threethan.launcher.activity.dialog.ShizukuDialog;
 import com.threethan.launcher.data.WidgetConfig;
 import com.threethan.launcher.helper.ControllerBatteryHelper;
+import com.threethan.launcher.helper.ShizukuHelper;
 import com.threethan.launchercore.Core;
 
 /**
@@ -26,6 +30,7 @@ public class ControllersWidgetView extends LauncherWidgetView {
     private ControllerBatteryHelper.State[] states = {
             new ControllerBatteryHelper.State(), new ControllerBatteryHelper.State()};
     private boolean loading = false;
+    private volatile ShizukuHelper.Status shizukuStatus = ShizukuHelper.Status.READY;
     private Runnable stopListening;
 
     private final Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -85,12 +90,40 @@ public class ControllersWidgetView extends LauncherWidgetView {
         Context context = getContext().getApplicationContext();
         Core.EXECUTOR.execute(() -> {
             ControllerBatteryHelper.State[] result = ControllerBatteryHelper.read(context);
+            shizukuStatus = ShizukuHelper.getStatus(context);
             post(() -> {
                 loading = false;
                 states = result;
                 invalidate();
             });
         });
+    }
+
+    /**
+     * Without access to the controller service the widget shows nothing, and a tap leads the way
+     * through the Shizuku setup: install it, start it, allow it. Once that's done it's automatic.
+     */
+    @Override
+    protected void onTap() {
+        final Context context = getContext();
+        if (!ControllerBatteryHelper.isPermissionMissing()
+                && (states[0].connected || states[1].connected)) {
+            refreshData();
+            return;
+        }
+        switch (ShizukuHelper.getStatus(context)) {
+            case NOT_INSTALLED -> {
+                if (context instanceof LauncherActivity activity) new ShizukuDialog(activity).show();
+            }
+            case NOT_RUNNING -> {
+                Toast.makeText(context, R.string.widget_ctrl_start_shizuku, Toast.LENGTH_LONG).show();
+                ShizukuHelper.openShizuku(context);
+            }
+            case NO_PERMISSION -> ShizukuHelper.requestPermission(allowed -> {
+                if (allowed) ShizukuHelper.setup(context, done -> post(this::refreshData));
+            });
+            case READY -> ShizukuHelper.setup(context, done -> post(this::refreshData));
+        }
     }
 
     @Override
@@ -153,7 +186,11 @@ public class ControllersWidgetView extends LauncherWidgetView {
         float textTop = ringTop + ringDiameter + dp(4);
         drawTextTop(canvas, label, cx, textTop, 12, true, WHITE, Paint.Align.CENTER, sw - 2 * inner);
         if (showStatus) {
-            int statusRes = !state.connected ? R.string.widget_ctrl_disconnected
+            int statusRes = !state.connected
+                    ? (ControllerBatteryHelper.isPermissionMissing()
+                        ? (shizukuStatus == ShizukuHelper.Status.NOT_INSTALLED
+                            ? R.string.widget_ctrl_install_shizuku : R.string.widget_ctrl_need_permission)
+                        : R.string.widget_ctrl_disconnected)
                     : (state.charging ? R.string.widget_ctrl_charging : R.string.widget_ctrl_connected);
             drawTextTop(canvas, c.getString(statusRes), cx, textTop + labelHeight + dp(1),
                     11, false, SOFT, Paint.Align.CENTER, sw - 2 * inner);

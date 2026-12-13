@@ -19,6 +19,10 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage" />
 
+    <queries>
+        <package android:name="moe.shizuku.privileged.api" />
+    </queries>
+
     <uses-feature android:name="android.hardware.vr.headtracking" android:required="false"/>
     <uses-feature android:name="oculus.software.handtracking" android:required="false"/>
 
@@ -37,6 +41,10 @@
 
     <!-- For the controller battery widget. Only used if the headset shares the level over bluetooth. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Lets the controller widget read OVRRemoteService, which knows the controller batteries.
+         Not grantable in-app: run  adb shell pm grant com.nexuslauncher.quest android.permission.DUMP -->
+    <uses-permission android:name="android.permission.DUMP"
+        tools:ignore="ProtectedPermissions" />
 
     <!-- For playtime viewing. Requires user to grant manually. -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
@@ -54,6 +62,14 @@
         android:hardwareAccelerated="true">
 
         <meta-data android:name="com.oculus.supportedDevices" android:value="all"/>
+        <!-- Lets Shizuku hand its binder to the launcher (controller battery) -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:multiprocess="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
         <!-- Required for resolving URIs for APK installation -->
         <provider
             android:name="androidx.core.content.FileProvider"
