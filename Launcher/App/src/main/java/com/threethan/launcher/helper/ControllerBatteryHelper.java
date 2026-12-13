@@ -14,6 +14,7 @@ import android.os.ParcelFileDescriptor;
 import android.view.InputDevice;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -45,7 +46,7 @@ public abstract class ControllerBatteryHelper {
     public static State[] read(Context context) {
         State[] states = {new State(), new State()};
         try {
-            readRemoteService(states);
+            readRemoteService(context, states);
         } catch (Exception ignored) {}
         try {
             readInputDevices(states);
@@ -64,26 +65,46 @@ public abstract class ControllerBatteryHelper {
     private static final Pattern CHARGING =
             Pattern.compile("charging\\W+(true|1|yes)", Pattern.CASE_INSENSITIVE);
 
-    private static volatile boolean dumpDenied = false;
+    private static volatile boolean permissionMissing = false;
+    /** Which way of reading the dump worked last time, so it is tried first the next time */
+    private static volatile int workingWay = 0;
+    /** Why the dump couldn't be read, for diagnostics */
+    @Nullable public static volatile String lastIssue = null;
 
     /** True if the headset's controller service couldn't be read for lack of the DUMP permission */
     public static boolean isPermissionMissing() {
-        return dumpDenied;
+        return permissionMissing;
+    }
+
+    private static boolean isDump(@Nullable String text) {
+        return text != null && text.contains("Paired device");
     }
 
     /**
      * The Quest system service which knows the controllers is OVRRemoteService. Its dump lists
      * each paired controller with its battery. Reading a dump needs android.permission.DUMP,
      * which can only be granted over adb.
+     * <p>
+     * The service may be hidden from apps (hidden api, selinux), so there are three ways to read it:
+     * the binder directly, the dumpsys tool, and as a last resort the local adb connection.
      */
-    private static void readRemoteService(State[] states) throws Exception {
-        String dump;
-        try {
-            dump = dumpService("OVRRemoteService");
-        } catch (ReflectiveOperationException e) {
-            dump = dumpViaShell("OVRRemoteService"); // Hidden api blocked: ask the dumpsys tool instead
+    private static void readRemoteService(Context context, State[] states) {
+        String dump = null;
+        lastIssue = null;
+        for (int i = 0; i < 3 && !isDump(dump); i++) {
+            int way = (workingWay + i) % 3;
+            try {
+                if (way == 0) dump = dumpService("OVRRemoteService");
+                else if (way == 1) dump = dumpViaShell("OVRRemoteService");
+                else dump = AdbSetupHelper.shellOutput(context, "dumpsys OVRRemoteService");
+                if (isDump(dump)) workingWay = way;
+                else lastIssue = "way " + way + ": no controller data";
+            } catch (Throwable t) {
+                lastIssue = "way " + way + ": " + t.getClass().getSimpleName() + " " + t.getMessage();
+            }
         }
-        if (dump == null) return;
+        permissionMissing = !isDump(dump) && !AdbSetupHelper.isGranted(context);
+        if (!isDump(dump)) return;
 
         for (String line : dump.split("\\r?\\n")) {
             Matcher battery = BATTERY_LINE.matcher(line);
@@ -103,22 +124,20 @@ public abstract class ControllerBatteryHelper {
     }
 
     private static String dumpViaShell(String name) throws Exception {
-        Process process = new ProcessBuilder("dumpsys", name).redirectErrorStream(true).start();
+        Process process = new ProcessBuilder("/system/bin/dumpsys", name).redirectErrorStream(true).start();
         StringBuilder out = new StringBuilder();
         Thread reader = new Thread(() -> {
             try (InputStream in = process.getInputStream()) {
                 byte[] buffer = new byte[4096];
                 int count;
                 while ((count = in.read(buffer)) > 0)
-                    out.append(new String(buffer, 0, count, StandardCharsets.UTF_8));
+                    synchronized (out) { out.append(new String(buffer, 0, count, StandardCharsets.UTF_8)); }
             } catch (Exception ignored) {}
         });
         reader.start();
-        reader.join(3000);
+        reader.join(4000);
         process.destroy();
-        String text = out.toString();
-        dumpDenied = text.contains("Permission Denial") || text.contains("DUMP");
-        return dumpDenied ? null : text;
+        synchronized (out) { return out.toString(); }
     }
 
     /** Runs "dumpsys name" from inside the app. Returns null if it isn't available. */
@@ -135,22 +154,18 @@ public abstract class ControllerBatteryHelper {
                 byte[] buffer = new byte[4096];
                 int count;
                 while ((count = in.read(buffer)) > 0)
-                    out.append(new String(buffer, 0, count, StandardCharsets.UTF_8));
+                    synchronized (out) { out.append(new String(buffer, 0, count, StandardCharsets.UTF_8)); }
             } catch (Exception ignored) {}
         });
         reader.start();
 
         try {
             binder.dump(pipe[1].getFileDescriptor(), new String[0]);
-            dumpDenied = false;
-        } catch (SecurityException e) {
-            dumpDenied = true;
-            return null;
         } finally {
             pipe[1].close();
             reader.join(3000);
         }
-        return out.toString();
+        synchronized (out) { return out.toString(); }
     }
 
     private static boolean looksLikeController(String name, int sources) {

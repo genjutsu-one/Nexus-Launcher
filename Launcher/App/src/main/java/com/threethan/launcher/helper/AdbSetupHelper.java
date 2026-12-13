@@ -237,6 +237,35 @@ public abstract class AdbSetupHelper {
         }
     }
 
+    /**
+     * Runs a shell command over the local adb connection (needs wireless debugging to be on
+     * and the launcher to be paired already). Returns null if there is no connection.
+     */
+    @Nullable
+    public static String shellOutput(Context context, String command) throws Exception {
+        final Context app = context.getApplicationContext();
+        if (!isGranted(app)) return null;
+        Found connect = findConnectService(app, 2_500);
+        if (connect == null) return null;
+        LocalAdbManager manager = LocalAdbManager.getInstance(app);
+        try {
+            if (!manager.connect(LOCAL_HOST, connect.port)) return null;
+            StringBuilder out = new StringBuilder();
+            try (AdbStream stream = manager.openStream("shell:" + command);
+                 InputStream in = stream.openInputStream()) {
+                byte[] buffer = new byte[4096];
+                int count;
+                while ((count = in.read(buffer)) >= 0)
+                    out.append(new String(buffer, 0, count, java.nio.charset.StandardCharsets.UTF_8));
+            }
+            return out.toString();
+        } finally {
+            try {
+                manager.disconnect();
+            } catch (Throwable ignored) {}
+        }
+    }
+
     private static void runShell(LocalAdbManager manager, String command) throws Exception {
         try (AdbStream stream = manager.openStream("shell:" + command);
              InputStream in = stream.openInputStream()) {

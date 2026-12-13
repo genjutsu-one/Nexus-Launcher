@@ -145,9 +145,14 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
     private static final int DRAG_SCROLL_EDGE_DP = 90;
     private static final int DRAG_SCROLL_STEP_DP = 14;
     @Nullable private String draggingWidgetId = null;
+    /** Where the dragged widget would land right now, so the apps can already make room for it */
+    @Nullable private Integer previewAnchor = null;
+    /** The list entry of the dragged widget stays the same, so its view isn't rebuilt while moving */
+    private final Map<String, ApplicationInfo> dragEntries = new HashMap<>();
 
     private boolean startWidgetDrag(@NonNull View view, @NonNull String widgetId) {
         draggingWidgetId = widgetId;
+        previewAnchor = null;
         final ClipData data = ClipData.newPlainText("widget", widgetId);
         final boolean started = view.startDragAndDrop(data, new View.DragShadowBuilder(view), WIDGET_DRAG, 0);
         if (started) view.setAlpha(0.35f);
@@ -167,18 +172,30 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
                 final int step = Math.round(DRAG_SCROLL_STEP_DP * density);
                 if (event.getY() < edge) recycler.scrollBy(0, -step);
                 else if (event.getY() > recycler.getHeight() - edge) recycler.scrollBy(0, step);
+
+                // The apps move aside right away, to show where the widget will land
+                final int anchor = anchorAt(recycler, event.getX(), event.getY());
+                if (anchor >= 0 && draggingWidgetId != null
+                        && (previewAnchor == null || previewAnchor != anchor)) {
+                    previewAnchor = anchor;
+                    refresh();
+                }
                 return true;
             }
             case DragEvent.ACTION_DROP: {
-                final int anchor = anchorAt(recycler, event.getX(), event.getY());
-                if (anchor >= 0 && draggingWidgetId != null) moveWidget(draggingWidgetId, anchor);
+                if (draggingWidgetId != null && previewAnchor != null)
+                    moveWidget(draggingWidgetId, previewAnchor);
                 return true;
             }
             case DragEvent.ACTION_DRAG_ENDED: {
                 final LauncherWidgetView widget = draggingWidgetId == null
                         ? null : activeWidgets.get(draggingWidgetId);
                 if (widget != null) widget.setAlpha(1f);
+                final boolean wasPreviewing = previewAnchor != null;
                 draggingWidgetId = null;
+                previewAnchor = null;
+                dragEntries.clear();
+                if (wasPreviewing) refresh(); // Puts everything back if nothing was dropped
                 return true;
             }
             default:
@@ -186,17 +203,30 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
         }
     }
 
-    /** How many apps lie before the point, which is where a dropped widget is put. -1 if unknown. */
+    /**
+     * How many apps lie before the app under the point, which is where a dropped widget is put.
+     * -1 if the point isn't over an app (over the widget itself it just stays where it is).
+     */
     private int anchorAt(@NonNull RecyclerView recycler, float x, float y) {
         final View child = recycler.findChildViewUnder(x, y);
-        int position = child == null ? RecyclerView.NO_POSITION : recycler.getChildAdapterPosition(child);
-        if (position == RecyclerView.NO_POSITION) {
-            // Past the last item: put it at the end
-            if (child != null || getItemCount() == 0) return -1;
-            position = getItemCount();
+        if (child == null) {
+            // Below the last item: put it at the end
+            final View last = recycler.getChildCount() > 0
+                    ? recycler.getChildAt(recycler.getChildCount() - 1) : null;
+            if (last == null || y < last.getBottom()) return -1;
+            if (recycler.getChildAdapterPosition(last) != getItemCount() - 1) return -1;
+            return countApps(getItemCount());
         }
+        final int position = recycler.getChildAdapterPosition(child);
+        if (position == RecyclerView.NO_POSITION) return -1;
+        final ApplicationInfo item = getItem(position);
+        if (item == null || isInjectedKey(item.packageName)) return -1;
+        return countApps(position);
+    }
+
+    private int countApps(int before) {
         int apps = 0;
-        for (int i = 0; i < Math.min(position, getItemCount()); i++) {
+        for (int i = 0; i < Math.min(before, getItemCount()); i++) {
             final ApplicationInfo item = getItem(i);
             if (item != null && !isInjectedKey(item.packageName)) apps++;
         }
@@ -213,7 +243,11 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
                 changed = true;
             }
         }
-        if (!changed) return;
+        previewAnchor = null;
+        if (!changed) {
+            refresh();
+            return;
+        }
         WidgetStore.save(launcherActivity.getDataStoreEditor(), widgets);
         refresh();
     }
@@ -222,7 +256,16 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
     private boolean shouldShowWidgets() {
         return launcherActivity != null && !LauncherActivity.layoutHorizontal && gridSpanCount >= 2
                 && prevFilterText.isEmpty() && !launcherActivity.isEditing()
+                && isAppsTabOnly()
                 && WidgetStore.isEnabled(launcherActivity.getDataStoreEditor());
+    }
+
+    /** Widgets belong to the "Apps" tab only, not to games or media */
+    private boolean isAppsTabOnly() {
+        if (!Boolean.TRUE.equals(LauncherActivity.groupsEnabled)) return true;
+        final java.util.Set<String> selected = launcherActivity.settingsManager.getSelectedGroups();
+        final String apps = Settings.getDefaultGroupForType(launcherActivity, App.Type.PHONE);
+        return selected.size() == 1 && selected.contains(apps);
     }
 
     private static ApplicationInfo placeholder(String key) {
@@ -232,7 +275,11 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
     }
 
     private ApplicationInfo widgetEntry(WidgetConfig widget) {
-        final ApplicationInfo entry = placeholder(WIDGET_PREFIX + widget.id);
+        ApplicationInfo entry = widget.id.equals(draggingWidgetId) ? dragEntries.get(widget.id) : null;
+        if (entry == null) {
+            entry = placeholder(WIDGET_PREFIX + widget.id);
+            if (widget.id.equals(draggingWidgetId)) dragEntries.put(widget.id, entry);
+        }
         widgetsByKey.put(entry.packageName, widget);
         return entry;
     }
@@ -269,6 +316,9 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
         // Widgets go in front of the app they were dropped before
         final List<WidgetConfig> widgets = new ArrayList<>(
                 WidgetStore.load(launcherActivity.getDataStoreEditor()));
+        if (draggingWidgetId != null && previewAnchor != null)
+            for (WidgetConfig widget : widgets)
+                if (widget.id.equals(draggingWidgetId)) widget.anchor = previewAnchor;
         widgets.sort((a, b) -> Integer.compare(a.anchor, b.anchor)); // Stable, keeps the saved order
         final Deque<ApplicationInfo> queue = new ArrayDeque<>();
         int nextWidget = 0;
@@ -394,6 +444,7 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
             final LauncherWidgetView widget = WidgetViewFactory.create(slot.getContext(), config);
             slot.bind(widget);
             widget.setOnLongClickListener(v -> startWidgetDrag(v, config.id));
+            if (config.id.equals(draggingWidgetId)) widget.setAlpha(0.35f);
             activeWidgets.put(config.id, widget);
         } else if (holder.itemView instanceof WidgetGapView gap) {
             final Gap info = gapsByKey.get(app.packageName);
