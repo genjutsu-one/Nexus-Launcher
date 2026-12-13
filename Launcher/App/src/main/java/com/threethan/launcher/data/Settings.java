@@ -221,11 +221,9 @@ public abstract class Settings {
     public static final String KEY_WIDGETS_ENABLED = "KEY_WIDGETS_ENABLED";
     public static final boolean DEFAULT_WIDGETS_ENABLED = true;
     public static final String KEY_WIDGETS = "KEY_WIDGETS";
-    /** Widgets are only shown if the launcher window is at least this wide */
-    public static final int WIDGETS_MIN_WINDOW_DP = 900;
-    /** The one-time Shizuku instruction was already shown */
-    public static final String KEY_SHIZUKU_HINT_SHOWN = "KEY_SHIZUKU_HINT_SHOWN";
-    public static final boolean DEFAULT_SHIZUKU_HINT_SHOWN = false;
+    /** The one-time debugging setup was already offered */
+    public static final String KEY_ADB_HINT_SHOWN = "KEY_ADB_HINT_SHOWN";
+    public static final boolean DEFAULT_ADB_HINT_SHOWN = false;
 
     public static final String KEY_REDUCE_MOTION = "KEY_REDUCE_MOTION";
     public static final boolean DEFAULT_REDUCE_MOTION = false;
