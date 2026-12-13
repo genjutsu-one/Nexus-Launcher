@@ -21,11 +21,12 @@
 
     <com.threethan.launcher.activity.view.status.VpnStatusIndicator
         android:id="@+id/vpnIndicator"
-        android:layout_width="27dp"
-        android:layout_height="15dp"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
         android:layout_marginStart="4dp"
         android:layout_marginEnd="3dp"
         android:contentDescription="@string/vpn_active"
+        android:src="@drawable/ic_status_vpn"
         android:visibility="gone" />
 
     <com.threethan.launcher.activity.view.status.BatteryLevelView

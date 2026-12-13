@@ -127,31 +127,8 @@ public abstract class LauncherWidgetView extends View {
         return Math.round((cells * CELL_DP + (cells - 1) * GAP_DP) * d);
     }
 
-    /** Gaps between cells when sitting in the app grid: they match the space between app icons */
-    private static final float GRID_GAP_X_DP = 40;
-    private static final float GRID_GAP_Y_DP = 53;
-    private boolean inAppGrid = false;
-
-    /**
-     * In the app grid the widget takes its width from the grid and derives the height from it,
-     * so that a 1x1 cell is exactly as big as an app icon, whatever the icon scale.
-     */
-    public void setInAppGrid(boolean inAppGrid) {
-        this.inAppGrid = inAppGrid;
-        requestLayout();
-    }
-
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        final int width = MeasureSpec.getSize(widthMeasureSpec);
-        if (inAppGrid && width > 0 && MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.EXACTLY) {
-            final float d = getResources().getDisplayMetrics().density;
-            final float gapX = GRID_GAP_X_DP * d;
-            final float gapY = GRID_GAP_Y_DP * d;
-            final float cell = (width - (config.cols - 1) * gapX) / config.cols;
-            setMeasuredDimension(width, Math.round(config.rows * cell + (config.rows - 1) * gapY));
-            return;
-        }
         setMeasuredDimension(widthPx(getContext(), config.cols), heightPx(getContext(), config.rows));
     }
 

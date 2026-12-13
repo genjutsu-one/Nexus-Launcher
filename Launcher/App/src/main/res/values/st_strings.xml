@@ -65,17 +65,13 @@
     <string name="widget_ctrl_disconnected">Not connected</string>
     <string name="widget_ctrl_need_permission">Tap to allow access</string>
     <string name="widget_photo_add">Add photo</string>
-    <string name="adb_title">Controller battery setup</string>
-    <string name="adb_text">One-time setup, it takes a minute.\n1. Tap the button below and switch on Wireless debugging.\n2. In that screen, tap "Pair device with pairing code". Leave the window with the code open.\n3. Come back here: the launcher finds the headset by itself and asks for the code.</string>
-    <string name="adb_open_settings">Open Android settings</string>
-    <string name="adb_status_searching">Waiting for the pairing window…</string>
-    <string name="adb_status_found">Device found (%1$s). Enter the code from the pairing window.</string>
-    <string name="adb_code_hint">Pairing code</string>
-    <string name="adb_connect">Connect</string>
-    <string name="adb_status_working">Connecting…</string>
-    <string name="adb_status_done">Done, controllers will show up</string>
-    <string name="adb_status_pair_failed">Pairing failed. Check the code, or open the pairing window again.</string>
-    <string name="adb_status_connect_failed">Paired, but the connection failed. Make sure Wireless debugging is still on.</string>
-    <string name="adb_status_grant_failed">Connected, but the system refused the permission.</string>
-    <string name="adb_close">Close</string>
+    <string name="shizuku_title_missing">Shizuku is needed</string>
+    <string name="shizuku_text_missing">Quest doesn\'t let apps read the controller battery by themselves. The Controllers widget gets it through Shizuku, a free helper app. Install it, then add this widget again.</string>
+    <string name="shizuku_download">Download Shizuku</string>
+    <string name="shizuku_title_ready">Almost there</string>
+    <string name="shizuku_text_ready">1. Open Shizuku and start it with Wireless debugging (it must be started again after each headset reboot).\n2. Add the widget.\n3. Tap the widget on the home screen and allow access. After that the battery shows up by itself.</string>
+    <string name="shizuku_open">Open Shizuku</string>
+    <string name="shizuku_close">Got it</string>
+    <string name="widget_ctrl_start_shizuku">Start Shizuku, then tap</string>
+    <string name="widget_ctrl_install_shizuku">Tap to set up</string>
 </resources>

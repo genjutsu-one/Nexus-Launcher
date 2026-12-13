@@ -29,6 +29,7 @@ import android.view.ViewParent;
 import android.view.Gravity;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.ScrollView;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
@@ -56,6 +57,9 @@ import com.threethan.launcher.activity.dialog.AppDetailsDialog;
 import com.threethan.launcher.activity.dialog.MQSDialog;
 import com.threethan.launcher.activity.dialog.SettingsDialog;
 import com.threethan.launcher.activity.dialog.WidgetsDialog;
+import com.threethan.launcher.activity.view.widget.WidgetBoard;
+import com.threethan.launcher.activity.view.widget.WidgetViewFactory;
+import com.threethan.launcher.data.WidgetConfig;
 import com.threethan.launcher.helper.WidgetStore;
 import com.threethan.launcher.activity.support.SortHandler;
 import com.threethan.launcher.activity.support.WallpaperLoader;
@@ -91,6 +95,7 @@ import java.io.FileNotFoundException;
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -160,6 +165,13 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     public View mainView;
     public View topBar;
     private int prevViewWidth;
+    // Widget panel (left side of the home screen)
+    private static final int WIDGET_PANEL_START_DP = 27;
+    private ScrollView widgetScroll;
+    private WidgetBoard widgetBoard;
+    private String widgetSignature;
+    /** Horizontal space taken by the widget panel, in px. 0 if it is hidden. */
+    private int widgetInset = 0;
     private String pendingWidgetPhotoId;
     public boolean needsUpdateCleanup = false;
     // Settings
@@ -389,6 +401,8 @@ public class LauncherActivity extends Launch.LaunchingActivity {
 
         mainView = rootView.findViewById(R.id.mainLayout);
         topBar = mainView.findViewById(R.id.topBarLayout);
+        widgetScroll = mainView.findViewById(R.id.widgetScroll);
+        widgetBoard = mainView.findViewById(R.id.widgetBoard);
 
         FrameLayout mainFrame = (FrameLayout) mainView;
         View oldDock = mainFrame.findViewWithTag(DockBar.TAG);
@@ -1042,6 +1056,8 @@ public class LauncherActivity extends Launch.LaunchingActivity {
             post(() -> post(() -> updateGridLayouts(true)));
             return;
         }
+        widgetInset = updateWidgetPanel(mainWidth);
+
         final int targetWidth
                 = dp(groupsWide ? Settings.GROUP_WIDTH_DP_WIDE : Settings.GROUP_WIDTH_DP);
         final int groupCols = getGroupAdapter() == null ? 1
@@ -1124,11 +1140,7 @@ public class LauncherActivity extends Launch.LaunchingActivity {
             gridLayoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
                 @Override
                 public int getSpanSize(int position) {
-                    final RecyclerView.Adapter<?> adapter = Objects.requireNonNull(appsRecycler.getAdapter());
-                    if (adapter instanceof LauncherAppsAdapter appsAdapter
-                            && appsRecycler.getLayoutManager() instanceof GenericGridLayoutManager manager)
-                        return appsAdapter.getSpanSize(position, manager.getSpanCount());
-                    return adapter.getItemViewType(position);
+                    return Objects.requireNonNull(appsRecycler.getAdapter()).getItemViewType(position);
                 }
             });
             appsRecycler.setLayoutManager((RecyclerView.LayoutManager) gridLayoutManager);
@@ -1141,7 +1153,7 @@ public class LauncherActivity extends Launch.LaunchingActivity {
                 vertical ? Settings.KEY_SCALE_VERTICAL : Settings.KEY_SCALE_HORIZONTAL,
                 vertical ? Settings.DEFAULT_SCALE_VERTICAL : Settings.DEFAULT_SCALE_HORIZONTAL,
                 scale -> {
-            int estimatedLength = vertical ? prevViewWidth : mainView.getHeight();
+            int estimatedLength = vertical ? prevViewWidth - widgetInset : mainView.getHeight();
 
             int nCol;
             if (vertical) {
@@ -1183,8 +1195,11 @@ public class LauncherActivity extends Launch.LaunchingActivity {
         final int bottomAdd = groupHeight > 1 ? getBottomBarHeight() + dockHeight + dp(11) : margin / 2
                 + getBottomBarHeight() + dockHeight + dp(Platform.isVr() ? 15 : 25);
 
+        if (widgetScroll != null)
+            widgetScroll.setPadding(dp(WIDGET_PANEL_START_DP), topAdd, 0, bottomAdd);
+
         appsRecycler.setPadding(
-                dp((margin+27)*(Platform.isVr() ? 1f : 1.25f)),
+                dp((margin+27)*(Platform.isVr() ? 1f : 1.25f)) + widgetInset,
                 topAdd,
                 dp((margin+27)*(Platform.isVr() ? 1f : 1.25f)),
                 bottomAdd);
@@ -1199,19 +1214,44 @@ public class LauncherActivity extends Launch.LaunchingActivity {
             appsRecycler.removeItemDecorationAt(appsRecycler.getItemDecorationCount()-1);
     }
 
-    /** Rebuilds the widgets in the app grid after they were added, removed or changed in settings */
+    /**
+     * Fills the widget panel on the left of the home screen, or hides it if there are no widgets
+     * or the window is too narrow.
+     * @return Space the panel takes from the app grid, in px
+     */
+    private int updateWidgetPanel(int mainWidth) {
+        if (widgetScroll == null || widgetBoard == null) return 0;
+
+        List<WidgetConfig> widgets = WidgetStore.isEnabled(getDataStoreEditor())
+                ? WidgetStore.load(getDataStoreEditor()) : Collections.emptyList();
+        if (mainWidth < dp(Settings.WIDGETS_MIN_WINDOW_DP)) widgets = Collections.emptyList();
+
+        String signature = WidgetStore.toJson(widgets);
+        if (!signature.equals(widgetSignature)) {
+            widgetSignature = signature;
+            widgetBoard.removeAllViews();
+            for (WidgetConfig widget : widgets)
+                widgetBoard.addView(WidgetViewFactory.create(this, widget));
+        }
+        widgetScroll.setVisibility(widgets.isEmpty() ? View.GONE : View.VISIBLE);
+        if (widgets.isEmpty()) return 0;
+        return dp(WIDGET_PANEL_START_DP) + WidgetBoard.widthFor(this, WidgetBoard.columnsFor(widgets));
+    }
+
+    /** Rebuilds the widgets after they were added, removed or changed in settings */
     public void refreshWidgets() {
-        if (getAppAdapter() != null) getAppAdapter().refreshWidgets();
+        widgetSignature = null;
+        updateGridLayouts(true);
     }
 
     /** Reloads the data shown by widgets (play time, battery, photo) */
     public void refreshWidgetData() {
-        if (getAppAdapter() != null) getAppAdapter().refreshWidgetData(appsRecycler);
+        if (widgetBoard != null) widgetBoard.refreshData();
     }
 
     /** Get the margin, in dp, for the app grid */
     private int getMargin(int targetSize) {
-        int estimatedWidth = prevViewWidth;
+        int estimatedWidth = prevViewWidth - widgetInset;
 
         final int nCol = estimatedWidth / (targetSize * 2) * 2; // To nearest 2
         final float fCol = (float) (estimatedWidth) / (targetSize * 2) * 2;

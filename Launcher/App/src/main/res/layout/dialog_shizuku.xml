@@ -17,92 +17,49 @@
 
         <!-- Width spacer: defines dialog content width -->
         <View
-            android:layout_width="420dp"
+            android:layout_width="400dp"
             android:layout_height="0dp" />
 
         <TextView
+            android:id="@+id/shizukuTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="@string/adb_title"
             android:textColor="#FFFFFF"
             android:textSize="22sp"
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/shizukuText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:background="@drawable/st_card"
             android:lineSpacingMultiplier="1.15"
             android:padding="18dp"
-            android:text="@string/adb_text"
             android:textColor="#E6FFFFFF"
             android:textSize="15sp" />
 
         <com.threethan.launchercore.view.LcButton
-            android:id="@+id/adbOpenSettings"
+            android:id="@+id/shizukuPrimary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:background="@drawable/st_row_bg"
+            android:drawableStart="@drawable/ic_st_download"
+            android:drawablePadding="14dp"
             android:gravity="start|center_vertical"
             android:minWidth="0dp"
             android:minHeight="54dp"
             android:paddingHorizontal="16dp"
             android:singleLine="true"
             android:stateListAnimator="@null"
-            android:text="@string/adb_open_settings"
             android:textColor="#FFFFFF"
             android:textSize="15sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/adbStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:gravity="center"
-            android:text="@string/adb_status_searching"
-            android:textColor="#B8FFFFFF"
-            android:textSize="14sp" />
-
-        <EditText
-            android:id="@+id/adbCode"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/st_row_bg"
-            android:gravity="center"
-            android:hint="@string/adb_code_hint"
-            android:importantForAutofill="no"
-            android:inputType="number"
-            android:maxLength="6"
-            android:minHeight="54dp"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#80FFFFFF"
-            android:textSize="22sp"
-            android:visibility="gone" />
-
         <com.threethan.launchercore.view.LcButton
-            android:id="@+id/adbConnect"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/st_row_bg"
-            android:gravity="center"
-            android:minWidth="0dp"
-            android:minHeight="54dp"
-            android:singleLine="true"
-            android:stateListAnimator="@null"
-            android:text="@string/adb_connect"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:visibility="gone" />
-
-        <com.threethan.launchercore.view.LcButton
-            android:id="@+id/adbClose"
+            android:id="@+id/shizukuClose"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -112,7 +69,7 @@
             android:minHeight="48dp"
             android:singleLine="true"
             android:stateListAnimator="@null"
-            android:text="@string/adb_close"
+            android:text="@string/shizuku_close"
             android:textColor="#CCFFFFFF"
             android:textSize="15sp" />
     </LinearLayout>

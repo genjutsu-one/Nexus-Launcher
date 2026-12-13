@@ -3,7 +3,6 @@ package com.threethan.launcher.helper;
 
 import android.app.AppOpsManager;
 import android.app.usage.UsageStats;
-import android.app.usage.UsageEvents;
 import android.app.usage.UsageStatsManager;
 import android.content.Context;
 import android.content.Intent;
@@ -23,8 +22,6 @@ import java.util.Calendar;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Locale;
-import java.util.Set;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.function.Consumer;
@@ -84,8 +81,6 @@ public abstract class PlaytimeHelper {
         public long allTime;
         public String topPackage;
         public long topSeconds;
-        /** Seconds each app was used today */
-        final Map<String, Long> dailyByPackageToday = new HashMap<>();
     }
 
     /**
@@ -123,9 +118,7 @@ public abstract class PlaytimeHelper {
                 long seconds = usage.getTotalTimeInForeground() / 1000;
                 stats.daily[i] += seconds;
                 perPackage.merge(pkg, seconds, Long::sum);
-                if (i == days - 1) stats.dailyByPackageToday.put(pkg, seconds);
             }
-            if (i == days - 1) addLiveToday(usageStatsManager, start, end, packageNames, stats, perPackage);
             stats.recentTotal += stats.daily[i];
         }
 
@@ -137,55 +130,6 @@ public abstract class PlaytimeHelper {
         }
         for (String pkg : packageNames) stats.allTime += getTotalSeconds(pkg);
         return stats;
-    }
-
-    /**
-     * The daily totals from the system are only written to disk now and then, so they lag behind
-     * by a while. Today is therefore also counted from the raw foreground events, which are live;
-     * whichever number is higher is the more recent one.
-     */
-    @SuppressWarnings("deprecation")
-    private static void addLiveToday(UsageStatsManager usageStatsManager, long start, long end,
-                                     Collection<String> packageNames, GameStats stats,
-                                     Map<String, Long> perPackage) {
-        Set<String> wanted = new HashSet<>(packageNames);
-        Map<String, Long> millis = new HashMap<>();
-        Map<String, Long> openSince = new HashMap<>();
-        Map<String, Integer> openCount = new HashMap<>();
-
-        UsageEvents events = usageStatsManager.queryEvents(start, end);
-        if (events == null) return;
-        UsageEvents.Event event = new UsageEvents.Event();
-        while (events.hasNextEvent()) {
-            events.getNextEvent(event);
-            String pkg = event.getPackageName();
-            if (!wanted.contains(pkg)) continue;
-
-            int open = openCount.getOrDefault(pkg, 0);
-            if (event.getEventType() == UsageEvents.Event.MOVE_TO_FOREGROUND) {
-                if (open == 0) openSince.put(pkg, event.getTimeStamp());
-                openCount.put(pkg, open + 1);
-            } else if (event.getEventType() == UsageEvents.Event.MOVE_TO_BACKGROUND && open > 0) {
-                openCount.put(pkg, open - 1);
-                if (open == 1) millis.merge(pkg, event.getTimeStamp() - openSince.get(pkg), Long::sum);
-            }
-        }
-        // Still in the foreground right now
-        for (Map.Entry<String, Integer> entry : openCount.entrySet())
-            if (entry.getValue() > 0) millis.merge(entry.getKey(), end - openSince.get(entry.getKey()), Long::sum);
-
-        // Per app, keep the larger of the two readings for today
-        long todayTotal = 0;
-        Set<String> seen = new HashSet<>(millis.keySet());
-        for (String pkg : seen) {
-            long live = millis.get(pkg) / 1000;
-            long recorded = stats.dailyByPackageToday.getOrDefault(pkg, 0L);
-            long best = Math.max(live, recorded);
-            if (best > recorded) perPackage.merge(pkg, best - recorded, Long::sum);
-            stats.dailyByPackageToday.put(pkg, best);
-        }
-        for (long seconds : stats.dailyByPackageToday.values()) todayTotal += seconds;
-        stats.daily[stats.daily.length - 1] = todayTotal;
     }
 
     public static Long getLastOpenedTime(String pkgName) {

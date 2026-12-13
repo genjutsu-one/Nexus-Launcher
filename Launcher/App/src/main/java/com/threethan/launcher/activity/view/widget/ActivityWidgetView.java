@@ -43,25 +43,10 @@ public class ActivityWidgetView extends LauncherWidgetView {
         super(context, config);
     }
 
-    private final Runnable poll = new Runnable() {
-        @Override
-        public void run() {
-            refreshData();
-            postDelayed(this, 60_000);
-        }
-    };
-
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (preview) refreshData();
-        else poll.run();
-    }
-
-    @Override
-    protected void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        removeCallbacks(poll);
+        refreshData();
     }
 
     @Override
@@ -128,13 +113,11 @@ public class ActivityWidgetView extends LauncherWidgetView {
     }
 
     private void buildDayLabels() {
-        // The launcher may be forced to English while the system isn't, so use its own locale
-        Locale locale = getResources().getConfiguration().getLocales().get(0);
-        SimpleDateFormat format = new SimpleDateFormat("EEEEE", locale);
+        SimpleDateFormat format = new SimpleDateFormat("EEEEE", Locale.getDefault());
         Calendar day = Calendar.getInstance();
         day.add(Calendar.DAY_OF_YEAR, -(DAYS - 1));
         for (int i = 0; i < DAYS; i++) {
-            dayLabels[i] = format.format(day.getTime()).toUpperCase(locale);
+            dayLabels[i] = format.format(day.getTime()).toUpperCase(Locale.getDefault());
             day.add(Calendar.DAY_OF_YEAR, 1);
         }
     }
