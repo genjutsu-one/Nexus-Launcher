@@ -13,6 +13,7 @@
             android:id="@+id/apps"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:clipChildren="false"
             android:clipToPadding="false"
             android:overScrollMode="never"
             android:fadingEdgeLength="15dp"

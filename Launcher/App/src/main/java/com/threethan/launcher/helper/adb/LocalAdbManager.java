@@ -22,7 +22,9 @@ import java.util.Date;
 import io.github.muntashirakon.adb.AbsAdbConnectionManager;
 import android.sun.security.x509.AlgorithmId;
 import android.sun.security.x509.CertificateAlgorithmId;
+import android.sun.security.x509.CertificateIssuerName;
 import android.sun.security.x509.CertificateSerialNumber;
+import android.sun.security.x509.CertificateSubjectName;
 import android.sun.security.x509.CertificateValidity;
 import android.sun.security.x509.CertificateVersion;
 import android.sun.security.x509.CertificateX509Key;
@@ -90,8 +92,7 @@ public class LocalAdbManager extends AbsAdbConnectionManager {
         info.set(X509CertInfo.VERSION, new CertificateVersion(CertificateVersion.V3));
         info.set(X509CertInfo.SERIAL_NUMBER, new CertificateSerialNumber(new BigInteger(64, new SecureRandom())));
         info.set(X509CertInfo.ALGORITHM_ID, new CertificateAlgorithmId(AlgorithmId.get(algorithm)));
-        info.set(X509CertInfo.SUBJECT, name);
-        info.set(X509CertInfo.ISSUER, name);
+        setNames(info, name);
         info.set(X509CertInfo.KEY, new CertificateX509Key(pair.getPublic()));
         info.set(X509CertInfo.VALIDITY, new CertificateValidity(
                 new Date(now), new Date(now + 20L * 365 * 24 * 60 * 60 * 1000)));
@@ -99,6 +100,20 @@ public class LocalAdbManager extends AbsAdbConnectionManager {
         X509CertImpl cert = new X509CertImpl(info);
         cert.sign(pair.getPrivate(), algorithm);
         return cert;
+    }
+
+    /**
+     * Newer versions of the library want the names wrapped, older ones want them as they are,
+     * and each throws "class type invalid" for the other way.
+     */
+    private static void setNames(X509CertInfo info, X500Name name) throws Exception {
+        try {
+            info.set(X509CertInfo.SUBJECT, new CertificateSubjectName(name));
+            info.set(X509CertInfo.ISSUER, new CertificateIssuerName(name));
+        } catch (Exception wrapped) {
+            info.set(X509CertInfo.SUBJECT, name);
+            info.set(X509CertInfo.ISSUER, name);
+        }
     }
 
     @NonNull
