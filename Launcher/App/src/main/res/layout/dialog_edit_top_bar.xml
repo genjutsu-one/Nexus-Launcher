@@ -87,12 +87,12 @@
                     android:layout_height="40dp"
                     android:background="@drawable/bkg_blur_view">
 
-                    <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
+                    <com.threethan.launcher.activity.view.status.VpnStatusIndicator
+                        android:id="@+id/vpnPreviewBadge"
+                        android:layout_width="27dp"
+                        android:layout_height="15dp"
                         android:layout_gravity="center"
-                        android:contentDescription="@string/vpn_active"
-                        android:src="@drawable/ic_status_vpn" />
+                        android:contentDescription="@string/vpn_active" />
                 </FrameLayout>
 
                 <com.threethan.launchercore.view.LcSwitch

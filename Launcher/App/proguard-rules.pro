@@ -9,5 +9,9 @@
 -dontwarn io.reactivex.**
 -keep class androidx.datastore.rxjava3.RxDataStore { *; }
 
-# Shizuku user service is created by name in another process
--keep class com.threethan.launcher.helper.ShizukuShellService { *; }
+# Own adb client
+-keep class io.github.muntashirakon.adb.** { *; }
+-keep class android.sun.security.x509.** { *; }
+-dontwarn com.android.org.conscrypt.SSLParametersImpl
+-dontwarn io.github.muntashirakon.adb.AdbProtocol$AuthType
+-dontwarn org.apache.harmony.xnet.provider.jsse.SSLParametersImpl

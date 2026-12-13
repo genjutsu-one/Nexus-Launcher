@@ -18,6 +18,7 @@ import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.threethan.launcher.BuildConfig;
 import com.threethan.launcher.R;
@@ -30,18 +31,27 @@ import com.threethan.launcher.activity.support.SortHandler;
 import com.threethan.launcher.activity.view.FocusDirectionAwareContainer;
 import com.threethan.launcher.activity.view.LauncherAppImageView;
 import com.threethan.launcher.activity.view.LauncherAppListContainer;
+import com.threethan.launcher.activity.view.widget.LauncherWidgetView;
+import com.threethan.launcher.activity.view.widget.WidgetGapView;
+import com.threethan.launcher.activity.view.widget.WidgetSlotView;
+import com.threethan.launcher.activity.view.widget.WidgetViewFactory;
 import com.threethan.launcher.data.Settings;
+import com.threethan.launcher.data.WidgetConfig;
+import com.threethan.launcher.helper.WidgetStore;
 import com.threethan.launcher.helper.AppBackgroundHelper;
 import com.threethan.launcher.helper.LaunchExt;
 import com.threethan.launcher.helper.PlatformExt;
 import com.threethan.launcher.helper.PlaytimeHelper;
+import com.threethan.launchercore.util.App;
 import com.threethan.launchercore.adapter.AppsAdapter;
 import com.threethan.launchercore.metadata.IconLoader;
 import com.threethan.launchercore.lib.StringLib;
 import com.threethan.launchercore.util.Platform;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -75,6 +85,240 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
         for (View iv : imageViews) {
             iv.setBackground(backgroundSupplier.get());
         }
+    }
+
+    // Widgets sit in the grid as items of their own, in front of the apps.
+    // A widget is taller than a row, so the cells below it are held by invisible "gap" items,
+    // which lets the apps flow around the widget instead of leaving a hole.
+    /** Package name prefix of the placeholder entries that stand for widgets */
+    private static final String WIDGET_PREFIX = "nexus.widget:";
+    /** Package name prefix of the placeholder entries that stand for empty cells */
+    private static final String GAP_PREFIX = "nexus.widget.gap:";
+    /** View type of widget items. 1 and 2 are the square and banner apps. */
+    public static final int VIEW_TYPE_WIDGET = 3;
+    public static final int VIEW_TYPE_GAP = 4;
+    private final Map<String, WidgetConfig> widgetsByKey = new HashMap<>();
+    private final Map<String, Gap> gapsByKey = new HashMap<>();
+    private final Map<String, LauncherWidgetView> activeWidgets = new HashMap<>();
+    /** Columns of the vertical grid, which the widgets are arranged for. 0 until known. */
+    private int gridSpanCount = 0;
+
+    private static class Gap {
+        final int span;
+        @Nullable final String ownerId;
+        Gap(int span, @Nullable String ownerId) {
+            this.span = span;
+            this.ownerId = ownerId;
+        }
+    }
+
+    public static boolean isWidgetKey(@Nullable String packageName) {
+        return packageName != null && packageName.startsWith(WIDGET_PREFIX);
+    }
+    /** Widgets and the gaps around them, which are not apps */
+    public static boolean isInjectedKey(@Nullable String packageName) {
+        return packageName != null && (packageName.startsWith(WIDGET_PREFIX)
+                || packageName.startsWith(GAP_PREFIX));
+    }
+
+    /** Tells the adapter how many columns the grid has, which decides how widgets are arranged */
+    public void setGridSpanCount(int spanCount) {
+        if (spanCount == gridSpanCount) return;
+        gridSpanCount = spanCount;
+        refresh();
+    }
+
+    @Override
+    public void onAttachedToRecyclerView(@NonNull RecyclerView recyclerView) {
+        super.onAttachedToRecyclerView(recyclerView);
+        recyclerView.post(() -> {
+            if (recyclerView.getLayoutManager() instanceof GenericGridLayoutManager manager
+                    && !LauncherActivity.layoutHorizontal) setGridSpanCount(manager.getSpanCount());
+        });
+    }
+
+    /** Widgets are only shown on the plain app list of the vertical layout */
+    private boolean shouldShowWidgets() {
+        return launcherActivity != null && !LauncherActivity.layoutHorizontal && gridSpanCount >= 2
+                && prevFilterText.isEmpty() && !launcherActivity.isEditing()
+                && WidgetStore.isEnabled(launcherActivity.getDataStoreEditor());
+    }
+
+    private static ApplicationInfo placeholder(String key) {
+        final ApplicationInfo entry = new ApplicationInfo();
+        entry.packageName = key;
+        return entry;
+    }
+
+    private ApplicationInfo newGap(int span, @Nullable String ownerId, int index) {
+        final ApplicationInfo entry = placeholder(GAP_PREFIX + index);
+        gapsByKey.put(entry.packageName, new Gap(span, ownerId));
+        return entry;
+    }
+
+    private int widthOf(ApplicationInfo item, int spanCount) {
+        final WidgetConfig widget = widgetsByKey.get(item.packageName);
+        if (widget != null) return Math.min(widget.cols, spanCount);
+        return Math.min(App.isBanner(item) ? 2 : 1, spanCount);
+    }
+
+    private static boolean hasReserved(List<String[]> owners, int row, int fromCol) {
+        for (int r = row; r < owners.size(); r++) {
+            final String[] own = owners.get(r);
+            for (int c = r == row ? fromCol : 0; c < own.length; c++) if (own[c] != null) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Puts the widgets in front of the apps, and fills in the gaps. The result is in the order in
+     * which the grid lays out its items, row by row. The apps move up beside the widgets.
+     */
+    private List<ApplicationInfo> packWidgets(List<ApplicationInfo> apps) {
+        final int n = gridSpanCount;
+        widgetsByKey.clear();
+        gapsByKey.clear();
+
+        final Deque<ApplicationInfo> queue = new ArrayDeque<>();
+        for (WidgetConfig widget : WidgetStore.load(launcherActivity.getDataStoreEditor())) {
+            final ApplicationInfo entry = placeholder(WIDGET_PREFIX + widget.id);
+            widgetsByKey.put(entry.packageName, widget);
+            queue.add(entry);
+        }
+        for (ApplicationInfo ai : apps) if (!isInjectedKey(ai.packageName)) queue.add(ai);
+
+        final List<ApplicationInfo> out = new ArrayList<>(apps.size() + 16);
+        final List<String[]> owners = new ArrayList<>(); // Which widget holds each cell below it
+        int gaps = 0;
+        int row = 0;
+        while (true) {
+            while (owners.size() <= row) owners.add(new String[n]);
+            final String[] own = owners.get(row);
+            int col = 0;
+            while (col < n) {
+                if (own[col] != null) {
+                    // Cells which the widget above reaches into
+                    int run = 1;
+                    while (col + run < n && own[col].equals(own[col + run])) run++;
+                    out.add(newGap(run, own[col], gaps++));
+                    col += run;
+                    continue;
+                }
+                int free = 0;
+                while (col + free < n && own[col + free] == null) free++;
+
+                final ApplicationInfo next = queue.peek();
+                if (next == null) {
+                    if (!hasReserved(owners, row, col)) return out;
+                    out.add(newGap(free, null, gaps++));
+                    col += free;
+                } else if (widthOf(next, n) <= free) {
+                    queue.poll();
+                    out.add(next);
+                    final int width = widthOf(next, n);
+                    final WidgetConfig widget = widgetsByKey.get(next.packageName);
+                    if (widget != null) {
+                        for (int r = 1; r < widget.rows; r++) {
+                            while (owners.size() <= row + r) owners.add(new String[n]);
+                            for (int c = col; c < col + width; c++) owners.get(row + r)[c] = widget.id;
+                        }
+                    }
+                    col += width;
+                } else {
+                    // Doesn't fit here: leave the rest of the cells before it empty
+                    out.add(newGap(free, null, gaps++));
+                    col += free;
+                }
+            }
+            row++;
+            if (queue.isEmpty() && !hasReserved(owners, row, 0)) return out;
+        }
+    }
+
+    /** Number of grid spans an item takes up, given the current span count */
+    public int getSpanSize(int position, int spanCount) {
+        final ApplicationInfo item = getItem(position);
+        if (item != null && isInjectedKey(item.packageName)) {
+            final WidgetConfig widget = widgetsByKey.get(item.packageName);
+            if (widget != null) return Math.max(1, Math.min(spanCount, widget.cols));
+            final Gap gap = gapsByKey.get(item.packageName);
+            return gap == null ? 1 : Math.max(1, Math.min(spanCount, gap.span));
+        }
+        return getItemViewType(position);
+    }
+
+    /** Rebuilds the widgets in the list after they were added, removed or changed */
+    public void refreshWidgets() {
+        refresh();
+    }
+
+    /** Reloads the data shown by the widgets that are on screen */
+    public void refreshWidgetData(@Nullable ViewGroup recycler) {
+        if (recycler == null) return;
+        for (int i = 0; i < recycler.getChildCount(); i++) {
+            if (recycler.getChildAt(i) instanceof ViewGroup group && group.getChildCount() > 0
+                    && group.getChildAt(0) instanceof LauncherWidgetView widget)
+                widget.refreshData();
+        }
+    }
+
+    @Override
+    public int getItemViewType(int position) {
+        final ApplicationInfo item = getItem(position);
+        if (item != null && isWidgetKey(item.packageName)) return VIEW_TYPE_WIDGET;
+        if (item != null && isInjectedKey(item.packageName)) return VIEW_TYPE_GAP;
+        return super.getItemViewType(position);
+    }
+
+    @NonNull
+    @Override
+    public AppViewHolderExt onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        if (viewType != VIEW_TYPE_WIDGET && viewType != VIEW_TYPE_GAP)
+            return super.onCreateViewHolder(parent, viewType);
+
+        final FrameLayout cell = viewType == VIEW_TYPE_WIDGET
+                ? new WidgetSlotView(parent.getContext()) : new WidgetGapView(parent.getContext());
+        final AppViewHolderExt holder = new AppViewHolderExt(cell);
+        holder.container = cell;
+        holder.createdType = viewType;
+        holder.view = cell;
+        return holder;
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull AppViewHolderExt holder, int position) {
+        final ApplicationInfo app = getItem(position);
+        if (!isInjectedKey(app.packageName)) {
+            super.onBindViewHolder(holder, position);
+            return;
+        }
+        holder.app = app;
+        if (holder.itemView instanceof WidgetSlotView slot) {
+            final WidgetConfig config = widgetsByKey.get(app.packageName);
+            if (config == null) return;
+            final LauncherWidgetView widget = WidgetViewFactory.create(slot.getContext(), config);
+            slot.bind(widget);
+            activeWidgets.put(config.id, widget);
+        } else if (holder.itemView instanceof WidgetGapView gap) {
+            final Gap info = gapsByKey.get(app.packageName);
+            if (info == null) return;
+            final String ownerId = info.ownerId;
+            gap.setup(info.span, ownerId == null ? null : () -> activeWidgets.get(ownerId));
+        }
+    }
+
+    @Override
+    public synchronized void submitList(@Nullable List<ApplicationInfo> list) {
+        if (list != null && launcherActivity != null) {
+            if (shouldShowWidgets()) {
+                list = packWidgets(list);
+            } else {
+                final List<ApplicationInfo> apps = new ArrayList<>(list.size());
+                for (ApplicationInfo ai : list) if (!isInjectedKey(ai.packageName)) apps.add(ai);
+                list = apps;
+            }
+        }
+        submitListInternal(list);
     }
 
     private boolean getEditMode() {
@@ -183,6 +427,7 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
                 Settings.KEY_SEARCH_HIDDEN, Settings.DEFAULT_SEARCH_HIDDEN);
 
         Consumer<List<ApplicationInfo>> onSearchableListReady = newItems -> {
+            newItems.removeIf(ai -> isInjectedKey(ai.packageName));
             newItems.removeIf(new SortableFilterPredicate(text).negate());
 
 
@@ -246,8 +491,7 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
         launcherActivity = val;
     }
 
-    @Override
-    public synchronized void submitList(@Nullable List<ApplicationInfo> list) {
+    private void submitListInternal(@Nullable List<ApplicationInfo> list) {
         if (container != null) {
             container.setAllowLayout(false);
         }

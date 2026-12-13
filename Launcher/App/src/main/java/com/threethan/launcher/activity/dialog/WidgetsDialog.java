@@ -114,7 +114,7 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
             typeChips[i].setOnClickListener(v -> {
                 if (editing == null || !editingIsNew) return;
                 editing.type = type;
-                if (type == WidgetConfig.TYPE_CONTROLLERS) ShizukuDialog.showIfNeeded(a);
+                if (type == WidgetConfig.TYPE_CONTROLLERS) AdbSetupDialog.showIfNeeded(a);
                 refreshEditor();
             });
             typeRow.addView(typeChips[i]);
