@@ -55,6 +55,8 @@ public class WidgetConfig {
     public int cols;
     public int rows;
     public int theme;
+    /** How many apps come before this widget in the grid. 0 puts it at the very top. */
+    public int anchor = 0;
 
     public WidgetConfig(@NonNull String id, int type, int cols, int rows, int theme) {
         this.id = id;
@@ -89,6 +91,7 @@ public class WidgetConfig {
         o.put("cols", cols);
         o.put("rows", rows);
         o.put("theme", theme);
+        o.put("anchor", anchor);
         return o;
     }
 
@@ -107,6 +110,8 @@ public class WidgetConfig {
         if (!validSize) { cols = 2; rows = 2; }
 
         int theme = Math.max(0, Math.min(THEME_COLORS.length - 1, o.optInt("theme", 0)));
-        return new WidgetConfig(id, type, cols, rows, theme);
+        WidgetConfig config = new WidgetConfig(id, type, cols, rows, theme);
+        config.anchor = Math.max(0, o.optInt("anchor", 0));
+        return config;
     }
 }

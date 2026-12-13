@@ -3,10 +3,12 @@ package com.threethan.launcher.activity.adapter;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
+import android.content.ClipData;
 import android.content.pm.ApplicationInfo;
 import android.graphics.drawable.Drawable;
 import android.util.Log;
 import android.view.MotionEvent;
+import android.view.DragEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.BaseInterpolator;
@@ -131,10 +133,89 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
     @Override
     public void onAttachedToRecyclerView(@NonNull RecyclerView recyclerView) {
         super.onAttachedToRecyclerView(recyclerView);
+        recyclerView.setOnDragListener((v, event) -> handleWidgetDrag(recyclerView, event));
         recyclerView.post(() -> {
             if (recyclerView.getLayoutManager() instanceof GenericGridLayoutManager manager
                     && !LauncherActivity.layoutHorizontal) setGridSpanCount(manager.getSpanCount());
         });
+    }
+
+    // Moving a widget: hold it, and drop it between the apps
+    private static final Object WIDGET_DRAG = new Object();
+    private static final int DRAG_SCROLL_EDGE_DP = 90;
+    private static final int DRAG_SCROLL_STEP_DP = 14;
+    @Nullable private String draggingWidgetId = null;
+
+    private boolean startWidgetDrag(@NonNull View view, @NonNull String widgetId) {
+        draggingWidgetId = widgetId;
+        final ClipData data = ClipData.newPlainText("widget", widgetId);
+        final boolean started = view.startDragAndDrop(data, new View.DragShadowBuilder(view), WIDGET_DRAG, 0);
+        if (started) view.setAlpha(0.35f);
+        else draggingWidgetId = null;
+        return started;
+    }
+
+    private boolean handleWidgetDrag(@NonNull RecyclerView recycler, @NonNull DragEvent event) {
+        if (event.getLocalState() != WIDGET_DRAG) return false;
+        final float density = recycler.getResources().getDisplayMetrics().density;
+        switch (event.getAction()) {
+            case DragEvent.ACTION_DRAG_STARTED:
+                return true;
+            case DragEvent.ACTION_DRAG_LOCATION: {
+                // Scroll when the widget is held near the top or bottom edge
+                final float edge = DRAG_SCROLL_EDGE_DP * density;
+                final int step = Math.round(DRAG_SCROLL_STEP_DP * density);
+                if (event.getY() < edge) recycler.scrollBy(0, -step);
+                else if (event.getY() > recycler.getHeight() - edge) recycler.scrollBy(0, step);
+                return true;
+            }
+            case DragEvent.ACTION_DROP: {
+                final int anchor = anchorAt(recycler, event.getX(), event.getY());
+                if (anchor >= 0 && draggingWidgetId != null) moveWidget(draggingWidgetId, anchor);
+                return true;
+            }
+            case DragEvent.ACTION_DRAG_ENDED: {
+                final LauncherWidgetView widget = draggingWidgetId == null
+                        ? null : activeWidgets.get(draggingWidgetId);
+                if (widget != null) widget.setAlpha(1f);
+                draggingWidgetId = null;
+                return true;
+            }
+            default:
+                return true;
+        }
+    }
+
+    /** How many apps lie before the point, which is where a dropped widget is put. -1 if unknown. */
+    private int anchorAt(@NonNull RecyclerView recycler, float x, float y) {
+        final View child = recycler.findChildViewUnder(x, y);
+        int position = child == null ? RecyclerView.NO_POSITION : recycler.getChildAdapterPosition(child);
+        if (position == RecyclerView.NO_POSITION) {
+            // Past the last item: put it at the end
+            if (child != null || getItemCount() == 0) return -1;
+            position = getItemCount();
+        }
+        int apps = 0;
+        for (int i = 0; i < Math.min(position, getItemCount()); i++) {
+            final ApplicationInfo item = getItem(i);
+            if (item != null && !isInjectedKey(item.packageName)) apps++;
+        }
+        return apps;
+    }
+
+    private void moveWidget(@NonNull String widgetId, int anchor) {
+        final List<WidgetConfig> widgets = new ArrayList<>(
+                WidgetStore.load(launcherActivity.getDataStoreEditor()));
+        boolean changed = false;
+        for (WidgetConfig widget : widgets) {
+            if (widget.id.equals(widgetId) && widget.anchor != anchor) {
+                widget.anchor = anchor;
+                changed = true;
+            }
+        }
+        if (!changed) return;
+        WidgetStore.save(launcherActivity.getDataStoreEditor(), widgets);
+        refresh();
     }
 
     /** Widgets are only shown on the plain app list of the vertical layout */
@@ -147,6 +228,12 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
     private static ApplicationInfo placeholder(String key) {
         final ApplicationInfo entry = new ApplicationInfo();
         entry.packageName = key;
+        return entry;
+    }
+
+    private ApplicationInfo widgetEntry(WidgetConfig widget) {
+        final ApplicationInfo entry = placeholder(WIDGET_PREFIX + widget.id);
+        widgetsByKey.put(entry.packageName, widget);
         return entry;
     }
 
@@ -179,13 +266,21 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
         widgetsByKey.clear();
         gapsByKey.clear();
 
+        // Widgets go in front of the app they were dropped before
+        final List<WidgetConfig> widgets = new ArrayList<>(
+                WidgetStore.load(launcherActivity.getDataStoreEditor()));
+        widgets.sort((a, b) -> Integer.compare(a.anchor, b.anchor)); // Stable, keeps the saved order
         final Deque<ApplicationInfo> queue = new ArrayDeque<>();
-        for (WidgetConfig widget : WidgetStore.load(launcherActivity.getDataStoreEditor())) {
-            final ApplicationInfo entry = placeholder(WIDGET_PREFIX + widget.id);
-            widgetsByKey.put(entry.packageName, widget);
-            queue.add(entry);
+        int nextWidget = 0;
+        int appIndex = 0;
+        for (ApplicationInfo ai : apps) {
+            if (isInjectedKey(ai.packageName)) continue;
+            while (nextWidget < widgets.size() && widgets.get(nextWidget).anchor <= appIndex)
+                queue.add(widgetEntry(widgets.get(nextWidget++)));
+            queue.add(ai);
+            appIndex++;
         }
-        for (ApplicationInfo ai : apps) if (!isInjectedKey(ai.packageName)) queue.add(ai);
+        while (nextWidget < widgets.size()) queue.add(widgetEntry(widgets.get(nextWidget++)));
 
         final List<ApplicationInfo> out = new ArrayList<>(apps.size() + 16);
         final List<String[]> owners = new ArrayList<>(); // Which widget holds each cell below it
@@ -298,6 +393,7 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
             if (config == null) return;
             final LauncherWidgetView widget = WidgetViewFactory.create(slot.getContext(), config);
             slot.bind(widget);
+            widget.setOnLongClickListener(v -> startWidgetDrag(v, config.id));
             activeWidgets.put(config.id, widget);
         } else if (holder.itemView instanceof WidgetGapView gap) {
             final Gap info = gapsByKey.get(app.packageName);
