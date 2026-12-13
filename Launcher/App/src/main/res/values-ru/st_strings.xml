@@ -65,17 +65,13 @@
     <string name="widget_ctrl_disconnected">Не подключён</string>
     <string name="widget_ctrl_need_permission">Нажмите для доступа</string>
     <string name="widget_photo_add">Добавить фото</string>
-    <string name="adb_title">Настройка заряда контроллеров</string>
-    <string name="adb_text">Разовая настройка, занимает минуту.\n1. Нажми кнопку ниже и включи «Отладка по Wi-Fi».\n2. В этом окне нажми «Подключить устройство с помощью кода». Окно с кодом не закрывай.\n3. Вернись сюда: лаунчер сам найдёт шлем и попросит код.</string>
-    <string name="adb_open_settings">Открыть настройки Android</string>
-    <string name="adb_status_searching">Жду окно сопряжения…</string>
-    <string name="adb_status_found">Устройство найдено (%1$s). Введи код из окна сопряжения.</string>
-    <string name="adb_code_hint">Код сопряжения</string>
-    <string name="adb_connect">Подключить</string>
-    <string name="adb_status_working">Подключаюсь…</string>
-    <string name="adb_status_done">Готово, контроллеры появятся</string>
-    <string name="adb_status_pair_failed">Не удалось сопрячь. Проверь код или открой окно сопряжения заново.</string>
-    <string name="adb_status_connect_failed">Сопряжено, но подключиться не вышло. Проверь, что отладка по Wi-Fi включена.</string>
-    <string name="adb_status_grant_failed">Подключено, но система не дала разрешение.</string>
-    <string name="adb_close">Закрыть</string>
+    <string name="shizuku_title_missing">Нужен Shizuku</string>
+    <string name="shizuku_text_missing">Quest не даёт приложениям самим читать заряд контроллеров. Виджет контроллеров получает его через Shizuku, это бесплатное вспомогательное приложение. Установи его и добавь виджет ещё раз.</string>
+    <string name="shizuku_download">Скачать Shizuku</string>
+    <string name="shizuku_title_ready">Почти готово</string>
+    <string name="shizuku_text_ready">1. Открой Shizuku и запусти его через беспроводную отладку (после каждой перезагрузки шлема его надо запускать заново).\n2. Добавь виджет.\n3. Нажми на виджет на главном экране и разреши доступ. Дальше заряд будет показываться сам.</string>
+    <string name="shizuku_open">Открыть Shizuku</string>
+    <string name="shizuku_close">Понятно</string>
+    <string name="widget_ctrl_start_shizuku">Запусти Shizuku и нажми</string>
+    <string name="widget_ctrl_install_shizuku">Нажми для настройки</string>
 </resources>

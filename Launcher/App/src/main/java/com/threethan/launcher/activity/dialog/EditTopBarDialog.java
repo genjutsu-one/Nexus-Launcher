@@ -35,11 +35,8 @@ public class EditTopBarDialog extends LcDialog<LauncherActivity> {
         d.findViewById(R.id.dismissButton).setOnClickListener(v -> d.dismiss());
 
         bindToggle(d.findViewById(R.id.tbeStatus), Settings.KEY_SHOW_STATUS, Settings.DEFAULT_SHOW_STATUS);
-        VpnStatusIndicator vpnBadge = d.findViewById(R.id.vpnPreviewBadge);
-        if (vpnBadge != null) vpnBadge.setPreview(true);
         // The preview in this dialog follows the toggle too
         VpnStatusIndicator vpnPreview = d.findViewById(R.id.vpnIndicator);
-        if (vpnPreview != null) vpnPreview.setPreview(true);
         bindToggle(d.findViewById(R.id.tbeVpn), Settings.KEY_SHOW_VPN, Settings.DEFAULT_SHOW_VPN,
                 false, vpnPreview == null ? null : vpnPreview::setAllowed);
 

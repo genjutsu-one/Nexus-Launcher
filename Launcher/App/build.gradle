@@ -16,8 +16,8 @@ android {
         compileSdk = 36
         minSdkVersion 24
         targetSdkVersion 37
-        versionCode 1401
-        versionName "1.4.1"
+        versionCode 1400
+        versionName "1.4.0"
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -65,10 +65,9 @@ dependencies {
     implementation 'androidx.activity:activity:1.13.0'
     implementation "androidx.fragment:fragment:1.8.9"
 
-    // Own adb client, used once to grant the DUMP permission (controller battery)
-    implementation 'com.github.MuntashirAkon:libadb-android:1.0.1'
-    implementation 'com.github.MuntashirAkon:sun-security-android:1.1'
-    implementation 'org.conscrypt:conscrypt-android:2.5.2'
+    // Shizuku: lends the launcher adb privileges to read the controller battery
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
 
     // Crashlytics for metastore flavor
     metastoreImplementation platform("com.google.firebase:firebase-bom:34.16.0")

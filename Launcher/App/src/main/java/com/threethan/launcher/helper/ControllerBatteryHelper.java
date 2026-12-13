@@ -45,6 +45,9 @@ public abstract class ControllerBatteryHelper {
     public static State[] read(Context context) {
         State[] states = {new State(), new State()};
         try {
+            ShizukuHelper.setupOnce(context);
+        } catch (Throwable ignored) {}
+        try {
             readRemoteService(states);
         } catch (Exception ignored) {}
         try {
@@ -82,6 +85,11 @@ public abstract class ControllerBatteryHelper {
             dump = dumpService("OVRRemoteService");
         } catch (ReflectiveOperationException e) {
             dump = dumpViaShell("OVRRemoteService"); // Hidden api blocked: ask the dumpsys tool instead
+        }
+        if (dump == null && ShizukuHelper.isConnected()) {
+            // No DUMP permission, but Shizuku is there: let it read the dump instead
+            dump = ShizukuHelper.exec("dumpsys OVRRemoteService");
+            if (dump != null && !dump.isEmpty()) dumpDenied = false;
         }
         if (dump == null) return;
 
