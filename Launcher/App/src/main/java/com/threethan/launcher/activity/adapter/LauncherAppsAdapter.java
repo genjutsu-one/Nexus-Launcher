@@ -30,7 +30,11 @@ import com.threethan.launcher.activity.support.SortHandler;
 import com.threethan.launcher.activity.view.FocusDirectionAwareContainer;
 import com.threethan.launcher.activity.view.LauncherAppImageView;
 import com.threethan.launcher.activity.view.LauncherAppListContainer;
+import com.threethan.launcher.activity.view.widget.LauncherWidgetView;
+import com.threethan.launcher.activity.view.widget.WidgetViewFactory;
 import com.threethan.launcher.data.Settings;
+import com.threethan.launcher.data.WidgetConfig;
+import com.threethan.launcher.helper.WidgetStore;
 import com.threethan.launcher.helper.AppBackgroundHelper;
 import com.threethan.launcher.helper.LaunchExt;
 import com.threethan.launcher.helper.PlatformExt;
@@ -75,6 +79,117 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
         for (View iv : imageViews) {
             iv.setBackground(backgroundSupplier.get());
         }
+    }
+
+    // Widgets sit in the grid as items of their own, in front of the apps
+    /** Package name prefix of the placeholder entries that stand for widgets */
+    private static final String WIDGET_PREFIX = "nexus.widget:";
+    /** View type of widget items. 1 and 2 are the square and banner apps. */
+    public static final int VIEW_TYPE_WIDGET = 3;
+    private final Map<String, WidgetConfig> widgetsByKey = new HashMap<>();
+
+    public static boolean isWidgetKey(@Nullable String packageName) {
+        return packageName != null && packageName.startsWith(WIDGET_PREFIX);
+    }
+
+    /** Widgets are only shown on the plain app list of the vertical layout */
+    private boolean shouldShowWidgets() {
+        return launcherActivity != null && !LauncherActivity.layoutHorizontal
+                && prevFilterText.isEmpty() && !launcherActivity.isEditing()
+                && WidgetStore.isEnabled(launcherActivity.getDataStoreEditor());
+    }
+
+    /** Placeholder entries for every widget, in the order they were added */
+    private List<ApplicationInfo> buildWidgetEntries() {
+        widgetsByKey.clear();
+        final List<ApplicationInfo> entries = new ArrayList<>();
+        for (WidgetConfig widget : WidgetStore.load(launcherActivity.getDataStoreEditor())) {
+            final ApplicationInfo entry = new ApplicationInfo();
+            entry.packageName = WIDGET_PREFIX + widget.id;
+            widgetsByKey.put(entry.packageName, widget);
+            entries.add(entry);
+        }
+        return entries;
+    }
+
+    /** Number of grid spans an item takes up, given the current span count */
+    public int getSpanSize(int position, int spanCount) {
+        final ApplicationInfo item = getItem(position);
+        if (item != null && isWidgetKey(item.packageName)) {
+            final WidgetConfig widget = widgetsByKey.get(item.packageName);
+            // One cell is the width of one app icon, which is two spans
+            return widget == null ? 2 : Math.min(spanCount, widget.cols * 2);
+        }
+        return getItemViewType(position);
+    }
+
+    /** Rebuilds the widgets in the list after they were added, removed or changed */
+    public void refreshWidgets() {
+        refresh();
+    }
+
+    /** Reloads the data shown by the widgets that are on screen */
+    public void refreshWidgetData(@Nullable ViewGroup recycler) {
+        if (recycler == null) return;
+        for (int i = 0; i < recycler.getChildCount(); i++) {
+            if (recycler.getChildAt(i) instanceof ViewGroup group && group.getChildCount() > 0
+                    && group.getChildAt(0) instanceof LauncherWidgetView widget)
+                widget.refreshData();
+        }
+    }
+
+    @Override
+    public int getItemViewType(int position) {
+        final ApplicationInfo item = getItem(position);
+        if (item != null && isWidgetKey(item.packageName)) return VIEW_TYPE_WIDGET;
+        return super.getItemViewType(position);
+    }
+
+    @NonNull
+    @Override
+    public AppViewHolderExt onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        if (viewType != VIEW_TYPE_WIDGET) return super.onCreateViewHolder(parent, viewType);
+
+        final float d = parent.getContext().getResources().getDisplayMetrics().density;
+        final FrameLayout frame = new FrameLayout(parent.getContext());
+        // Same insets as the app icons have, so that widgets line up with them
+        frame.setPadding(Math.round(20 * d), Math.round(20 * d), Math.round(20 * d), Math.round(33 * d));
+        frame.setClipChildren(false);
+        frame.setClipToPadding(false);
+        final AppViewHolderExt holder = new AppViewHolderExt(frame);
+        holder.container = frame;
+        holder.createdType = viewType;
+        holder.view = frame;
+        return holder;
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull AppViewHolderExt holder, int position) {
+        final ApplicationInfo app = getItem(position);
+        if (!isWidgetKey(app.packageName)) {
+            super.onBindViewHolder(holder, position);
+            return;
+        }
+        holder.app = app;
+        final FrameLayout frame = (FrameLayout) holder.itemView;
+        frame.removeAllViews();
+        final WidgetConfig config = widgetsByKey.get(app.packageName);
+        if (config == null) return;
+        final LauncherWidgetView widget = WidgetViewFactory.create(frame.getContext(), config);
+        widget.setInAppGrid(true);
+        frame.addView(widget, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    @Override
+    public synchronized void submitList(@Nullable List<ApplicationInfo> list) {
+        if (list != null && launcherActivity != null) {
+            final List<ApplicationInfo> withWidgets = new ArrayList<>(list.size() + 8);
+            if (shouldShowWidgets()) withWidgets.addAll(buildWidgetEntries());
+            for (ApplicationInfo ai : list) if (!isWidgetKey(ai.packageName)) withWidgets.add(ai);
+            list = withWidgets;
+        }
+        submitListInternal(list);
     }
 
     private boolean getEditMode() {
@@ -183,6 +298,7 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
                 Settings.KEY_SEARCH_HIDDEN, Settings.DEFAULT_SEARCH_HIDDEN);
 
         Consumer<List<ApplicationInfo>> onSearchableListReady = newItems -> {
+            newItems.removeIf(ai -> isWidgetKey(ai.packageName));
             newItems.removeIf(new SortableFilterPredicate(text).negate());
 
 
@@ -246,8 +362,7 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
         launcherActivity = val;
     }
 
-    @Override
-    public synchronized void submitList(@Nullable List<ApplicationInfo> list) {
+    private void submitListInternal(@Nullable List<ApplicationInfo> list) {
         if (container != null) {
             container.setAllowLayout(false);
         }
