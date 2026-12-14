@@ -19,15 +19,26 @@ import com.threethan.launchercore.Core;
  * Levels are polled, since controllers don't send battery events.
  */
 public class ControllersWidgetView extends LauncherWidgetView {
-    private static final long POLL_INTERVAL_MS = 30_000;
+    private static final long POLL_INTERVAL_MS = 10_000;
     private static final int WHITE = 0xFFFFFFFF;
     private static final int SOFT = 0xB8FFFFFF;
     private static final int CHARGING_COLOR = 0xFF7CF5B1;
-    private static final int LOW_COLOR = 0xFFFF8686;
+    private static final int LEVEL_GREEN = 0xFF6EE7A0;
+    private static final int LEVEL_YELLOW = 0xFFFFE066;
+    private static final int LEVEL_ORANGE = 0xFFFFA24D;
+    private static final int LEVEL_RED = 0xFFFF6B6B;
+
+    /** Ring colour by charge: green when full, through yellow and orange to red when nearly empty */
+    private static int levelColor(int percent) {
+        if (percent >= 60) return LEVEL_GREEN;
+        if (percent >= 40) return LEVEL_YELLOW;
+        if (percent >= 20) return LEVEL_ORANGE;
+        return LEVEL_RED;
+    }
 
     private ControllerBatteryHelper.State[] states = {
             new ControllerBatteryHelper.State(), new ControllerBatteryHelper.State()};
-    private boolean loading = false;
+    private volatile boolean loading = false;
     private Runnable stopListening;
 
     private final Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -86,10 +97,18 @@ public class ControllersWidgetView extends LauncherWidgetView {
         loading = true;
         Context context = getContext().getApplicationContext();
         Core.EXECUTOR.execute(() -> {
-            ControllerBatteryHelper.State[] result = ControllerBatteryHelper.read(context);
-            post(() -> {
+            ControllerBatteryHelper.State[] result = null;
+            try {
+                result = ControllerBatteryHelper.read(context);
+            } catch (Throwable ignored) {
+                // Keep what is shown, the next poll tries again
+            } finally {
                 loading = false;
-                states = result;
+            }
+            final ControllerBatteryHelper.State[] fresh = result;
+            if (fresh == null) return;
+            post(() -> {
+                states = fresh;
                 invalidate();
             });
         });
@@ -101,8 +120,9 @@ public class ControllersWidgetView extends LauncherWidgetView {
      */
     @Override
     protected void onTap() {
-        if (!ControllerBatteryHelper.isPermissionMissing()
-                && (states[0].connected || states[1].connected)) {
+        // The setup is only for when the permission isn't granted. Controllers being switched off
+        // is normal, a tap just refreshes then.
+        if (com.threethan.launcher.helper.AdbSetupHelper.isGranted(getContext())) {
             refreshData();
             return;
         }
@@ -186,13 +206,13 @@ public class ControllersWidgetView extends LauncherWidgetView {
         ringRect.set(cx - radius, cy - radius, cx + radius, cy + radius);
         ringPaint.setStrokeWidth(stroke);
 
-        boolean known = state.connected && state.percent >= 0;
+        boolean known = state.percent >= 0;
         ringPaint.setColor(state.connected ? 0x38FFFFFF : 0x1EFFFFFF);
         canvas.drawArc(ringRect, 0, 360, false, ringPaint);
 
-        int color = state.charging ? CHARGING_COLOR : (known && state.percent <= 20 ? LOW_COLOR : WHITE);
+        int color = known ? levelColor(state.percent) : WHITE;
         if (known) {
-            ringPaint.setColor(color);
+            ringPaint.setColor(state.connected ? color : 0x66FFFFFF);
             canvas.drawArc(ringRect, -90, 360f * state.percent / 100f, false, ringPaint);
         }
 
