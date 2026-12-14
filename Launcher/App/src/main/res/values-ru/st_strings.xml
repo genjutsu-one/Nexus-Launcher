@@ -78,4 +78,8 @@
     <string name="adb_status_connect_failed">Сопряжено, но подключиться не вышло. Проверь, что отладка по Wi-Fi включена.</string>
     <string name="adb_status_grant_failed">Подключено, но система не дала разрешение.</string>
     <string name="adb_close">Закрыть</string>
+    <string name="widgets_source_section">Источник заряда контроллеров</string>
+    <string name="widgets_source_hint">Показывает, какой источник отдаёт заряд контроллеров</string>
+    <string name="widgets_source_check">Проверить</string>
+    <string name="widgets_source_checking">Проверяю…</string>
 </resources>

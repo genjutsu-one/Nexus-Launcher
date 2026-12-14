@@ -82,6 +82,42 @@
             style="@style/StSection"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:text="@string/widgets_source_section" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/st_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/StCaption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/widgets_source_hint" />
+
+            <TextView
+                android:id="@+id/widgetSourceInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="monospace"
+                android:textSize="12sp"
+                android:textIsSelectable="true" />
+
+            <Button
+                android:id="@+id/widgetSourceCheck"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/widgets_source_check" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/StSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="@string/widgets_section_list" />
 
         <LinearLayout

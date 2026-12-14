@@ -86,6 +86,16 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
             notifyLauncher();
         });
 
+        TextView sourceInfo = dialog.findViewById(R.id.widgetSourceInfo);
+        dialog.findViewById(R.id.widgetSourceCheck).setOnClickListener(v -> {
+            sourceInfo.setText(R.string.widgets_source_checking);
+            final android.content.Context app = a.getApplicationContext();
+            new Thread(() -> {
+                final String text = com.threethan.launcher.helper.ControllerBatteryHelper.diagnose(app);
+                sourceInfo.post(() -> sourceInfo.setText(text));
+            }).start();
+        });
+
         buildChips();
         dialog.findViewById(R.id.widgetAddButton).setOnClickListener(v -> startNew());
         dialog.findViewById(R.id.widgetPhotoButton).setOnClickListener(v -> {

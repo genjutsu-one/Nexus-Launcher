@@ -41,20 +41,59 @@ public abstract class ControllerBatteryHelper {
         public boolean charging = false;
     }
 
-    /** @return State of the left controller at index 0, and of the right one at index 1 */
+    private static final Object LOCK = new Object();
+    private static final long CACHE_MS = 4_000;
+    private static final long KEEP_MS = 3 * 60_000;
+    private static State[] lastGood = null;
+    private static long lastGoodTime = 0;
+    private static State[] lastResult = null;
+    private static long lastResultTime = 0;
+
+    private static State[] copyOf(State[] src) {
+        State[] out = {new State(), new State()};
+        for (int i = 0; i < 2; i++) {
+            out[i].connected = src[i].connected;
+            out[i].percent = src[i].percent;
+            out[i].charging = src[i].charging;
+        }
+        return out;
+    }
+
+    /**
+     * Reads are one at a time, and a fresh result is reused for a few seconds, since several
+     * widgets (and scrolling) ask often. A reading which fails once doesn't wipe out the last
+     * good one: the controllers don't disappear just because one attempt didn't get through.
+     * @return State of the left controller at index 0, and of the right one at index 1
+     */
     @NonNull
     public static State[] read(Context context) {
-        State[] states = {new State(), new State()};
-        try {
-            readRemoteService(context, states);
-        } catch (Exception ignored) {}
-        try {
-            readInputDevices(states);
-        } catch (Exception ignored) {}
-        try {
-            readBluetooth(context, states);
-        } catch (Exception ignored) {}
-        return states;
+        synchronized (LOCK) {
+            final long now = System.currentTimeMillis();
+            if (lastResult != null && now - lastResultTime < CACHE_MS) return copyOf(lastResult);
+
+            State[] states = {new State(), new State()};
+            boolean gotDump = false;
+            try {
+                gotDump = readRemoteService(context, states);
+            } catch (Exception ignored) {}
+            try {
+                readInputDevices(states);
+            } catch (Exception ignored) {}
+            try {
+                readBluetooth(context, states);
+            } catch (Exception ignored) {}
+
+            final boolean any = states[LEFT].connected || states[RIGHT].connected;
+            if (gotDump) {
+                lastGood = copyOf(states);
+                lastGoodTime = now;
+            } else if (!any && lastGood != null && now - lastGoodTime < KEEP_MS) {
+                states = copyOf(lastGood);
+            }
+            lastResult = copyOf(states);
+            lastResultTime = System.currentTimeMillis();
+            return states;
+        }
     }
 
     /** Pattern of a battery line in the OVRRemoteService dump: "Type: Left ... Battery: 40%" */
@@ -88,7 +127,7 @@ public abstract class ControllerBatteryHelper {
      * The service may be hidden from apps (hidden api, selinux), so there are three ways to read it:
      * the binder directly, the dumpsys tool, and as a last resort the local adb connection.
      */
-    private static void readRemoteService(Context context, State[] states) {
+    private static boolean readRemoteService(Context context, State[] states) {
         String dump = null;
         lastIssue = null;
         for (int i = 0; i < 3 && !isDump(dump); i++) {
@@ -104,8 +143,13 @@ public abstract class ControllerBatteryHelper {
             }
         }
         permissionMissing = !isDump(dump) && !AdbSetupHelper.isGranted(context);
-        if (!isDump(dump)) return;
+        if (!isDump(dump)) return false;
 
+        parseDump(dump, states);
+        return true;
+    }
+
+    private static void parseDump(String dump, State[] states) {
         for (String line : dump.split("\\r?\\n")) {
             Matcher battery = BATTERY_LINE.matcher(line);
             if (!battery.find()) continue;
@@ -121,6 +165,58 @@ public abstract class ControllerBatteryHelper {
             state.percent = percent;
             state.charging = CHARGING.matcher(line).find();
         }
+    }
+
+    /**
+     * Tries every source of controller battery on its own and says what each one returned.
+     * For the settings screen, to see which source actually works. Blocks.
+     */
+    @NonNull
+    public static String diagnose(Context context) {
+        final StringBuilder out = new StringBuilder();
+        out.append("DUMP: ").append(AdbSetupHelper.isGranted(context) ? "granted" : "NOT granted").append('\n');
+        final String[] names = {"1. Binder (OVRRemoteService)", "2. dumpsys tool", "3. Local adb"};
+        synchronized (LOCK) {
+            for (int way = 0; way < 3; way++) {
+                String result;
+                try {
+                    String dump = way == 0 ? dumpService("OVRRemoteService")
+                            : way == 1 ? dumpViaShell("OVRRemoteService")
+                            : AdbSetupHelper.shellOutput(context, "dumpsys OVRRemoteService");
+                    if (isDump(dump)) {
+                        State[] states = {new State(), new State()};
+                        parseDump(dump, states);
+                        result = "OK  L " + describe(states[LEFT]) + ", R " + describe(states[RIGHT]);
+                    } else if (dump == null) result = "no access";
+                    else result = "empty (" + dump.length() + " chars)";
+                } catch (Throwable t) {
+                    result = t.getClass().getSimpleName() + ": " + t.getMessage();
+                }
+                out.append(names[way]).append(": ").append(result).append('\n');
+            }
+            State[] input = {new State(), new State()};
+            try {
+                readInputDevices(input);
+                out.append("4. Input devices: ").append(input[LEFT].connected || input[RIGHT].connected
+                        ? "OK  L " + describe(input[LEFT]) + ", R " + describe(input[RIGHT]) : "none").append('\n');
+            } catch (Throwable t) {
+                out.append("4. Input devices: ").append(t.getClass().getSimpleName()).append('\n');
+            }
+            State[] bt = {new State(), new State()};
+            try {
+                readBluetooth(context, bt);
+                out.append("5. Bluetooth: ").append(bt[LEFT].connected || bt[RIGHT].connected
+                        ? "OK  L " + describe(bt[LEFT]) + ", R " + describe(bt[RIGHT]) : "none").append('\n');
+            } catch (Throwable t) {
+                out.append("5. Bluetooth: ").append(t.getClass().getSimpleName()).append('\n');
+            }
+        }
+        out.append("Used now: way ").append(workingWay + 1);
+        return out.toString();
+    }
+
+    private static String describe(State state) {
+        return !state.connected ? "-" : state.percent < 0 ? "?" : state.percent + "%";
     }
 
     private static String dumpViaShell(String name) throws Exception {
