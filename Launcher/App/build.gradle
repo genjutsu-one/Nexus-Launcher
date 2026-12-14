@@ -16,8 +16,8 @@ android {
         compileSdk = 36
         minSdkVersion 24
         targetSdkVersion 37
-        versionCode 1404
-        versionName "1.4.4"
+        versionCode 1405
+        versionName "1.4.5"
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

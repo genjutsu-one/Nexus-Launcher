@@ -78,4 +78,8 @@
     <string name="adb_status_connect_failed">Paired, but the connection failed. Make sure Wireless debugging is still on.</string>
     <string name="adb_status_grant_failed">Connected, but the system refused the permission.</string>
     <string name="adb_close">Close</string>
+    <string name="widgets_source_section">Controller battery source</string>
+    <string name="widgets_source_hint">Shows which source gives the controller charge</string>
+    <string name="widgets_source_check">Check now</string>
+    <string name="widgets_source_checking">Checking…</string>
 </resources>
