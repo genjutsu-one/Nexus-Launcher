@@ -24,6 +24,14 @@
 
 Everything else (search, groups, starred apps, websites as apps, multitasking on Quest) works the same as in the original Lightning Launcher that Nexus is built on.
 
+Only version 1.3.0 is available for now. I tried releasing an update built with AI, but it didn't turn out well. The next update is planned as 1.4.*
+
+What's new:
+1. I tried adding widgets with the help of AI, but it's still extremely raw, so it will take time to finish by hand. Available widgets: playtime and controller battery level
+2. Some of you may find this useful: I'm adding a vault where you can hide apps and files
+
+If you have any ideas for future updates or run into a bug, feel free to let me know in the [reviews](https://sidequestvr.com/app/65423/nexus-launcher)
+
 ## Installation
 
 Download the APK from [GitHub Releases](https://github.com/genjutsu-one/Nexus-Launcher/releases) and install it on your Quest or Android TV.
