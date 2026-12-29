@@ -14,13 +14,35 @@
 
 ## What's different from Lightning Launcher
 
-- Redesigned interface and settings
-- Home screen widgets
-- Customizable top bar with drag-and-drop controls
-- App folders and a dock for pinned apps
-- Toolkit for installing apps
-- Password-protected Safe Mode
-- Russian localization
+### Folders and dock
+
+Switch between games and apps, group apps into folders and pin your favorites to the dock.
+
+![Nexus Launcher home screen with an app folder, widgets and five pinned apps](docs/screenshots/home.jpg)
+
+### Home screen widgets
+
+Track weekly playtime, check both controller batteries or add photos. Preview the size, style and color as you edit.
+
+![Weekly activity widget with size, chart style and color options](docs/screenshots/widgets.jpg)
+
+### Customizable toolbar
+
+Choose which indicators to show and drag them into place in the preview.
+
+![Toolbar editor with clock, Wi-Fi, Bluetooth, VPN and battery controls](docs/screenshots/toolbar.jpg)
+
+### Settings and Safe Mode
+
+Search settings, switch languages including Russian, or set a password for Safe Mode. Private photos stay encrypted. Apps hidden in Nexus remain visible in Quest OS.
+
+![General settings with search, language options and the Safe Mode shortcut](docs/screenshots/settings.jpg)
+
+### Toolkit
+
+Install apps such as F-Droid, Obtainium and Wolvic directly from the launcher.
+
+![Toolkit showing installed apps and individual install buttons](docs/screenshots/toolkit.jpg)
 
 ## Installation
 
