@@ -1,0 +1,15 @@
+<resources>
+    <string name="pref_general">Genel</string>
+    <string name="pref_style">Görünüm</string>
+    <string name="pref_nav">Gezgin</string>
+    <string name="pref_language">Dil</string>
+    <string name="pref_more">Gelişmiş</string>
+    <string name="pref_search">Ayarlarda ara</string>
+    <string name="pref_empty">Sonuç yok</string>
+    <string name="pref_updates">Güncellemeler ve değişiklikler</string>
+    <string name="pref_system">Sistem dili</string>
+    <string name="pref_widget_terms">Fotoğraf Kumandalar Oyun süresi</string>
+    <string name="settings_title">Ayarlar</string>
+    <string name="widgets_title">Widget’lar</string>
+    <string name="pref_missing_backup">Yedek dosyası bulunamadı</string>
+</resources>

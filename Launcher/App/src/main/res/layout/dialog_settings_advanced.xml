@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:overScrollMode="never"
     android:padding="0dp"
@@ -10,43 +10,13 @@
 
     <LinearLayout
         android:id="@+id/itemLaunch"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clipToPadding="false"
         android:orientation="vertical"
         android:paddingHorizontal="22dp"
-        android:paddingTop="20dp"
+        android:paddingTop="0dp"
         android:paddingBottom="22dp">
-
-        <!-- Width spacer: defines dialog content width -->
-        <View
-            android:layout_width="450dp"
-            android:layout_height="0dp" />
-
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <ImageView
-                android:id="@+id/dismissButton"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_gravity="start|center_vertical"
-                android:background="@drawable/st_btn_icon_bg"
-                android:padding="8dp"
-                android:src="@drawable/ic_back"
-                tools:ignore="ContentDescription" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/advanced_header"
-                android:textColor="#FFFFFF"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-        </FrameLayout>
-
         
     <TextView
         style="@style/StSection"
@@ -79,7 +49,6 @@
             android:switchPadding="10dp"
             android:text="@string/reduce_motion"
             android:textSize="15sp"
-            android:tooltipText="@string/reduce_motion_tip"
             tools:ignore="UnusedAttribute,UseSwitchCompatOrMaterialXml" />
 
         <com.threethan.launchercore.view.LcSwitch
@@ -95,7 +64,6 @@
             android:switchPadding="10dp"
             android:text="@string/long_press"
             android:textSize="15sp"
-            android:tooltipText="@string/long_press_tip"
             tools:ignore="UnusedAttribute,UseSwitchCompatOrMaterialXml" />
 
         <LinearLayout
@@ -119,7 +87,6 @@
             android:switchPadding="10dp"
             android:text="@string/show_playtimes"
             android:textSize="15sp"
-            android:tooltipText="@string/show_playtimes_desc"
             tools:ignore="UnusedAttribute,UseSwitchCompatOrMaterialXml" />
 
         <com.threethan.launchercore.view.LcButton
@@ -139,12 +106,11 @@
             android:text="@string/open_usage"
             android:textColor="#FFFFFF"
             android:textSize="15sp"
-            android:tooltipText="@string/open_usage_desc"
             tools:ignore="UnusedAttribute" />
 
         </LinearLayout>
 
-        <LinearLayout
+        <com.threethan.launcher.activity.view.SettingsControlRow
             android:id="@+id/newLabelRow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -180,7 +146,7 @@
                 android:paddingStart="14dp"
                 android:paddingEnd="28dp"
                 android:popupBackground="@drawable/st_spinner_popup" />
-        </LinearLayout>
+        </com.threethan.launcher.activity.view.SettingsControlRow>
 
     </LinearLayout>
 
@@ -209,7 +175,7 @@
                 android:showDividers="middle"
                 tools:ignore="UnusedAttribute">
 
-        <LinearLayout
+        <com.threethan.launcher.activity.view.SettingsControlRow
             android:id="@+id/alphaLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -226,10 +192,9 @@
                 android:paddingVertical="8dp"
                 android:text="@string/advanced_alpha"
                 android:textSize="15sp"
-                android:tooltipText="@string/advanced_alpha_tip"
                 tools:ignore="UnusedAttribute" />
 
-            <SeekBar
+            <SeekBar android:background="@null"
                 android:id="@+id/alphaSeekBar"
                 android:layout_width="150dp"
                 android:layout_height="wrap_content"
@@ -238,7 +203,7 @@
                 android:padding="0dp"
                 android:progressDrawable="@drawable/st_seekbar"
                 android:thumb="@null" />
-        </LinearLayout>
+        </com.threethan.launcher.activity.view.SettingsControlRow>
 
         <com.threethan.launchercore.view.LcSwitch
             android:id="@+id/alphaClampSwitch"
@@ -250,7 +215,6 @@
             android:switchPadding="10dp"
             android:text="@string/advanced_alpha_clamp"
             android:textSize="15sp"
-            android:tooltipText="@string/advanced_alpha_clamp_tip"
             android:visibility="gone"
             tools:ignore="UnusedAttribute,UseSwitchCompatOrMaterialXml" />
 
@@ -264,7 +228,6 @@
             android:switchPadding="10dp"
             android:text="@string/advanced_alpha_preserve"
             android:textSize="15sp"
-            android:tooltipText="@string/advanced_alpha_preserve_tip"
             android:visibility="gone"
             tools:ignore="UnusedAttribute,UseSwitchCompatOrMaterialXml" />
 
@@ -429,7 +392,7 @@
         android:showDividers="middle"
         tools:ignore="UnusedAttribute">
 
-        <LinearLayout
+        <com.threethan.launcher.activity.view.SettingsControlRow
             android:id="@+id/browserRow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -437,7 +400,6 @@
             android:minHeight="54dp"
             android:orientation="horizontal"
             android:paddingHorizontal="16dp"
-        android:tooltipText="@string/browser_default_tip"
             tools:ignore="UnusedAttribute">
 
             <ImageView
@@ -466,7 +428,7 @@
                 android:paddingStart="14dp"
                 android:paddingEnd="28dp"
                 android:popupBackground="@drawable/st_spinner_popup" />
-        </LinearLayout>
+        </com.threethan.launcher.activity.view.SettingsControlRow>
 
     </LinearLayout>
 
@@ -556,7 +518,6 @@
             android:text="@string/settings_save"
             android:textColor="#FFFFFF"
             android:textSize="15sp"
-            android:tooltipText="@string/tip_save_settings"
             tools:ignore="UnusedAttribute" />
 
         <com.threethan.launchercore.view.LcButton
@@ -575,7 +536,6 @@
             android:text="@string/settings_load"
             android:textColor="#FFFFFF"
             android:textSize="15sp"
-            android:tooltipText="@string/tip_load_settings"
             tools:ignore="UnusedAttribute" />
 
         <com.threethan.launchercore.view.LcButton
@@ -594,7 +554,6 @@
             android:text="@string/groupings_save"
             android:textColor="#FFFFFF"
             android:textSize="15sp"
-            android:tooltipText="@string/tip_save_settings"
             tools:ignore="UnusedAttribute" />
 
         <com.threethan.launchercore.view.LcButton
@@ -613,7 +572,6 @@
             android:text="@string/groupings_load"
             android:textColor="#FFFFFF"
             android:textSize="15sp"
-            android:tooltipText="@string/tip_load_settings"
             tools:ignore="UnusedAttribute" />
 
     </LinearLayout>
@@ -710,7 +668,6 @@
             android:text="@string/close_fully"
             android:textColor="#FF8A80"
             android:textSize="15sp"
-            android:tooltipText="@string/close_fully_desc"
             tools:ignore="UnusedAttribute" />
 
         <com.threethan.launchercore.view.LcButton

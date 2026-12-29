@@ -76,7 +76,6 @@ public class StringLib {
     }
     public static final String GOOGLE_SEARCH_PRE = "https://www.google.com/search?q=";
     public static final String YOUTUBE_SEARCH_PRE = "https://www.youtube.com/results?search_query=";
-    public static final String APK_MIRROR_SEARCH_PRE = "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=";
 
     public static String googleSearchForUrl(String string) {
         return GOOGLE_SEARCH_PRE+string;
@@ -84,14 +83,11 @@ public class StringLib {
     public static String youTubeSearchForUrl(String string) {
         return YOUTUBE_SEARCH_PRE+string;
     }
-    public static String apkMirrorSearchForUrl(String string) {
-        return APK_MIRROR_SEARCH_PRE +string;
-    }
     public static String playStoreSearchForUrl(String string) {
         return "https://play.google.com/store/search?q="+string+"&c=apps";
     }
     public static boolean isSearchUrl(String url) {
-        return url.contains("search?q=") || url.contains("?search_query=") || url.contains("&searchtype=");
+        return url.contains("search?q=") || url.contains("?search_query=");
     }
 
     public static boolean isInteger(String str) {

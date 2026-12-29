@@ -6,17 +6,14 @@ import android.content.pm.PackageManager;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
 import com.threethan.launcher.BuildConfig;
 import com.threethan.launchercore.lib.FileLib;
 import com.threethan.launcher.R;
 import com.threethan.launchercore.util.CustomDialog;
 
-import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
@@ -51,9 +48,10 @@ public abstract class AppUpdater extends RemotePackageUpdater {
      * @return Name of the apk to download from the latest release, excluding .apk extension
      */
     protected abstract String getAppDownloadName();
+    private volatile String releaseAsset;
     private RemotePackage getAppPackage(String releaseTag) {
         return new RemotePackage(getAppPackageName(), releaseTag,
-                String.format(URL_GITHUB_RELEASE_TEMPLATE,
+                releaseAsset != null ? releaseAsset : String.format(URL_GITHUB_RELEASE_TEMPLATE,
                         getGitRepo(), releaseTag, getAppDownloadName())) {
             @NonNull
             @Override
@@ -151,7 +149,7 @@ public abstract class AppUpdater extends RemotePackageUpdater {
      */
     private void storeLatestVersionAndPromptUpdate(String newVersionName) {
         final String installedVersion = getInstalledVersion();
-        if (!versionsMatch(newVersionName, installedVersion)) {
+        if (isNewer(newVersionName, installedVersion)) {
             updateAvailable = true;
             if (newVersionName.equals(getIgnoredUpdateTag())) return;
             Log.v(TAG, "New version available!");
@@ -172,14 +170,26 @@ public abstract class AppUpdater extends RemotePackageUpdater {
      */
     public void updateApp(String newVersionName) {
         final String installedVersion = getInstalledVersion();
-        if (!versionsMatch(newVersionName, installedVersion)) {
+        if (isNewer(newVersionName, installedVersion)) {
             Log.i(TAG, "Installing version "+newVersionName+" of "+getAppPackageName());
             downloadPackage(getAppPackage(newVersionName));
         }
     }
 
-    private static boolean versionsMatch(String releaseTag, String installedVersion) {
-        return Objects.equals(normalizeVersion(releaseTag), normalizeVersion(installedVersion));
+    static boolean isNewer(String releaseTag, String installedVersion) {
+        String next = normalizeVersion(releaseTag);
+        if (next == null || !next.matches("[0-9]+([.][0-9]+)*")) return false;
+        if (installedVersion == null) return true; // Optional app not installed yet
+        String current = normalizeVersion(installedVersion);
+        if (!current.matches("[0-9]+([.][0-9]+)*")) return false;
+        String[] a = next.split("[.]");
+        String[] b = current.split("[.]");
+        for (int i = 0; i < Math.max(a.length, b.length); i++) {
+            int diff = new java.math.BigInteger(i < a.length ? a[i] : "0")
+                    .compareTo(new java.math.BigInteger(i < b.length ? b[i] : "0"));
+            if (diff != 0) return diff > 0;
+        }
+        return false;
     }
 
     private static String normalizeVersion(String version) {
@@ -198,42 +208,66 @@ public abstract class AppUpdater extends RemotePackageUpdater {
      * @param consumer Called asynchronously with the latest version of the app
      */
     public void checkAppLatestVersion(Consumer<String> consumer) {
-        //noinspection ConstantValue
+        checkAppLatestVersion(consumer, () -> {});
+    }
+
+    /** Manual checks report failures separately from a successful check with no update. */
+    public void checkAppLatestVersion(Consumer<String> consumer, Runnable failure) {
         if (!BuildConfig.FLAVOR.equals("sideload")) {
-            Log.i(TAG, "Skipping update check for Non-Sideload build");
             if (consumer != null) consumer.accept(getInstalledVersion());
             return;
         }
         new Thread(() -> {
+            java.net.HttpURLConnection conn = null;
             try {
                 android.net.TrafficStats.setThreadStatsTag(5);
                 java.net.URL url = new java.net.URL(String.format(URL_GITHUB_API_TEMPLATE, getGitRepo()));
-                java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
-                conn.setRequestMethod("GET");
+                conn = (java.net.HttpURLConnection) url.openConnection();
                 conn.setConnectTimeout(5000);
                 conn.setReadTimeout(5000);
-                int responseCode = conn.getResponseCode();
-                if (responseCode == java.net.HttpURLConnection.HTTP_OK) {
-                    java.io.InputStream is = conn.getInputStream();
-                    java.util.Scanner s = new java.util.Scanner(is).useDelimiter("\\A");
-                    String response = s.hasNext() ? s.next() : "";
-                    is.close();
-                    activity.runOnUiThread(() -> handleUpdateResponse(response, consumer ));
-                } else {
-                    Log.w(TAG, "Couldn't get update info: HTTP " + responseCode);
+                conn.setUseCaches(false);
+                int status = conn.getResponseCode();
+                if (status != 200) throw new java.io.IOException("HTTP " + status);
+                try (java.util.Scanner scanner = new java.util.Scanner(conn.getInputStream(), "UTF-8")) {
+                    String json = scanner.useDelimiter("\\A").next();
+                    JSONObject release = new JSONObject(json);
+                    String tag = release.getString("tag_name");
+                    if (this instanceof LauncherUpdater) {
+                        var assets = release.optJSONArray("assets");
+                        String prefix = "https://github.com/"+getGitRepo()+"/releases/download/";
+                        releaseAsset = null;
+                        for (int i = 0; assets != null && i < assets.length(); i++) {
+                            JSONObject asset = assets.getJSONObject(i);
+                            String name = asset.optString("name");
+                            String path = asset.optString("browser_download_url");
+                            if ((name.equalsIgnoreCase(getAppDownloadName()+".apk") ||
+                                    name.equalsIgnoreCase(getAppDownloadName()+"-"+normalizeVersion(tag)+".apk")) &&
+                                    path.regionMatches(true,0,prefix,0,prefix.length())) {
+                                releaseAsset = path;
+                                break;
+                            }
+                        }
+                    }
+                    if (consumer != null) activity.runOnUiThread(() -> consumer.accept(tag));
                 }
-                conn.disconnect();
             } catch (Exception e) {
-                Log.w(TAG, "Couldn't get update info", e);
+                Log.w(TAG, "Could not check for updates", e);
+                activity.runOnUiThread(failure);
+            } finally {
+                if (conn != null) conn.disconnect();
             }
-        }).start();
+        }, "release-check").start();
     }
-    private void handleUpdateResponse(String response, @Nullable Consumer<String> consumer) {
-        try {
-            JSONObject latestReleaseJson = new JSONObject(response);
-            String tagName = latestReleaseJson.getString("tag_name");
-            if (consumer != null) consumer.accept(tagName);
-        } catch (JSONException ignored) {}
+
+    public void checkManually(Consumer<Boolean> result, Runnable failure) {
+        checkAppLatestVersion(tag -> {
+            if (!normalizeVersion(tag).matches("[0-9]+([.][0-9]+)*")) {
+                failure.run();
+                return;
+            }
+            updateAvailable = isNewer(tag, getInstalledVersion());
+            result.accept(updateAvailable);
+        }, failure);
     }
 
     /**

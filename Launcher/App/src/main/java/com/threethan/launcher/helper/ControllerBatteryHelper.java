@@ -43,9 +43,6 @@ public abstract class ControllerBatteryHelper {
 
     private static final Object LOCK = new Object();
     private static final long CACHE_MS = 4_000;
-    private static final long KEEP_MS = 3 * 60_000;
-    private static State[] lastGood = null;
-    private static long lastGoodTime = 0;
     private static State[] lastResult = null;
     private static long lastResultTime = 0;
 
@@ -76,19 +73,22 @@ public abstract class ControllerBatteryHelper {
             try {
                 gotDump = readRemoteService(context, states);
             } catch (Exception ignored) {}
-            try {
-                readInputDevices(states);
-            } catch (Exception ignored) {}
-            try {
-                readBluetooth(context, states);
-            } catch (Exception ignored) {}
-
-            final boolean any = states[LEFT].connected || states[RIGHT].connected;
-            if (gotDump) {
-                lastGood = copyOf(states);
-                lastGoodTime = now;
-            } else if (!any && lastGood != null && now - lastGoodTime < KEEP_MS) {
-                states = copyOf(lastGood);
+            if (!gotDump) {
+                try { readInputDevices(states); } catch (Exception ignored) {}
+                try { readBluetooth(context, states); } catch (Exception ignored) {}
+            }
+            var cache = context.getSharedPreferences("controller_levels", Context.MODE_PRIVATE);
+            for (int i = 0; i < states.length; i++) {
+                State state = states[i];
+                String key = "hand" + i;
+                if (state.connected && state.percent >= 0 && state.percent <= 100) {
+                    // Quest displays the minimum active reading as 1%.
+                    state.percent = Math.max(1, state.percent);
+                    cache.edit().putInt(key, state.percent).apply();
+                } else {
+                    state.connected = state.charging = false;
+                    state.percent = cache.getInt(key, -1);
+                }
             }
             lastResult = copyOf(states);
             lastResultTime = System.currentTimeMillis();
@@ -146,7 +146,7 @@ public abstract class ControllerBatteryHelper {
         if (!isDump(dump)) return false;
 
         parseDump(dump, states);
-        return true;
+        return BATTERY_LINE.matcher(dump).find() || EXTERNAL_STATUS.matcher(dump).find();
     }
 
     private static void parseDump(String dump, State[] states) {
@@ -287,7 +287,7 @@ public abstract class ControllerBatteryHelper {
         if (side < 0) side = !states[LEFT].connected ? LEFT : RIGHT;
         State state = states[side];
         state.connected = true;
-        if (percent >= 0) state.percent = percent;
+        if (percent >= 0 && percent <= 100 && (state.percent < 0 || percent > 0)) state.percent = percent;
         state.charging = charging;
     }
 

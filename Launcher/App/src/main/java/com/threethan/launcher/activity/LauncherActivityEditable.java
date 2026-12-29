@@ -92,7 +92,7 @@ public class LauncherActivityEditable extends LauncherActivity {
         final View editFooter = rootView.findViewById(R.id.editFooter);
         if (editMode) {
             // Edit bar theming and actions
-            editFooter.setBackgroundTintList(ColorStateList.valueOf(Color.TRANSPARENT));
+            editFooter.setBackgroundTintList(null);
 
             final TextView selectionHintText = rootView.findViewById(R.id.selectionHintText);
             final ImageView uninstallButton = rootView.findViewById(R.id.uninstallBulk);
@@ -108,41 +108,20 @@ public class LauncherActivityEditable extends LauncherActivity {
                 public void onNothingSelected(AdapterView<?> adapterView) {}
             });
 
-            ((TextView) rootView.findViewById(R.id.stopEditing))
-                    .setCompoundDrawableTintList(ColorStateList.valueOf(darkMode ? Color.WHITE : Color.BLACK));
-
-            selectionHintText.setOnClickListener((view) -> {
+            selectionHintText.setOnClickListener(view -> {
                 if (currentSelectedApps.isEmpty()) {
-                    final LauncherAppsAdapter adapter = getAppAdapter();
-                    if (adapter != null)
-                        for (int i=0; i<adapter.getItemCount(); i++) {
-                            final String pkg = adapter.getItem(i).packageName;
-                            if (!FolderManager.isFolder(pkg)) currentSelectedApps.add(pkg);
+                    LauncherAppsAdapter adapter = getAppAdapter();
+                    if (adapter != null) {
+                        for (int i = 0; i < adapter.getItemCount(); i++) {
+                            String pkg = adapter.getItem(i).packageName;
+                            if (!FolderManager.isFolder(pkg) && !LauncherAppsAdapter.isInjectedKey(pkg))
+                                currentSelectedApps.add(pkg);
                         }
-                    selectionHintText.setText(R.string.selection_hint_all);
-                } else {
-                    currentSelectedApps.clear();
-                    selectionHintText.setText(R.string.selection_hint_cleared);
-                }
-                selectionHintText.postDelayed(this::updateSelectionHint, 2000);
-                rootView.findViewById(R.id.uninstallBulk).setVisibility(View.GONE);
+                    }
+                } else currentSelectedApps.clear();
+                updateSelectionHint();
             });
-            selectionHintText.setOnClickListener((view) -> {
-                if (currentSelectedApps.isEmpty()) {
-                    final LauncherAppsAdapter adapter = getAppAdapter();
-                    if (adapter != null)
-                        for (int i=0; i<adapter.getItemCount(); i++) {
-                            final String pkg = adapter.getItem(i).packageName;
-                            if (!FolderManager.isFolder(pkg)) currentSelectedApps.add(pkg);
-                        }
-                    selectionHintText.setText(R.string.selection_hint_all);
-                } else {
-                    currentSelectedApps.clear();
-                    selectionHintText.setText(R.string.selection_hint_cleared);
-                }
-                selectionHintText.postDelayed(this::updateSelectionHint, 2000);
-                rootView.findViewById(R.id.uninstallBulk).setVisibility(View.GONE);
-            });
+            updateSelectionHint();
             uninstallButton.setOnClickListener(view -> {
                 int delay = 0;
                 for (String currentSelectedApp : currentSelectedApps) {
@@ -318,7 +297,7 @@ public class LauncherActivityEditable extends LauncherActivity {
     @Override
     public boolean isSelected(String app) { return currentSelectedApps.contains(app); }
     @Override
-    protected int getBottomBarHeight() { return Boolean.TRUE.equals(editMode) ? dp(60) : 0; }
+    protected int getBottomBarHeight() { return Boolean.TRUE.equals(editMode) ? dp(90) : 0; }
     @Override
     public boolean isEditing() { return Boolean.TRUE.equals(editMode); }
     @Override
@@ -328,17 +307,28 @@ public class LauncherActivityEditable extends LauncherActivity {
     void updateSelectionHint() {
         TextView selectionHintText = rootView.findViewById(R.id.selectionHintText);
         final View uninstallButton = rootView.findViewById(R.id.uninstallBulk);
-        uninstallButton.setVisibility(currentSelectedApps.isEmpty()
-                && PlatformExt.canUninstall() ? View.GONE : View.VISIBLE);
-
-        final int size = currentSelectedApps.size();
-        runOnUiThread(() -> {
-            if (size == 0)      selectionHintText.setText(R.string.selection_hint_none);
-            else if (size == 1) selectionHintText.setText(isCopying ? R.string.selection_hint_single_copy : R.string.selection_hint_single_move);
-            else selectionHintText.setText(getString(isCopying ? R.string.selection_hint_multiple_copy : R.string.selection_hint_multiple_move, size));
-        });
+        int size = currentSelectedApps.size();
+        uninstallButton.setVisibility(size > 0 && PlatformExt.canUninstall() ? View.VISIBLE : View.GONE);
+        selectionHintText.setText(size == 0 ? getString(R.string.selection_hint_none)
+                : getString(R.string.edit_selected, size));
+        View folder = rootView.findViewById(R.id.createFolder);
+        folder.setEnabled(size >= 2);
+        folder.setAlpha(size >= 2 ? 1f : 0.45f);
+        rootView.findViewById(R.id.addWebsite).setVisibility(size == 0 ? View.VISIBLE : View.GONE);
     }
 
+    @Override
+    protected void handleBackPressed() {
+        if (isEditing() && (getFolderOverlay() == null || !getFolderOverlay().isOpen())) {
+            if (currentSelectedApps.isEmpty()) setEditMode(false);
+            else {
+                currentSelectedApps.clear();
+                updateSelectionHint();
+            }
+        } else super.handleBackPressed();
+    }
+
+    @Override
     public void addWebsite() {
         
         AlertDialog dialog = new LcDialog<>(this, R.layout.dialog_add_website).show();

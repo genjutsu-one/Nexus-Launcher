@@ -1,0 +1,23 @@
+<resources>
+    <string name="pref_general">Общие</string>
+    <string name="pref_style">Оформление</string>
+    <string name="pref_nav">Кнопка «Навигатор»</string>
+    <string name="pref_language">Язык</string>
+    <string name="pref_more">Дополнительно</string>
+    <string name="pref_search">Поиск настроек</string>
+    <string name="pref_empty">Разделы не найдены</string>
+    <string name="pref_updates">История версий на GitHub</string>
+    <string name="pref_system">Как в системе</string>
+    <string name="pref_widget_terms">Фото Заряд контроллеров Активность в играх</string>
+    <string name="pref_missing_backup">Файл резервной копии не найден</string>
+    <string name="pref_back">Назад</string>
+    <string name="pref_check">Проверить наличие обновлений</string>
+    <string name="pref_checking">Проверяем обновления…</string>
+    <string name="pref_found">Доступно обновление</string>
+    <string name="pref_current">Установлена актуальная версия</string>
+    <string name="pref_retry">Не удалось проверить. Нажмите, чтобы повторить</string>
+    <string name="pref_no_browser">Браузер не найден</string>
+    <string name="pref_close">Закрыть настройки</string>
+    <string name="edit_done">Готово</string>
+    <string name="edit_selected">Выбрано: %1$d · Снять выбор</string>
+</resources>

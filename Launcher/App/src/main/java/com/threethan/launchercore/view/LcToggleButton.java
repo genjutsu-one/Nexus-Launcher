@@ -14,18 +14,13 @@ public class LcToggleButton extends ToggleButton {
 
     public LcToggleButton(Context context, AttributeSet attrs) {
         super(context, attrs);
-        LcToolTipHelper.init(this, attrs);
+        setForeground(getContext().getDrawable(com.threethan.launcher.R.drawable.lc_fg_focusable));
         setStateListAnimator(null);
     }
 
     public LcToggleButton(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        LcToolTipHelper.init(this, attrs);
+        setForeground(getContext().getDrawable(com.threethan.launcher.R.drawable.lc_fg_focusable));
         setStateListAnimator(null);
-    }
-
-    @Override
-    public void setTooltipText(@Nullable CharSequence tooltipText) {
-        LcToolTipHelper.init(this, tooltipText);
     }
 }

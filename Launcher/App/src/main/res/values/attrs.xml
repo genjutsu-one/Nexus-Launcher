@@ -12,11 +12,6 @@
         <attr name="android:textSize" format="dimension" />
         <attr name="android:background" format="reference" />
     </declare-styleable>
-    <declare-styleable name="LcText">
-        <attr name="android:tooltipText" />
-        <attr name="android:text" />
-        <attr name="defaultTooltip" format="boolean"/>
-    </declare-styleable>
     <declare-styleable name="WidthAdaptiveLinearLayout">
         <attr format="dimension" name="widthThreshold"/>
         <attr format="dimension" name="childMargin"/>

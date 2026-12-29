@@ -121,6 +121,16 @@ public abstract class SortHandler {
                 sortMode == SortMode.SEARCH 
         );
 
+        sortApps(apps, sortMode, onSorted, startTime);
+    }
+
+    public static void sortPrivate(List<ApplicationInfo> apps, SortMode mode,
+                                   Consumer<List<ApplicationInfo>> onSorted) {
+        sortExecutor.submit(() -> sortApps(apps,mode,wrapOnMainThread(onSorted),System.currentTimeMillis()));
+    }
+
+    private static void sortApps(List<ApplicationInfo> apps, SortMode sortMode,
+                                 Consumer<List<ApplicationInfo>> onSorted, long startTime) {
         if (apps.isEmpty()) {
             Log.w("SortHandler", "No visible apps after filtering");
             onSorted.accept(List.of());

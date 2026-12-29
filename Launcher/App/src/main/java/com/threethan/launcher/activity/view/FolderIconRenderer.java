@@ -50,8 +50,11 @@ public abstract class FolderIconRenderer {
         if (folder == null) return;
 
         final boolean dark = Boolean.TRUE.equals(LauncherActivity.darkMode);
-        final List<String> preview = new ArrayList<>(
-                folder.apps.subList(0, Math.min(MAX_PREVIEW, folder.apps.size())));
+        final List<String> preview = new ArrayList<>();
+        for (String idInFolder : folder.apps) {
+            if (!com.threethan.launcher.activity.SafeSpace.hidden(idInFolder)) preview.add(idInFolder);
+            if (preview.size() == MAX_PREVIEW) break;
+        }
         final String key = id + '|' + dark + '|' + String.join(",", preview);
 
         final Drawable cached = FolderManager.getCachedIcon(key);
@@ -76,7 +79,7 @@ public abstract class FolderIconRenderer {
                         result = new BitmapDrawable(Core.context().getResources(), render(icons, dark));
                     }
                     FolderManager.putCachedIcon(key, versionAtStart, result);
-                    consumer.accept(result);
+                    if (versionAtStart == FolderManager.getVersion()) consumer.accept(result);
                 };
 
                 

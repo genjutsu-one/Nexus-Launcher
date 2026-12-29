@@ -60,26 +60,11 @@ public abstract class Settings {
                     ? Color.TRANSPARENT :
                     0xFF140123,
     };
-    public static final boolean[] BACKGROUND_DARK = {
-            true,
-            false,
-            false,
-            false,
-            false,
-            false,
-            true,
-            true,
-            false,
-            true,
-    };
     // Theme/background
-    public static final String KEY_FORCE_UNTRANSLATED = "KEY_FORCE_UNTRANSLATED";
-    public static final String UNTRANSLATED_LANGUAGE = "en";
     public static final String KEY_BACKGROUND = "KEY_CUSTOM_THEME";
     public static final String KEY_BACKGROUND_ALPHA = "KEY_CUSTOM_ALPHA";
     public static final String KEY_BACKGROUND_ALPHA_PRESERVE = "KEY_BACKGROUND_ALPHA_PRESERVE";
     public static final String KEY_BACKGROUND_BLUR = "KEY_BACKGROUND_BLUR_CLAMP";
-    public static final String KEY_DARK_MODE = "KEY_DARK_MODE";
     public static final String KEY_GROUPS_ENABLED = "KEY_GROUPS_ENABLED";
     public static final String KEY_GROUPS_WIDE = "KEY_GROUPS_WIDE";
     public static final String KEY_DETAILS_LONG_PRESS = "KEY_DETAILS_LONG_PRESS";
@@ -92,7 +77,6 @@ public abstract class Settings {
     public static final boolean DEFAULT_BACKGROUND_ALPHA_PRESERVE
             = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && Platform.isQuest();
     public static final boolean DEFAULT_BACKGROUND_BLUR = true;
-    public static final boolean DEFAULT_DARK_MODE = true;
     public static final boolean DEFAULT_GROUPS_ENABLED = !Platform.isPhone();
     public static final boolean DEFAULT_GROUPS_WIDE = false;
     public static final String KEY_LIST_HORIZONTAL = "KEY_LIST_HORIZONTAL";
@@ -178,6 +162,11 @@ public abstract class Settings {
         };
     }
 
+    public static final String[] LANGUAGE_TAGS = {
+            "da", "de", "el", "en", "es", "fi", "fr", "it", "ja", "ko",
+            "nb", "nl", "pl", "pt", "ro", "ru", "sv", "tr", "zh"
+    };
+
     public static final int MAX_GROUPS = 20;
     public static final int GROUP_WIDTH_DP = 150;
     public static final int GROUP_WIDTH_DP_WIDE = 300;
@@ -212,8 +201,6 @@ public abstract class Settings {
     public static final boolean DEFAULT_SHOW_SEARCH = true;
     public static final String KEY_SHOW_SORT = "KEY_SHOW_SORT";
     public static final boolean DEFAULT_SHOW_SORT = true;
-    public static final String KEY_SHOW_SETTINGS = "KEY_SHOW_SETTINGS";
-    public static final boolean DEFAULT_SHOW_SETTINGS = true;
     public static final String KEY_SORT = "KEY_SORT_MODE";
     public static final int DEFAULT_SORT = 0; // Standard
 

@@ -1,0 +1,15 @@
+<resources>
+    <string name="pref_general">Algemeen</string>
+    <string name="pref_style">Uiterlijk</string>
+    <string name="pref_nav">Navigator</string>
+    <string name="pref_language">Taal</string>
+    <string name="pref_more">Geavanceerd</string>
+    <string name="pref_search">Instellingen zoeken</string>
+    <string name="pref_empty">Geen resultaten</string>
+    <string name="pref_updates">Updates en wijzigingen</string>
+    <string name="pref_system">Systeemtaal</string>
+    <string name="pref_widget_terms">Foto Controllers Speeltijd</string>
+    <string name="settings_title">Instellingen</string>
+    <string name="widgets_title">Widgets</string>
+    <string name="pref_missing_backup">Geen back-up gevonden</string>
+</resources>

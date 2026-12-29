@@ -1,0 +1,11 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="#405B65D8" /></shape></item>
+    <item android:width="30dp" android:height="30dp" android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="#626AE5" />
+            <stroke android:width="2dp" android:color="#FFFFFF" />
+        </shape>
+    </item>
+    <item android:gravity="center" android:width="20dp" android:height="20dp"
+        android:drawable="@drawable/ic_st_check" />
+</layer-list>

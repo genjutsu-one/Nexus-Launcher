@@ -401,6 +401,18 @@ public class DataStoreEditor implements SharedPreferences, SharedPreferences.Edi
     public void getString(String key, @NonNull String def, Consumer<String> consumer) {
         getValue(key, def, consumer, String.class);
     }
+    /** Readers can refresh on the main thread once the new preferences are visible. */
+    public <T> void putThenRefresh(String key, @NonNull T value, Runnable refresh) {
+        Preferences.Key<T> prefKey = getKey(key, value);
+        android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
+        dataStoreRX.updateDataAsync(before -> {
+            MutablePreferences after = before.toMutablePreferences();
+            after.set(prefKey, value);
+            return Single.just(after);
+        }).subscribe(saved -> main.post(refresh),
+                error -> Log.e(TAG, "Failed to save " + key, error));
+    }
+
     /** Asynchronously writes a value */
     public DataStoreEditor putString(String key, String value) {
         putValue(key, value, String.class);

@@ -1,20 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+<LinearLayout
     android:id="@+id/itemLaunch"
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:padding="20dp">
-
-    <View
-        android:layout_width="360dp"
-        android:layout_height="0dp" />
-
-    <TextView
-        style="@style/SettingTitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/clear_icons_title" />
 
     <TextView
         android:layout_width="match_parent"
@@ -23,7 +16,6 @@
         android:minLines="2"
         android:text="@string/clear_icons_info"
         android:textColor="@android:color/white" />
-
 
     <TextView
         android:layout_width="match_parent"
@@ -80,3 +72,4 @@
     </LinearLayout>
 
 </LinearLayout>
+</ScrollView>

@@ -3,7 +3,6 @@ package com.threethan.launcher.activity.view.widget;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
 
 import androidx.annotation.NonNull;
 
@@ -15,11 +14,12 @@ import com.threethan.launcher.helper.ControllerBatteryHelper;
 import com.threethan.launchercore.Core;
 
 /**
- * Shows the battery level of the left and right hand controllers as two rings.
+ * Shows the battery level of the left and right hand controllers as rings or bars.
  * Levels are polled, since controllers don't send battery events.
  */
 public class ControllersWidgetView extends LauncherWidgetView {
-    private static final long POLL_INTERVAL_MS = 10_000;
+    private final Paint arc = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final long POLL_INTERVAL_MS = 5_000;
     private static final int WHITE = 0xFFFFFFFF;
     private static final int SOFT = 0xB8FFFFFF;
     private static final int CHARGING_COLOR = 0xFF7CF5B1;
@@ -28,7 +28,7 @@ public class ControllersWidgetView extends LauncherWidgetView {
     private static final int LEVEL_ORANGE = 0xFFFFA24D;
     private static final int LEVEL_RED = 0xFFFF6B6B;
 
-    /** Ring colour by charge: green when full, through yellow and orange to red when nearly empty */
+    /** Bar colour by charge: green when full, through yellow and orange to red when nearly empty */
     private static int levelColor(int percent) {
         if (percent >= 60) return LEVEL_GREEN;
         if (percent >= 40) return LEVEL_YELLOW;
@@ -41,9 +41,6 @@ public class ControllersWidgetView extends LauncherWidgetView {
     private volatile boolean loading = false;
     private Runnable stopListening;
 
-    private final Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final RectF ringRect = new RectF();
-
     private final Runnable poll = new Runnable() {
         @Override
         public void run() {
@@ -54,18 +51,14 @@ public class ControllersWidgetView extends LauncherWidgetView {
 
     public ControllersWidgetView(Context context, @NonNull WidgetConfig config) {
         super(context, config);
-        ringPaint.setStyle(Paint.Style.STROKE);
-        ringPaint.setStrokeCap(Paint.Cap.ROUND);
+        arc.setStyle(Paint.Style.STROKE);
+        arc.setStrokeCap(Paint.Cap.ROUND);
     }
 
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (preview) {
-            refreshData();
-            return;
-        }
-        try {
+        if (!preview) try {
             stopListening = ControllerBatteryHelper.listen(getContext(), this::refreshData);
         } catch (Exception ignored) {}
         poll.run();
@@ -81,18 +74,6 @@ public class ControllersWidgetView extends LauncherWidgetView {
 
     @Override
     public void refreshData() {
-        if (preview) {
-            ControllerBatteryHelper.State left = new ControllerBatteryHelper.State();
-            left.connected = true;
-            left.percent = 82;
-            left.charging = true;
-            ControllerBatteryHelper.State right = new ControllerBatteryHelper.State();
-            right.connected = true;
-            right.percent = 64;
-            states = new ControllerBatteryHelper.State[]{left, right};
-            invalidate();
-            return;
-        }
         if (loading) return;
         loading = true;
         Context context = getContext().getApplicationContext();
@@ -131,7 +112,7 @@ public class ControllersWidgetView extends LauncherWidgetView {
 
     @Override
     protected void drawContent(@NonNull Canvas canvas, float w, float h) {
-        final float pad = dp(config.cols == 1 ? 12 : 16);
+        final float pad = dp(config.cols == 1 || config.rows == 1 ? 9 : 14);
         final float gap = dp(8);
         float top = pad;
 
@@ -165,72 +146,69 @@ public class ControllersWidgetView extends LauncherWidgetView {
     private void drawSlot(Canvas canvas, ControllerBatteryHelper.State state, int side,
                           float x, float y, float sw, float sh) {
         Context c = getContext();
-        fillRound(canvas, x, y, x + sw, y + sh, dp(18), 0x1FFFFFFF);
-
-        final float inner = dp(8);
-        final boolean showStatus = sh >= dp(104);
-        final boolean longLabel = sw >= dp(100);
-
-        String label = c.getString(side == ControllerBatteryHelper.LEFT
-                ? (longLabel ? R.string.widget_ctrl_left : R.string.widget_ctrl_left_short)
-                : (longLabel ? R.string.widget_ctrl_right : R.string.widget_ctrl_right_short));
-        float labelHeight = lineHeight(12, true);
-        float statusHeight = showStatus ? lineHeight(11, false) + dp(1) : 0;
-        float textBlock = labelHeight + statusHeight + dp(4);
-
-        float available = sh - 2 * inner - textBlock;
-        float ringDiameter = Math.max(dp(20), Math.min(sw - 2 * inner, available));
-        float blockHeight = ringDiameter + textBlock;
-        float ringTop = y + (sh - blockHeight) / 2f;
+        boolean left = side == ControllerBatteryHelper.LEFT;
+        boolean known = state.percent >= 0 && state.percent <= 100;
+        String label = c.getString(left ? R.string.widget_ctrl_left : R.string.widget_ctrl_right);
+        String value = known ? state.percent + "%" : "\u2014";
         float cx = x + sw / 2f;
-
-        drawRing(canvas, state, cx, ringTop + ringDiameter / 2f, ringDiameter);
-
-        float textTop = ringTop + ringDiameter + dp(4);
-        drawTextTop(canvas, label, cx, textTop, 12, true, WHITE, Paint.Align.CENTER, sw - 2 * inner);
-        if (showStatus) {
-            int statusRes = !state.connected
-                    ? (ControllerBatteryHelper.isPermissionMissing()
-                        ? R.string.widget_ctrl_need_permission
-                        : R.string.widget_ctrl_disconnected)
-                    : (state.charging ? R.string.widget_ctrl_charging : R.string.widget_ctrl_connected);
-            drawTextTop(canvas, c.getString(statusRes), cx, textTop + labelHeight + dp(1),
-                    11, false, SOFT, Paint.Align.CENTER, sw - 2 * inner);
+        float cy = y + sh / 2f;
+        float width = sw - dp(14);
+        float labelHeight = config.showHands ? lineHeight(11, true) : 0;
+        int color = known && state.connected ? levelColor(state.percent) : 0xFFBAC0CA;
+        boolean ring = config.style == WidgetConfig.RING || config.style == WidgetConfig.RING_PERCENT;
+        if (ring) {
+            boolean numbers = config.style == WidgetConfig.RING_PERCENT;
+            float caption = numbers && config.showHands ? labelHeight + dp(5) : 0;
+            float diameter = Math.min(Math.min(sw - dp(6), sh - caption - dp(4)), dp(112));
+            float center = cy - caption / 2f;
+            float stroke = diameter * 0.095f;
+            float radius = (diameter - stroke) / 2f;
+            arc.setStrokeWidth(stroke);
+            arc.setColor(state.connected ? 0x55071329 : 0x88737B88);
+            canvas.drawCircle(cx, center, radius, arc);
+            if (known && state.percent > 0) {
+                arc.setColor(color);
+                canvas.drawArc(cx - radius, center - radius, cx + radius, center + radius,
+                        -90, state.percent * 3.6f, false, arc);
+            }
+            float inner = diameter * 0.72f;
+            String text = numbers ? value : config.showHands ? label : "";
+            float size = fitSizeDp(text, true, inner, diameter / density * (numbers ? 0.24f : 0.19f), 8);
+            float extra = state.charging || (!known && !numbers && config.showHands) ? diameter * 0.2f : 0;
+            float bottom = drawTextTop(canvas, text, cx, center - (lineHeight(size, true) + extra) / 2f,
+                    size, true, known && state.connected ? WHITE : SOFT, Paint.Align.CENTER, inner);
+            if (state.charging) {
+                drawGlyph(canvas, GLYPH_BOLT, cx - extra / 2f, bottom, extra / density, CHARGING_COLOR);
+            } else if (!known && !numbers && config.showHands) {
+                drawTextTop(canvas, value, cx, bottom, extra / density * 0.7f, false, SOFT,
+                        Paint.Align.CENTER, inner);
+            }
+            if (numbers && config.showHands) drawTextTop(canvas, label, cx, center + diameter / 2f + dp(5),
+                    11, true, WHITE, Paint.Align.CENTER, sw);
+            return;
         }
-    }
 
-    private void drawRing(Canvas canvas, ControllerBatteryHelper.State state,
-                          float cx, float cy, float diameter) {
-        final float stroke = Math.max(dp(4), diameter * 0.11f);
-        final float radius = (diameter - stroke) / 2f;
-        ringRect.set(cx - radius, cy - radius, cx + radius, cy + radius);
-        ringPaint.setStrokeWidth(stroke);
-
-        boolean known = state.percent >= 0;
-        ringPaint.setColor(state.connected ? 0x38FFFFFF : 0x1EFFFFFF);
-        canvas.drawArc(ringRect, 0, 360, false, ringPaint);
-
-        int color = known ? levelColor(state.percent) : WHITE;
-        if (known) {
-            ringPaint.setColor(state.connected ? color : 0x66FFFFFF);
-            canvas.drawArc(ringRect, -90, 360f * state.percent / 100f, false, ringPaint);
-        }
-
-        String text = known ? state.percent + "%" : "—";
-        float textArea = diameter - 2 * stroke - dp(4);
-        float maxSize = diameter / density * 0.30f;
-        float size = fitSizeDp(text, true, textArea, maxSize, 8);
-        boolean bolt = state.charging && diameter >= dp(56);
-        float textHeight = lineHeight(size, true);
-        float boltSize = Math.min(dp(16), diameter * 0.2f);
-
-        float blockHeight = textHeight + (bolt ? boltSize * 0.9f : 0);
-        float textTop = cy - blockHeight / 2f;
-        drawTextTop(canvas, text, cx, textTop, size, true, state.connected ? WHITE : 0x80FFFFFF,
-                Paint.Align.CENTER, textArea);
-        if (bolt) {
-            drawGlyph(canvas, GLYPH_BOLT, cx - boltSize / 2f, textTop + textHeight - dp(1),
-                    boltSize / density, CHARGING_COLOR);
+        boolean segmented = config.style == WidgetConfig.SEGMENTS;
+        float size = fitSizeDp(value, true, width, sh >= dp(110) ? 31 : 22, 8);
+        float barHeight = dp(segmented ? 12 : 7);
+        float block = labelHeight + lineHeight(size, true) + dp(10) + barHeight;
+        float top = cy - block / 2f;
+        float labelY = config.showHands ? drawTextTop(canvas, label, cx, top, 11, true, WHITE, Paint.Align.CENTER, width) : top;
+        if (state.charging)
+            drawGlyph(canvas, GLYPH_BOLT, config.showHands ? cx + measureText(label, 11, true) / 2f + dp(1) : x + sw - dp(15),
+                    top, 12, CHARGING_COLOR);
+        float barY = drawTextTop(canvas, value, cx, labelY + dp(3), size, true,
+                known && state.connected ? WHITE : SOFT, Paint.Align.CENTER, width) + dp(7);
+        int segments = segmented ? 10 : 1;
+        float gap = segmented ? dp(2) : 0;
+        float segment = (width + gap) / segments - gap;
+        float radius = segmented ? dp(1.5f) : barHeight / 2f;
+        for (int i = 0; i < segments; i++) {
+            float start = cx - width / 2f + i * (segment + gap);
+            fillRound(canvas, start, barY, start + segment, barY + barHeight, radius, state.connected ? 0x55071329 : 0x88737B88);
+            float fraction = known ? Math.min(1f, state.percent * segments / 100f - i) : 0;
+            if (fraction > 0) fillRound(canvas, start, barY, start + segment * fraction,
+                    barY + barHeight, radius, color);
         }
     }
 }

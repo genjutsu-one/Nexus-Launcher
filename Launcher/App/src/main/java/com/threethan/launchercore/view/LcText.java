@@ -14,15 +14,11 @@ public class LcText extends TextView {
 
     public LcText(@NonNull Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
-        LcToolTipHelper.init(this, attrs);
+        setForeground(getContext().getDrawable(com.threethan.launcher.R.drawable.lc_fg_focusable));
     }
 
     public LcText(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        LcToolTipHelper.init(this, attrs);
-    }
-    @Override
-    public void setTooltipText(@Nullable CharSequence tooltipText) {
-        LcToolTipHelper.init(this, tooltipText);
+        setForeground(getContext().getDrawable(com.threethan.launcher.R.drawable.lc_fg_focusable));
     }
 }

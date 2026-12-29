@@ -191,7 +191,7 @@ public class GroupsAdapter extends RecyclerView.Adapter<GroupsAdapter.GroupViewH
 
     private void setTextViewValue(TextView textView, String value) {
         if (Settings.HIDDEN_GROUP.equals(value)) textView.setText(launcherActivity.getString(R.string.apps_hidden));
-        else textView.setText(value);
+        else textView.setText(SettingsManager.groupLabel(launcherActivity, value));
     }
 
     public void moveAppToGroup(String packageName, String to) {

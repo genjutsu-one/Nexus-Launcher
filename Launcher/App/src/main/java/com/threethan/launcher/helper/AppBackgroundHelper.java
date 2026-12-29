@@ -19,20 +19,19 @@ public class AppBackgroundHelper {
                     LauncherActivity.layoutHorizontal ? Settings.KEY_ICON_CORNER_RADIUS_HORIZONTAL : Settings.KEY_ICON_CORNER_RADIUS_VERTICAL,
                     LauncherActivity.layoutHorizontal ? Settings.DEFAULT_ICON_CORNER_RADIUS_HORIZONTAL : Settings.DEFAULT_ICON_CORNER_RADIUS_VERTICAL);
 
-            if (radius > 29) radius = 999;
-            if (radius > 20) radius = 20 + (radius-20)*2;
-            if (radius > 25) radius = 25 + (radius-25)*2;
-
-            int scaling = Compat.getDataStoreEditor().getInt(
-                    Settings.KEY_SCALE_VERTICAL,
-                    Settings.DEFAULT_SCALE_VERTICAL);
-            radius *= scaling;
-            radius /= 100;
-            knownIconCornerRadius = radius;
+            int scaling = LauncherActivity.iconScale > 0 ? LauncherActivity.iconScale : Settings.DEFAULT_SCALE_VERTICAL;
+            knownIconCornerRadius = cornerDp(radius, scaling);
         }
 
         bg.setCornerRadius(knownIconCornerRadius * context.getResources().getDisplayMetrics().density);
         return bg;
+    }
+
+    public static int cornerDp(int radius, int scaling) {
+        if (radius > 29) return scaling;
+        if (radius > 20) radius = 20 + (radius-20)*2;
+        if (radius > 25) radius = 25 + (radius-25)*2;
+        return radius * scaling / 100;
     }
 
     private static int knownIconCornerRadius = -1;

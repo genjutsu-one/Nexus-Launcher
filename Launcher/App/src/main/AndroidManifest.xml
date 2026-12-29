@@ -37,6 +37,7 @@
         tools:ignore="PackageVisibilityPolicy,QueryAllPackagesPermission" />
 
     <!-- For the controller battery widget. Only used if the headset shares the level over bluetooth. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- Lets the controller widget read OVRRemoteService, which knows the controller batteries.
          Not grantable in-app: run  adb shell pm grant com.nexuslauncher.quest android.permission.DUMP -->

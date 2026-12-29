@@ -1,0 +1,15 @@
+<resources>
+    <string name="pref_general">Allmänt</string>
+    <string name="pref_style">Utseende</string>
+    <string name="pref_nav">Navigator</string>
+    <string name="pref_language">Språk</string>
+    <string name="pref_more">Avancerat</string>
+    <string name="pref_search">Sök i inställningar</string>
+    <string name="pref_empty">Inga träffar</string>
+    <string name="pref_updates">Uppdateringar och ändringar</string>
+    <string name="pref_system">Systemspråk</string>
+    <string name="pref_widget_terms">Foto Kontroller Speltid</string>
+    <string name="settings_title">Inställningar</string>
+    <string name="widgets_title">Widgetar</string>
+    <string name="pref_missing_backup">Ingen säkerhetskopia hittades</string>
+</resources>

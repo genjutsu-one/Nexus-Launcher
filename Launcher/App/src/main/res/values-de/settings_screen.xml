@@ -1,0 +1,15 @@
+<resources>
+    <string name="pref_general">Allgemein</string>
+    <string name="pref_style">Darstellung</string>
+    <string name="pref_nav">Navigator</string>
+    <string name="pref_language">Sprache</string>
+    <string name="pref_more">Erweitert</string>
+    <string name="pref_search">Einstellungen suchen</string>
+    <string name="pref_empty">Keine Treffer</string>
+    <string name="pref_updates">Updates und Änderungen</string>
+    <string name="pref_system">Systemsprache</string>
+    <string name="pref_widget_terms">Foto Controller Spielzeit</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="widgets_title">Widgets</string>
+    <string name="pref_missing_backup">Sicherungsdatei nicht gefunden</string>
+</resources>

@@ -14,8 +14,6 @@ import com.threethan.launcher.helper.LaunchExt;
 import com.threethan.launcher.helper.PlatformExt;
 import com.threethan.launcher.helper.QuestGameTuner;
 
-import java.util.Random;
-
 public class SettingsFlipper extends FocusableViewFlinger {
     public SettingsFlipper(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -29,32 +27,18 @@ public class SettingsFlipper extends FocusableViewFlinger {
                 Color.WHITE, Indicator.Style.ALPHA
         ));
         post(() -> {
-            findViewById(R.id.flipperPage0).setOnClickListener(l
-                    -> openUrl(context, R.string.flipper_page_0_link));
             findViewById(R.id.flipperPage1).setOnClickListener(l
                     -> openUrl(context, R.string.flipper_page_1_link));
-            findViewById(R.id.flipperPageTuner).setOnClickListener(l
-                    -> QuestGameTuner.openInfoDialog());
-
-            setAutoAdvanceDelayMs(25);
-            setAutoAdvance(true);
-            setAutoAdvanceDelayMs(8000);
-
-            setCurrentScreenNow(new Random().nextInt() % getScreenCount());
+            View tuner = findViewById(R.id.flipperPageTuner);
+            if (PlatformExt.censorLinking()) {
+                removeView(tuner);
+            } else {
+                tuner.setOnClickListener(l -> QuestGameTuner.openInfoDialog());
+                setAutoAdvanceDelayMs(8000);
+                setAutoAdvance(true);
+            }
+            setCurrentScreenNow(0);
         });
-    }
-
-    @Override
-    protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        // Remove the tuner page for Metastore build (VRC.functional.6)
-        if (PlatformExt.censorLinking()) {
-            post(() -> {
-                View tunerPage = findViewById(R.id.flipperPageTuner);
-                tunerPage.setVisibility(GONE);
-                removeView(tunerPage);
-            });
-        }
     }
 
     private void openUrl(Context context, @StringRes int urlResId) {

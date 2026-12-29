@@ -161,6 +161,7 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
     }
 
     private boolean handleWidgetDrag(@NonNull RecyclerView recycler, @NonNull DragEvent event) {
+        if (event.getLocalState() == this) return handleFolderMove(recycler, event);
         if (event.getLocalState() != WIDGET_DRAG) return false;
         final float density = recycler.getResources().getDisplayMetrics().density;
         switch (event.getAction()) {
@@ -224,6 +225,64 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
         return countApps(position);
     }
 
+    private String movingFolder;
+    private View folderTarget;
+
+    private void restoreFolderPositions(List<ApplicationInfo> list) {
+        Map<String, Integer> positions = new HashMap<>();
+        List<ApplicationInfo> moved = new ArrayList<>();
+        for (ApplicationInfo item : list) {
+            if (!FolderManager.isFolder(item.packageName)) continue;
+            int pos = launcherActivity.getDataStoreEditor().getInt("folderPosition." + item.packageName, -1);
+            if (pos >= 0) {
+                positions.put(item.packageName, pos);
+                moved.add(item);
+            }
+        }
+        if (moved.isEmpty()) return;
+        list.removeAll(moved);
+        moved.sort(java.util.Comparator.comparingInt(item -> positions.get(item.packageName)));
+        for (ApplicationInfo item : moved)
+            list.add(Math.min(list.size(), positions.get(item.packageName)), item);
+    }
+
+    private boolean handleFolderMove(RecyclerView grid, DragEvent event) {
+        int action = event.getAction();
+        if (action == DragEvent.ACTION_DRAG_STARTED) return movingFolder != null;
+        if (folderTarget != null) {
+            folderTarget.setAlpha(1f);
+            folderTarget = null;
+        }
+        if (action == DragEvent.ACTION_DRAG_ENDED) movingFolder = null;
+        if (movingFolder == null || (action != DragEvent.ACTION_DRAG_LOCATION
+                && action != DragEvent.ACTION_DROP)) return true;
+        float x = event.getX(), y = event.getY();
+        if (action == DragEvent.ACTION_DRAG_LOCATION) {
+            boolean horizontal = LauncherActivity.layoutHorizontal;
+            float offset = horizontal ? x : y;
+            int extent = horizontal ? grid.getWidth() : grid.getHeight();
+            int delta = offset < launcherActivity.dp(56) ? -12 :
+                    offset > extent - launcherActivity.dp(56) ? 12 : 0;
+            grid.scrollBy(horizontal ? delta : 0, horizontal ? 0 : delta);
+        }
+        int index = anchorAt(grid, x, y);
+        if (index < 0) return false;
+        if (action == DragEvent.ACTION_DRAG_LOCATION) {
+            folderTarget = grid.findChildViewUnder(x, y);
+            if (folderTarget != null) folderTarget.setAlpha(0.55f);
+            return true;
+        }
+        List<String> order = new ArrayList<>();
+        for (ApplicationInfo item : getCurrentList())
+            if (!isInjectedKey(item.packageName)) order.add(item.packageName);
+        if (!order.remove(movingFolder)) return false;
+        order.add(Math.min(index, order.size()), movingFolder);
+        for (int i = 0; i < order.size(); i++)
+            if (FolderManager.isFolder(order.get(i)))
+                launcherActivity.getDataStoreEditor().putThenRefresh("folderPosition." + order.get(i), i, this::refresh);
+        return true;
+    }
+
     private int countApps(int before) {
         int apps = 0;
         for (int i = 0; i < Math.min(before, getItemCount()); i++) {
@@ -248,13 +307,12 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
             refresh();
             return;
         }
-        WidgetStore.save(launcherActivity.getDataStoreEditor(), widgets);
-        refresh();
+        WidgetStore.save(launcherActivity.getDataStoreEditor(), widgets, this::refresh);
     }
 
     /** Widgets are only shown on the plain app list of the vertical layout */
     private boolean shouldShowWidgets() {
-        return launcherActivity != null && !LauncherActivity.layoutHorizontal && gridSpanCount >= 2
+        return launcherActivity != null && !launcherActivity.isPrivateSpace() && !LauncherActivity.layoutHorizontal && gridSpanCount >= 2
                 && prevFilterText.isEmpty() && !launcherActivity.isEditing()
                 && isAppsTabOnly()
                 && WidgetStore.isEnabled(launcherActivity.getDataStoreEditor());
@@ -264,7 +322,7 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
     private boolean isAppsTabOnly() {
         if (!Boolean.TRUE.equals(LauncherActivity.groupsEnabled)) return true;
         final java.util.Set<String> selected = launcherActivity.settingsManager.getSelectedGroups();
-        final String apps = Settings.getDefaultGroupForType(launcherActivity, App.Type.PHONE);
+        final String apps = SettingsManager.getDefaultGroupFor(App.Type.PHONE);
         return selected.size() == 1 && selected.contains(apps);
     }
 
@@ -454,9 +512,26 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
         }
     }
 
+    private int privateRevision;
+
     @Override
     public synchronized void submitList(@Nullable List<ApplicationInfo> list) {
+        int revision = ++privateRevision;
         if (list != null && launcherActivity != null) {
+            if (!prevFilterText.isEmpty() && launcherActivity.isSearching()) return;
+            // Keep the full sorted list intact for search and for returning apps from the dock.
+            if (launcherActivity.isPrivateSpace()) {
+                list = privateApps();
+                list.removeIf(app -> launcherActivity.isOnDock(app.packageName));
+                SortHandler.sortPrivate(list,sortMode == null ? SortHandler.SortMode.STANDARD : sortMode, sorted -> {
+                    if (revision == privateRevision && launcherActivity.isPrivateSpace()
+                            && prevFilterText.isEmpty()) submitListInternal(sorted);
+                });
+                return;
+            }
+            list = new ArrayList<>(list);
+            list.removeIf(app -> com.threethan.launcher.activity.SafeSpace.hidden(app.packageName) || launcherActivity.isOnDock(app.packageName));
+            restoreFolderPositions(list);
             if (shouldShowWidgets()) {
                 list = packWidgets(list);
             } else {
@@ -487,6 +562,7 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
     }
     protected void updateSortAndGroupsInternal() {
         if (sortMode == null || completeAppSet == null) return;
+        if (launcherActivity.isPrivateSpace()) refresh();
         final SettingsManager sm = SettingsManager.getInstance(launcherActivity);
         final SortHandler.SortMode mode = sortMode;
         final Set<ApplicationInfo> appSet = completeAppSet;
@@ -559,22 +635,52 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
         layoutInflater = activity.getLayoutInflater();
     }
 
-    private static String prevFilterText = "";
-    public synchronized void filterBy(String text, boolean newSearch) {
+    private List<ApplicationInfo> privateApps() {
+        List<ApplicationInfo> apps = new ArrayList<>();
+        if (completeAppSet == null) return apps;
+        var selected = launcherActivity.settingsManager.getSelectedGroups();
+        for (ApplicationInfo app : completeAppSet) {
+            if (!com.threethan.launcher.activity.SafeSpace.hidden(app.packageName)) continue;
+            String group = SettingsManager.getDefaultGroupFor(App.getType(app));
+            if (!Boolean.TRUE.equals(LauncherActivity.groupsEnabled) || selected.isEmpty() || selected.contains(group))
+                apps.add(app);
+        }
+
+        return apps;
+    }
+
+    public void refreshPrivateApps() {
+        ++searchRevision;
+        topSearchResult = null;
+        if (launcherActivity.isSearching() && !prevFilterText.isEmpty()) filterBy(prevFilterText);
+        else refresh();
+        notifyAllChanged();
+    }
+
+    private String prevFilterText = "";
+    private int searchRevision;
+
+    public synchronized void filterBy(String text) {
+        final int revision = ++searchRevision;
+        boolean hadQuery = !prevFilterText.isEmpty();
+        prevFilterText = text;
+        topSearchResult = null;
         if (text.isEmpty()) {
-            prevFilterText = "";
-            updateAppFocus(null, true, FocusSource.SEARCH);
-            refresh();
+            if (hadQuery) {
+                updateAppFocus(null, true, FocusSource.SEARCH);
+                refresh();
+            }
             return;
         }
 
         SettingsManager settingsManager = SettingsManager.getInstance(launcherActivity);
-
-        boolean showHidden = !text.isEmpty() && launcherActivity.getDataStoreEditor().getBoolean(
+        boolean showHidden = launcherActivity.getDataStoreEditor().getBoolean(
                 Settings.KEY_SEARCH_HIDDEN, Settings.DEFAULT_SEARCH_HIDDEN);
 
-        Consumer<List<ApplicationInfo>> onSearchableListReady = newItems -> {
-            newItems.removeIf(ai -> isInjectedKey(ai.packageName));
+        Consumer<List<ApplicationInfo>> onSearchableListReady = results -> {
+            if (revision != searchRevision || !launcherActivity.isSearching()) return;
+            List<ApplicationInfo> newItems = new ArrayList<>(results);
+            newItems.removeIf(ai -> com.threethan.launcher.activity.SafeSpace.hidden(ai.packageName) || isInjectedKey(ai.packageName));
             newItems.removeIf(new SortableFilterPredicate(text).negate());
 
 
@@ -583,7 +689,11 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
                 if (hg != null) newItems.removeIf(ai -> hg.contains(ai.packageName));
             }
 
-            boolean showWeb = !text.isEmpty() && launcherActivity.getDataStoreEditor()
+            if (launcherActivity.isPrivateSpace()) {
+                newItems = privateApps();
+                newItems.removeIf(new SortableFilterPredicate(text).negate());
+            }
+            boolean showWeb = !launcherActivity.isPrivateSpace() && !text.isEmpty() && launcherActivity.getDataStoreEditor()
                     .getBoolean(Settings.KEY_SEARCH_WEB, Settings.DEFAULT_SEARCH_WEB);
 
             // Add search queries
@@ -601,13 +711,6 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
                 newItems.add(youTubeProxy);
 
                 //noinspection ConstantValue
-                if (!PlatformExt.censorLinking() && !BuildConfig.FLAVOR.equals("playstore")) {
-                    final ApplicationInfo apkMirrorProxy = new ApplicationInfo();
-                    apkMirrorProxy.packageName = StringLib.apkMirrorSearchForUrl(text);
-                    newItems.add(apkMirrorProxy);
-                }
-
-                //noinspection ConstantValue
                 if (BuildConfig.FLAVOR.equals("playstore")) {
                     final ApplicationInfo playStoreProxy = new ApplicationInfo();
                     playStoreProxy.packageName = StringLib.playStoreSearchForUrl(text);
@@ -616,24 +719,14 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
             }
 
             topSearchResult = newItems.isEmpty() ? null : newItems.get(0);
-            submitList(new ArrayList<>(newItems), () -> notifyItemChanged(topSearchResult));
+            submitListInternal(newItems);
         };
 
-        boolean reList = !text.startsWith(prevFilterText) || newSearch;
-        prevFilterText = text;
-
-        if (reList) {
-            SortHandler.getVisibleAppsSorted(
-                    settingsManager,
-                    false,
-                    appList,
-                    SortHandler.SortMode.SEARCH,
-                    onSearchableListReady
-            );
-        } else {
-            onSearchableListReady.accept(new ArrayList<>(getCurrentList()));
-        }
+        // Search all installed apps without changing the saved selection or grid sort order.
+        if (completeAppSet != null) SortHandler.getVisibleAppsSorted(
+                settingsManager, false, completeAppSet, SortHandler.SortMode.SEARCH, onSearchableListReady);
     }
+
     public void setLauncherActivity(LauncherActivity val) {
         launcherActivity = val;
     }
@@ -669,6 +762,7 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
     }
 
     public void updateSelectedGroups() {
+        if (launcherActivity.isPrivateSpace()) refresh();
         updateSortAndGroupsInternal();
     }
 
@@ -707,8 +801,8 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
                         launcherActivity.addSelectedAppsToFolder(holder.app.packageName);
                     else launcherActivity.openFolder(holder.app.packageName);
                 } else if (getEditMode()) {
-                    boolean selected = launcherActivity.selectApp(holder.app.packageName);
-                    holder.view.animate().alpha(selected ? 0.5f : 1).setDuration(150).start();
+                    launcherActivity.selectApp(holder.app.packageName);
+                    updateSelected(holder);
                 } else {
                     boolean fullAnimation = LaunchExt.launchApp(launcherActivity, holder.app);
                     animateOpen(holder, fullAnimation);
@@ -718,8 +812,11 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
         holder.view.setOnLongClickListener(view -> {
             if (holder.app == null || holder.app.packageName == null) return false;
             if (FolderManager.isFolder(holder.app.packageName)) {
-                launcherActivity.openFolder(holder.app.packageName);
-                return true;
+                movingFolder = holder.app.packageName;
+                boolean started = view.startDragAndDrop(ClipData.newPlainText("folder", movingFolder),
+                        new View.DragShadowBuilder(view), this, 0);
+                if (!started) movingFolder = null;
+                return started;
             }
             // Edit mode: a long press opens the details editor directly
             if (getEditMode()) {
@@ -836,9 +933,9 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
     private void updateSelected(AppViewHolderExt holder) {
         if (holder.app == null || holder.app.packageName == null) return;
         boolean selected = launcherActivity.isSelected(holder.app.packageName);
-        if (selected != holder.view.getAlpha() < 0.9) {
-            holder.view.animate().alpha(selected ? 0.5f : 1).setDuration(150).start();
-        }
+        holder.view.setAlpha(1f);
+        holder.imageView.setForeground(selected ? holder.view.getContext().getDrawable(
+                R.drawable.edit_selected_icon) : null);
 
         // Top search result
         if (topSearchResult != null && holder.app != null
@@ -900,6 +997,7 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
             }
 
             if (LauncherActivity.shouldReduceMotion()) {
+                if (holder.app == null || launcherActivity.isSelected(holder.app.packageName)) return;
                 holder.imageView.setForeground(focused ?
                         holder.view.getContext().getDrawable(R.drawable.lc_fg_focused) : null);
                 return;
@@ -1029,16 +1127,5 @@ public class LauncherAppsAdapter extends AppsAdapter<LauncherAppsAdapter.AppView
     public static void animateClose(LauncherActivity launcherActivity) {
         View openAnim = launcherActivity.rootView.findViewById(R.id.openAnim);
         openAnim.post(() -> openAnim.setVisibility(View.GONE));
-    }
-
-    @Override
-    protected void onIconChanged(AppViewHolderExt holder, Drawable icon, String packageName) {
-        if (holder.imageView instanceof LauncherAppImageView li) {
-            // Call immediate since LauncherAppImageView loads off the main thread
-            if (Objects.equals(holder.app.packageName, packageName))
-                li.setImageDrawable(icon);
-        } else {
-            super.onIconChanged(holder, icon, packageName);
-        }
     }
 }

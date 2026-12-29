@@ -1,0 +1,15 @@
+<resources>
+    <string name="pref_general">Generelt</string>
+    <string name="pref_style">Udseende</string>
+    <string name="pref_nav">Navigator</string>
+    <string name="pref_language">Sprog</string>
+    <string name="pref_more">Avanceret</string>
+    <string name="pref_search">Søg i indstillinger</string>
+    <string name="pref_empty">Ingen resultater</string>
+    <string name="pref_updates">Opdateringer og ændringer</string>
+    <string name="pref_system">Systemsprog</string>
+    <string name="pref_widget_terms">Foto Controllere Spilletid</string>
+    <string name="settings_title">Indstillinger</string>
+    <string name="widgets_title">Widgets</string>
+    <string name="pref_missing_backup">Sikkerhedskopi ikke fundet</string>
+</resources>

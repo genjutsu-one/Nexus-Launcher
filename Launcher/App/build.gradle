@@ -16,8 +16,8 @@ android {
         compileSdk = 36
         minSdkVersion 24
         targetSdkVersion 37
-        versionCode 1406
-        versionName "1.4.6"
+        versionCode 2310
+        versionName "2.3.1"
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -59,6 +59,7 @@ android {
 }
 dependencies {
     implementation 'com.google.code.gson:gson:2.14.0'
+    implementation 'com.google.crypto.tink:tink-android:1.18.0'
 
     implementation 'androidx.datastore:datastore-preferences-rxjava3:1.2.1'
     implementation 'androidx.recyclerview:recyclerview:1.4.0'

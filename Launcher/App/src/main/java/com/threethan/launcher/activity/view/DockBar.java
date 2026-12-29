@@ -157,32 +157,47 @@ public class DockBar extends FrameLayout {
         if (!(getParent() instanceof View)) return;
         int w = ((View) getParent()).getWidth();
         if (w <= 0) return;
-        int avail = w - 2 * a.dp(24) - 2 * a.dp(PADX_DP);
+        int avail = w - 2 * a.dp(24) - 2 * a.dp(PADX_DP) - (a.isPrivateSpace() ? slot() : 0);
         int n = Math.max(MIN_VISIBLE, Math.min(MAX, avail / slot()));
         if (n == cap) return;
         cap = n;
+        refreshGrid();
         rebuild();
         animateWidth();
         layoutSlots(false);
         invalidate();
     }
 
+    public boolean showsPackage(String pkg) {
+        int index = order.indexOf(pkg);
+        return index >= 0 && index < shownCount();
+    }
+
+    private void refreshGrid() {
+        a.post(() -> {
+            if (isAttachedToWindow() && !a.isSearching() && a.getAppAdapter() != null)
+                a.getAppAdapter().refresh();
+        });
+    }
+
     private int shownCount() { return Math.min(order.size(), cap); }
 
     private int slot() { return a.dp(ICON_DP + GAP_DP); }
 
+    private ImageView plus;
+    private String dockKey() { return a.isPrivateSpace() ? KEY + "_private" : KEY; }
     private void loadOrder() {
         order.clear();
-        for (String p : a.getDataStoreEditor().getString(KEY, "").split("\n"))
-            if (!p.isEmpty() && !order.contains(p) && order.size() < MAX) order.add(p);
+        for (String p : a.getDataStoreEditor().getString(dockKey(), "").split("\n"))
+            if (!p.isEmpty() && com.threethan.launcher.activity.SafeSpace.hidden(p) == a.isPrivateSpace() && !order.contains(p) && order.size() < MAX) order.add(p);
     }
 
     private void save() {
-        a.getDataStoreEditor().putString(KEY, String.join("\n", order));
+        a.getDataStoreEditor().putString(dockKey(), String.join("\n", order));
     }
 
     private boolean shouldShow() {
-        return !order.isEmpty() && !a.isSearching() && !a.isEditing();
+        return (a.isPrivateSpace() || !order.isEmpty()) && !a.isSearching() && !a.isEditing();
     }
 
     public int getReservedHeight() {
@@ -216,9 +231,12 @@ public class DockBar extends FrameLayout {
         infos.clear();
         for (ApplicationInfo i : PlatformExt.listInstalledApps(a)) infos.put(i.packageName, i);
         if (!dragging) {
+            List<String> previous = new ArrayList<>(order);
             loadOrder();
+            updateCapacity();
             if (PlatformExt.installedApps != null && !PlatformExt.installedApps.isEmpty()
                     && order.removeIf(p -> !infos.containsKey(p))) save();
+            if (!previous.equals(order)) refreshGrid();
         }
         rebuild();
         animateWidth();
@@ -236,7 +254,7 @@ public class DockBar extends FrameLayout {
     }
 
     private void animateWidth() {
-        float target = dragging ? cap : shownCount();
+        float target = (dragging ? cap : shownCount()) + (a.isPrivateSpace() ? 1 : 0);
         if (target == shownSlots) return;
         if (widthAnimator != null) widthAnimator.cancel();
         widthAnimator = ValueAnimator.ofFloat(shownSlots, target);
@@ -256,6 +274,10 @@ public class DockBar extends FrameLayout {
         for (String p : new ArrayList<>(views.keySet())) {
             if (want.contains(p)) continue;
             ImageView old = views.remove(p);
+            if (com.threethan.launcher.activity.SafeSpace.hidden(p) != a.isPrivateSpace()) {
+                removeView(old);
+                continue;
+            }
             old.animate().alpha(0f).scaleX(0.5f).scaleY(0.5f).setDuration(160)
                     .withEndAction(() -> removeView(old)).start();
         }
@@ -269,6 +291,22 @@ public class DockBar extends FrameLayout {
     }
 
     private void layoutSlots(boolean animate) {
+        if (a.isPrivateSpace()) {
+            if (plus == null) {
+                plus = new ImageView(a);
+                plus.setImageResource(android.R.drawable.ic_input_add);
+                plus.setColorFilter(0xFFFFFFFF);
+                plus.setBackgroundResource(com.threethan.launcher.R.drawable.st_btn_tonal);
+                plus.setContentDescription("Safe Mode");
+                plus.setFocusable(true);
+                plus.setOnClickListener(v -> a.privateMenu());
+                addView(plus,new LayoutParams(a.dp(ICON_DP),a.dp(ICON_DP)));
+            }
+            plus.setTranslationX((dragging ? cap : shownCount()) * slot());
+        } else if (plus != null) {
+            removeView(plus);
+            plus = null;
+        }
         List<String> preview = new ArrayList<>(order.subList(0, shownCount()));
         if (dragPkg != null) preview.remove(dragPkg);
         boolean replace = dragging && !dragFromDock && dragPkg != null
@@ -494,5 +532,6 @@ public class DockBar extends FrameLayout {
         animateWidth();
         layoutSlots(true);
         updateState();
+        if (wasFromDock || wasDropped) refreshGrid();
     }
 }

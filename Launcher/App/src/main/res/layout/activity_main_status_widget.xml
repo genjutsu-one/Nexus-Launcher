@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/statusRow"
     android:layout_width="wrap_content"
     android:layout_height="match_parent"
     android:paddingStart="15dp"
@@ -14,6 +15,7 @@
         android:gravity="center"/>
 
     <com.threethan.launcher.activity.view.status.WifiStatusIndicator
+        android:id="@+id/statusWifi"
         android:layout_marginStart="4dp"
         android:layout_marginEnd="3dp"
         android:layout_width="16dp"
@@ -28,7 +30,16 @@
         android:contentDescription="@string/vpn_active"
         android:visibility="gone" />
 
+    <com.threethan.launcher.activity.view.status.BluetoothStatusIndicator
+        android:id="@+id/statusBluetooth"
+        android:layout_width="17dp"
+        android:layout_height="19dp"
+        android:layout_marginHorizontal="3dp"
+        android:contentDescription="Bluetooth"
+        android:visibility="gone" />
+
     <com.threethan.launcher.activity.view.status.BatteryLevelView
+        android:id="@+id/statusBattery"
         android:layout_marginStart="1.6dp"
         android:layout_width="32dp"
         android:layout_height="21dp"/>

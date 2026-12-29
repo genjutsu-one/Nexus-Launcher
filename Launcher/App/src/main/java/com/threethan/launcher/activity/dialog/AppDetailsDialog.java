@@ -35,7 +35,6 @@ import com.threethan.launchercore.util.App;
 import com.threethan.launchercore.util.CustomDialog;
 import com.threethan.launchercore.util.LcDialog;
 import com.threethan.launchercore.util.Platform;
-import com.threethan.launchercore.view.LcToolTipHelper;
 
 import java.io.File;
 import java.util.Objects;
@@ -81,12 +80,6 @@ public class AppDetailsDialog extends LcDialog<LauncherActivity> {
             packageInfo = a.getPackageManager().getPackageInfo(app.packageName, 0);
             TextView packageVersionTextView = dialog.findViewById(R.id.packageVersion);
             packageVersionTextView.setText(packageInfo.versionName);
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                View pnv = dialog.findViewById(R.id.packageNameAndVersion);
-                LcToolTipHelper.init(pnv, packageInfo.packageName
-                        + "\n" + packageInfo.versionName);
-            }
 
             packageVersionTextView.setOnClickListener(v -> {
                 LcDialog.toast(packageInfo.versionName);
@@ -332,11 +325,13 @@ public class AppDetailsDialog extends LcDialog<LauncherActivity> {
 
     public static void onImageSelected(@NonNull Bitmap bitmap,
                                        ImageView selectedImageView, LauncherActivity launcherActivity) {
-        bitmap = ImageLib.getResizedBitmap(bitmap, IconLoader.SAVED_ICON_HEIGHT);
+        int limit = App.isBanner(imageApp) ? IconLoader.BANNER_WIDTH : IconLoader.SAVED_ICON_HEIGHT;
+        if (Math.max(bitmap.getWidth(), bitmap.getHeight()) > limit)
+            bitmap = ImageLib.getResizedBitmap(bitmap, limit);
         ImageLib.saveBitmap(bitmap, customIconFile);
         selectedImageView.setImageBitmap(bitmap);
 
-        IconLoader.cachedIcons.remove(IconLoader.cacheName(imageApp));
+        IconLoader.invalidate(imageApp);
         launcherActivity.launcherService.forEachActivity(a -> {
             if (a.getAppAdapter() != null) a.getAppAdapter().notifyItemChanged(imageApp);
         });

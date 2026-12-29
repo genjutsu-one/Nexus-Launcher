@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Shows how much time was spent in games over the past week, with a small bar chart.
+ * Shows how much time was spent in games since Monday, with a small bar chart.
  * Data comes from Android usage stats, so it needs the same permission as playtime labels.
  */
 public class ActivityWidgetView extends LauncherWidgetView {
@@ -32,6 +32,7 @@ public class ActivityWidgetView extends LauncherWidgetView {
     private static final int SOFT = 0xB8FFFFFF;
 
     private long[] daily = new long[DAYS];
+    private int today;
     private long recentTotal;
     private long allTime;
     private String topName;
@@ -54,8 +55,7 @@ public class ActivityWidgetView extends LauncherWidgetView {
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (preview) refreshData();
-        else poll.run();
+        poll.run();
     }
 
     @Override
@@ -67,16 +67,6 @@ public class ActivityWidgetView extends LauncherWidgetView {
     @Override
     public void refreshData() {
         buildDayLabels();
-        if (preview) {
-            daily = new long[]{7800, 2700, 11100, 4800, 0, 16200, 10200};
-            recentTotal = 0;
-            for (long v : daily) recentTotal += v;
-            allTime = 312L * 3600;
-            topName = getContext().getString(R.string.widget_sample_game);
-            permitted = true;
-            invalidate();
-            return;
-        }
         if (loading) return;
         loading = true;
 
@@ -84,7 +74,7 @@ public class ActivityWidgetView extends LauncherWidgetView {
             PlaytimeHelper.GameStats stats = null;
             String top = null;
             try {
-                stats = PlaytimeHelper.getGameStats(collectGamePackages(), DAYS);
+                stats = PlaytimeHelper.getGameStats(collectGamePackages());
                 if (stats != null && stats.topPackage != null) top = labelOf(stats.topPackage);
             } catch (Exception ignored) {}
 
@@ -94,6 +84,7 @@ public class ActivityWidgetView extends LauncherWidgetView {
                 loading = false;
                 permitted = result != null;
                 if (result != null) {
+                    today = result.today;
                     daily = result.daily;
                     recentTotal = result.recentTotal;
                     allTime = result.allTime;
@@ -113,7 +104,7 @@ public class ActivityWidgetView extends LauncherWidgetView {
         for (ApplicationInfo app : new ArrayList<>(installed)) {
             App.Type type = App.getType(app);
             boolean isGame = vr ? type == App.Type.VR : (type == App.Type.PHONE || type == App.Type.TV);
-            if (isGame) packages.add(app.packageName);
+            if (isGame && !com.threethan.launcher.activity.SafeSpace.hidden(app.packageName)) packages.add(app.packageName);
         }
         return packages;
     }
@@ -132,7 +123,7 @@ public class ActivityWidgetView extends LauncherWidgetView {
         Locale locale = getResources().getConfiguration().getLocales().get(0);
         SimpleDateFormat format = new SimpleDateFormat("EEEEE", locale);
         Calendar day = Calendar.getInstance();
-        day.add(Calendar.DAY_OF_YEAR, -(DAYS - 1));
+        day.add(Calendar.DAY_OF_YEAR, -((day.get(Calendar.DAY_OF_WEEK) + 7 - Calendar.MONDAY) % 7));
         for (int i = 0; i < DAYS; i++) {
             dayLabels[i] = format.format(day.getTime()).toUpperCase(locale);
             day.add(Calendar.DAY_OF_YEAR, 1);
@@ -218,7 +209,7 @@ public class ActivityWidgetView extends LauncherWidgetView {
             y = drawStat(canvas, getContext().getString(R.string.widget_activity_all),
                     formatDuration(allTime), pad, w - pad, y);
             y = drawStat(canvas, getContext().getString(R.string.widget_activity_today),
-                    formatDuration(daily[DAYS - 1]), pad, w - pad, y);
+                    formatDuration(daily[today]), pad, w - pad, y);
             y = drawStat(canvas, getContext().getString(R.string.widget_activity_top),
                     topName == null ? "—" : topName, pad, w - pad, y);
         }
@@ -240,7 +231,7 @@ public class ActivityWidgetView extends LauncherWidgetView {
         statsTop = drawStat(canvas, getContext().getString(R.string.widget_activity_all),
                 formatDuration(allTime), pad, pad + leftW, statsTop);
         drawStat(canvas, getContext().getString(R.string.widget_activity_today),
-                formatDuration(daily[DAYS - 1]), pad, pad + leftW, statsTop);
+                formatDuration(daily[today]), pad, pad + leftW, statsTop);
 
         drawChart(canvas, w * 0.48f, pad, w - pad, h - pad);
     }
@@ -282,7 +273,7 @@ public class ActivityWidgetView extends LauncherWidgetView {
         return top + dp(22);
     }
 
-    /** Seven rounded bars, one per day, with today highlighted */
+    /** Monday to Sunday, with today highlighted. */
     private void drawChart(Canvas canvas, float left, float top, float right, float bottom) {
         final float labelHeight = dp(16);
         final float baseline = bottom - labelHeight;
@@ -291,18 +282,57 @@ public class ActivityWidgetView extends LauncherWidgetView {
         final float gap = (areaWidth - barWidth * DAYS) / (DAYS - 1);
         final float maxHeight = Math.max(barWidth, baseline - top);
 
-        long max = 0;
+        // Keep short sessions near the baseline, then expand in whole-hour steps.
+        long max = 2 * 3600L;
         for (long v : daily) max = Math.max(max, v);
+        max = ((max + 3599) / 3600) * 3600;
 
+        float previousY = baseline;
         for (int i = 0; i < DAYS; i++) {
             float x = left + i * (barWidth + gap);
-            boolean today = i == DAYS - 1;
-            float barHeight = max > 0 ? Math.max(barWidth, maxHeight * daily[i] / max) : barWidth;
-            int color = today ? WHITE : (daily[i] == 0 ? 0x2EFFFFFF : 0x69FFFFFF);
-            fillRound(canvas, x, baseline - barHeight, x + barWidth, baseline, barWidth / 2f, color);
+            boolean current = i == today;
+            boolean meter = config.style == WidgetConfig.METER;
+            boolean line = config.style == WidgetConfig.MINIMAL;
+            float radius = meter ? dp(1) : barWidth / 2f;
+            float height = daily[i] > 0 ? Math.max(dp(4), maxHeight * daily[i] / max) : 0;
+            int color = current ? WHITE : config.colorAccent();
+            float cx = x + barWidth / 2f;
+            if (line) {
+                float y = baseline - dp(3) - height * (maxHeight - dp(6)) / maxHeight;
+                if (i > 0 && i <= today && daily[i - 1] > 0 && daily[i] > 0) {
+                    Paint pen = scratchPaint();
+                    pen.setStrokeWidth(dp(2));
+                    pen.setColor(config.colorAccent());
+                    canvas.drawLine(cx - barWidth - gap, previousY, cx, y, pen);
+                }
+                scratchPaint().setColor(i > today ? 0x55FFFFFF : color);
+                canvas.drawCircle(cx, y, dp(current ? 3.5f : 2), scratchPaint());
+                previousY = y;
+            } else if (config.style == WidgetConfig.OUTLINE) {
+                int dots = Math.max(3, (int) (maxHeight / dp(10)));
+                float step = maxHeight / dots;
+                float r = Math.min(barWidth, step) * 0.34f;
+                for (int tick = 0; tick < dots; tick++) {
+                    scratchPaint().setColor(tick * step < height ? color : 0x33FFFFFF);
+                    canvas.drawCircle(cx, baseline - (tick + 0.5f) * step, r, scratchPaint());
+                }
+            } else if (meter) {
+                int ticks = Math.max(3, (int) (maxHeight / dp(8)));
+                float step = maxHeight / ticks;
+                for (int tick = 0; tick < ticks; tick++) {
+                    float y = baseline - tick * step;
+                    fillRound(canvas, x, y - step + dp(1), x + barWidth, y, radius,
+                            tick * step < height ? color : 0x22FFFFFF);
+                }
+            } else {
+                fillRound(canvas, x, baseline - maxHeight, x + barWidth, baseline,
+                        radius, current ? 0x55FFFFFF : i > today ? 0x12FFFFFF : 0x28FFFFFF);
+                if (height > 0) fillRound(canvas, x, baseline - height,
+                        x + barWidth, baseline, radius, color);
+            }
 
-            drawTextBaseline(canvas, dayLabels[i], x + barWidth / 2f, bottom - dp(3), 10, today,
-                    today ? WHITE : 0x8CFFFFFF, Paint.Align.CENTER);
+            drawTextBaseline(canvas, dayLabels[i], x + barWidth / 2f, bottom - dp(3), 10, current,
+                    current ? WHITE : i > today ? 0x66FFFFFF : 0xCCFFFFFF, Paint.Align.CENTER);
         }
     }
 }

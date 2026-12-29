@@ -78,29 +78,29 @@ public abstract class PlaytimeHelper {
 
     /** Play time summary for a set of apps, used by the activity widget */
     public static class GameStats {
-        /** Seconds played on each of the last days, oldest first. The last entry is today. */
-        public long[] daily;
+        /** Seconds played Monday through Sunday in the local calendar week. */
+        public final long[] daily = new long[7];
+        public int today;
         public long recentTotal;
         public long allTime;
         public String topPackage;
         public long topSeconds;
         /** Seconds each app was used today */
-        final Map<String, Long> dailyByPackageToday = new HashMap<>();
+
     }
 
     /**
-     * Collects play time of the given apps over the last few days, plus their all-time total.
+     * Collects play time of the given apps since Monday, plus their all-time total.
      * Slow: call off the main thread.
      * @return Stats, or null if usage access hasn't been granted
      */
-    public static GameStats getGameStats(Collection<String> packageNames, int days) {
+    public static synchronized GameStats getGameStats(Collection<String> packageNames) {
         if (!hasUsagePermission()) return null;
         UsageStatsManager usageStatsManager = (UsageStatsManager)
                 Core.context().getSystemService(Context.USAGE_STATS_SERVICE);
         if (usageStatsManager == null) return null;
 
         GameStats stats = new GameStats();
-        stats.daily = new long[days];
         Map<String, Long> perPackage = new HashMap<>();
 
         Calendar dayStart = Calendar.getInstance();
@@ -108,24 +108,31 @@ public abstract class PlaytimeHelper {
         dayStart.set(Calendar.MINUTE, 0);
         dayStart.set(Calendar.SECOND, 0);
         dayStart.set(Calendar.MILLISECOND, 0);
-        dayStart.add(Calendar.DAY_OF_YEAR, -(days - 1));
+        stats.today = (dayStart.get(Calendar.DAY_OF_WEEK) + 7 - Calendar.MONDAY) % 7;
+        dayStart.add(Calendar.DAY_OF_YEAR, -stats.today);
 
-        for (int i = 0; i < days; i++) {
+        for (int i = 0; i <= stats.today; i++) {
             long start = dayStart.getTimeInMillis();
             dayStart.add(Calendar.DAY_OF_YEAR, 1);
             long end = Math.min(dayStart.getTimeInMillis(), System.currentTimeMillis() + 1);
 
             Map<String, UsageStats> dayStats = usageStatsManager.queryAndAggregateUsageStats(start, end);
-            if (dayStats == null) continue;
-            for (String pkg : packageNames) {
-                UsageStats usage = dayStats.get(pkg);
-                if (usage == null) continue;
-                long seconds = usage.getTotalTimeInForeground() / 1000;
+            Map<String, Long> live = foregroundSeconds(usageStatsManager, start, end, packageNames);
+            // Seven rotating slots. A partial OS query must not erase a previously observed session.
+            var cache = Core.context().getSharedPreferences("game_day_" + i, Context.MODE_PRIVATE);
+            boolean sameDate = cache.getLong("date", -1) == start;
+            var editor = cache.edit();
+            if (!sameDate) editor.clear().putLong("date", start);
+            for (String pkg : new HashSet<>(packageNames)) {
+                UsageStats usage = dayStats == null ? null : dayStats.get(pkg);
+                long recorded = usage == null ? 0 : usage.getTotalTimeInForeground() / 1000;
+                long prior = sameDate ? cache.getLong("pkg." + pkg, 0) : 0;
+                long seconds = Math.max(prior, Math.max(recorded, live.getOrDefault(pkg, 0L)));
+                if (seconds > prior) editor.putLong("pkg." + pkg, seconds);
                 stats.daily[i] += seconds;
                 perPackage.merge(pkg, seconds, Long::sum);
-                if (i == days - 1) stats.dailyByPackageToday.put(pkg, seconds);
             }
-            if (i == days - 1) addLiveToday(usageStatsManager, start, end, packageNames, stats, perPackage);
+            editor.apply();
             stats.recentTotal += stats.daily[i];
         }
 
@@ -139,22 +146,16 @@ public abstract class PlaytimeHelper {
         return stats;
     }
 
-    /**
-     * The daily totals from the system are only written to disk now and then, so they lag behind
-     * by a while. Today is therefore also counted from the raw foreground events, which are live;
-     * whichever number is higher is the more recent one.
-     */
     @SuppressWarnings("deprecation")
-    private static void addLiveToday(UsageStatsManager usageStatsManager, long start, long end,
-                                     Collection<String> packageNames, GameStats stats,
-                                     Map<String, Long> perPackage) {
+    private static Map<String, Long> foregroundSeconds(UsageStatsManager usageStatsManager,
+            long start, long end, Collection<String> packageNames) {
         Set<String> wanted = new HashSet<>(packageNames);
         Map<String, Long> millis = new HashMap<>();
         Map<String, Long> openSince = new HashMap<>();
         Map<String, Integer> openCount = new HashMap<>();
 
         UsageEvents events = usageStatsManager.queryEvents(start, end);
-        if (events == null) return;
+        if (events == null) return millis;
         UsageEvents.Event event = new UsageEvents.Event();
         while (events.hasNextEvent()) {
             events.getNextEvent(event);
@@ -174,18 +175,8 @@ public abstract class PlaytimeHelper {
         for (Map.Entry<String, Integer> entry : openCount.entrySet())
             if (entry.getValue() > 0) millis.merge(entry.getKey(), end - openSince.get(entry.getKey()), Long::sum);
 
-        // Per app, keep the larger of the two readings for today
-        long todayTotal = 0;
-        Set<String> seen = new HashSet<>(millis.keySet());
-        for (String pkg : seen) {
-            long live = millis.get(pkg) / 1000;
-            long recorded = stats.dailyByPackageToday.getOrDefault(pkg, 0L);
-            long best = Math.max(live, recorded);
-            if (best > recorded) perPackage.merge(pkg, best - recorded, Long::sum);
-            stats.dailyByPackageToday.put(pkg, best);
-        }
-        for (long seconds : stats.dailyByPackageToday.values()) todayTotal += seconds;
-        stats.daily[stats.daily.length - 1] = todayTotal;
+        millis.replaceAll((pkg, ms) -> ms / 1000);
+        return millis;
     }
 
     public static Long getLastOpenedTime(String pkgName) {

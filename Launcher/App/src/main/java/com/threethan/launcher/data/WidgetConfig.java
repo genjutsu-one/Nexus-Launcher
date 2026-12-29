@@ -30,16 +30,15 @@ public class WidgetConfig {
     /** Allowed sizes as {columns, rows} */
     public static final int[][] SIZES = {{1, 2}, {2, 1}, {2, 2}, {2, 3}, {3, 2}};
     public static final int MAX_COLUMNS = 3;
-    public static final int MAX_WIDGETS = 12;
 
     /** Gradient start, gradient end, light accent used for charts and rings */
     public static final int[][] THEME_COLORS = {
-            {0xFF5B6CFF, 0xFFA06BFF, 0xFFD3D9FF}, // Aurora
-            {0xFFFF8A4C, 0xFFFF3D77, 0xFFFFD9C2}, // Sunset
-            {0xFF0EA5E9, 0xFF2D5BE3, 0xFFC4ECFF}, // Ocean
-            {0xFF12B981, 0xFF0B7A73, 0xFFB5F5DA}, // Emerald
+            {0xFF465AD8, 0xFF7541CC, 0xFFD3D9FF}, // Aurora
+            {0xFFE44457, 0xFFBA175B, 0xFFFFDCE6}, // Sunset
+            {0xFF087FC4, 0xFF234AC0, 0xFFC4ECFF}, // Ocean
+            {0xFF008B71, 0xFF00665F, 0xFFB5F5DA}, // Emerald
             {0xFF3E445E, 0xFF161926, 0xFFA3ADFF}, // Graphite
-            {0xFFD946EF, 0xFF7436E8, 0xFFF7D6FF}, // Orchid
+            {0xFFB42BC3, 0xFF6426C8, 0xFFF7D6FF}, // Orchid
     };
     public static final int[] THEME_NAMES = {
             R.string.widget_theme_aurora,
@@ -54,6 +53,22 @@ public class WidgetConfig {
     public int type;
     public int cols;
     public int rows;
+    public static final int GRADIENT = 0, MINIMAL = 1, OUTLINE = 2, METER = 3;
+    public static final int BAR = 0, RING = 1, RING_PERCENT = 2, SEGMENTS = 3;
+    public static final int[] CHARGE_STYLES = {
+            R.string.widget_charge_bar, R.string.widget_charge_ring,
+            R.string.widget_charge_ring_percent, R.string.widget_charge_segments
+    };
+    public static final int[] ACTIVITY_STYLES = {
+            R.string.widget_chart_bars, R.string.widget_chart_line,
+            R.string.widget_chart_dots, R.string.widget_charge_segments
+    };
+    public static final int[] STYLE_NAMES = {
+            R.string.widget_style_gradient, R.string.widget_style_minimal,
+            R.string.widget_style_outline, R.string.widget_style_meter
+    };
+    public int style = GRADIENT;
+    public boolean showHands = true;
     public int theme;
     /** How many apps come before this widget in the grid. 0 puts it at the very top. */
     public int anchor = 0;
@@ -91,6 +106,8 @@ public class WidgetConfig {
         o.put("cols", cols);
         o.put("rows", rows);
         o.put("theme", theme);
+        o.put("style", style);
+        o.put("hands", showHands);
         o.put("anchor", anchor);
         return o;
     }
@@ -111,6 +128,9 @@ public class WidgetConfig {
 
         int theme = Math.max(0, Math.min(THEME_COLORS.length - 1, o.optInt("theme", 0)));
         WidgetConfig config = new WidgetConfig(id, type, cols, rows, theme);
+        int style = o.optInt("style", GRADIENT);
+        if (style >= 0 && style < STYLE_NAMES.length) config.style = style;
+        config.showHands = o.optBoolean("hands", true);
         config.anchor = Math.max(0, o.optInt("anchor", 0));
         return config;
     }

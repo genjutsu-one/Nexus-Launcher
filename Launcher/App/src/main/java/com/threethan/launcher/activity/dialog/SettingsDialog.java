@@ -5,7 +5,6 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.os.Build;
 import android.view.View;
-import android.view.animation.Interpolator;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.CompoundButton;
@@ -33,7 +32,6 @@ import com.threethan.launchercore.util.App;
 import com.threethan.launchercore.util.LcDialog;
 import com.threethan.launchercore.util.Platform;
 
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -51,103 +49,51 @@ import java.util.function.Consumer;
  */
 @SuppressLint("UseSwitchCompatOrMaterialCode")
 
-public class SettingsDialog extends LcDialog<LauncherActivity> {
+public class SettingsDialog {
     private static boolean clearedLabel;
     private static boolean clearedIconCache;
     private static boolean clearedIconCustom;
     private static boolean clearedSort;
     private static boolean clearedGroups;
-    private static WeakReference<AlertDialog> instance;
-    private static WeakReference<AlertDialog> advancedInstance;
-    private WeakReference<Switch> darkSwitchRef;
+    private final LauncherActivity a;
+    private final SettingsScreen screen;
 
-    /**
-     * Creates a settings dialog. Make sure to call show()!
-     * @param launcherActivity Parent LauncherActivity instance
-     */
-    public SettingsDialog(LauncherActivity launcherActivity) {
-        super(launcherActivity, R.layout.dialog_settings);
+    public SettingsDialog(LauncherActivity activity) {
+        a = activity;
+        screen = new SettingsScreen(a, this);
     }
 
-    @SuppressLint("SetTextI18n")
-    public AlertDialog show() {
-        if (instance != null && instance.get() != null) try {
-            instance.get().dismiss();
-        } catch (Exception ignored) {}
+    public void show() {
+        screen.show(SettingsScreen.Page.GENERAL);
+    }
 
-        AlertDialog dialog = super.show();
-        if (dialog == null) return null;
-        applyModernWindow(dialog);
-        instance = new WeakReference<>(dialog);
+    public void showLanguage() {
+        screen.show(SettingsScreen.Page.LANGUAGE);
+    }
 
-        a.settingsVisible = true;
-
-        dialog.setOnDismissListener(dialogInterface -> a.settingsVisible = false);
-        View dismiss = dialog.findViewById(R.id.dismissButton);
-        dismiss.setOnClickListener(view -> dialog.dismiss());
-        dismiss.post(dismiss::requestFocus);
-
-        ((TextView) dialog.findViewById(R.id.versionLabel)).setText('v' + BuildConfig.VERSION_NAME);
-
-        // Addons
-        View addonsButton = dialog.findViewById(R.id.addonsButton);
-        if (!Platform.isQuest() || PlatformExt.censorUtilities() || PlatformExt.censorLinking()) {
-            addonsButton.setVisibility(View.GONE);
-        } else {
-            addonsButton.setOnClickListener(view -> {
-                new AddonManagerDialog(a).show();
-                dialog.dismiss();
-            });
-        }
-        //noinspection ConstantValue
-        if (Platform.isQuest() && BuildConfig.FLAVOR.equals("sideload")) {
-            a.getDataStoreEditor().getBoolean(Settings.KEY_SEEN_ADDONS, false, v -> {
-                if (!v) {
-                    int duration = 800 * 6; // 3 full shakes
-                    addonsButton.post(() -> addonsButton.animate().rotation(7f)
-                            .setInterpolator((Interpolator) a -> (float) Math.sin(a * Math.PI * duration / 160)
-                                    * (float) Math.pow(Math.max(Math.sin(a * Math.PI * duration / 800), 0), 3))
-                            .setDuration(duration).start());
-                    addonsButton.post(() -> dialog.findViewById(R.id.addonsAttract).setVisibility(View.VISIBLE));
-                }
-            });
-        }
-
+    void bindGeneral(View dialog) {
         // Edit
-        Switch editSwitch = dialog.findViewById(R.id.editModeSwitch);
-        editSwitch.setOnClickListener(view1 -> {
+        TextView editButton = dialog.findViewById(R.id.editModeButton);
+        if (a.isEditing()) editButton.setText(R.string.edit_done);
+        editButton.setOnClickListener(v -> {
+            screen.close();
+            if (!a.isEditing()) {
+                ArrayList<String> groups = a.settingsManager.getAppGroupsSorted(true);
+                if (groups.size() > 1)
+                    a.settingsManager.setSelectedGroups(new HashSet<>(java.util.Collections.singleton(groups.get(0))));
+            }
             a.setEditMode(!a.isEditing());
-            ArrayList<String> selectedGroups = a.settingsManager.getAppGroupsSorted(true);
-            if (a.isEditing() && (selectedGroups.size() > 1)) {
-                Set<String> selectFirst = new HashSet<>();
-                selectFirst.add(selectedGroups.get(0));
-                a.settingsManager.setSelectedGroups(selectFirst);
-            }
         });
-
-        Switch languageSwitch = dialog.findViewById(R.id.forceUntranslatedSwitch);
-        attachSwitchToSetting(languageSwitch, Settings.KEY_FORCE_UNTRANSLATED, false, (v) -> {
-            LauncherActivity inst = LauncherActivity.getForegroundInstance();
-            if (inst != null) {
-                inst.queueOpenSettings = true;
-                inst.recreate();
-            }
-        }, false);
-        languageSwitch.setVisibility(LauncherActivity.implicitLocale != null &&
-                LauncherActivity.implicitLocale.getLanguage().startsWith(Settings.UNTRANSLATED_LANGUAGE)
-                ? View.GONE : View.VISIBLE);
 
         View addWebsite = dialog.findViewById(R.id.addWebsiteButton);
         addWebsite.setOnClickListener(v -> a.addWebsite());
 
         // Group enabled state
         if (a.canEdit()) {
-            // Can edit, show switch
-            editSwitch.setChecked(a.isEditing());
-            editSwitch.setVisibility(View.VISIBLE);
+            editButton.setVisibility(View.VISIBLE);
             addWebsite.setVisibility(View.GONE);
         } else {
-            editSwitch.setVisibility(View.GONE);
+            editButton.setVisibility(View.GONE);
             addWebsite.setVisibility(View.VISIBLE);
         }
 
@@ -161,11 +107,9 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
             multitaskSwitch.setVisibility(View.GONE);
 
         // Update button
-        if (LauncherUpdater.isAppUpdateAvailable()) {
-            View skippedUpdateButton = dialog.findViewById(R.id.updateButton);
-            skippedUpdateButton.setVisibility(View.VISIBLE);
-            skippedUpdateButton.setOnClickListener(v -> new LauncherUpdater(a).checkAppUpdateAndInstall());
-        }
+        View install = dialog.findViewById(R.id.updateButton);
+        if (LauncherUpdater.isAppUpdateAvailable()) install.setVisibility(View.VISIBLE);
+        install.setOnClickListener(v -> new LauncherUpdater(a).checkAppUpdateAndInstall());
         LauncherUpdater.getShouldNotifyUpdates(s -> {
             if (!s) {
                 View notifyUpdatesButton = dialog.findViewById(R.id.notifyUpdateButton);
@@ -179,19 +123,26 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
             }
         });
 
+        // Variants button
+        if (VariantHelper.hasVariants(a)) {
+            dialog.findViewById(R.id.manageVariantsButton).setOnClickListener(view -> screen.open(SettingsScreen.Page.VARIANTS));
+        } else {
+            dialog.findViewById(R.id.manageVariantsButton).setVisibility(View.GONE);
+        }
 
-        // Wallpaper and style
-        Switch darkSwitch = dialog.findViewById(R.id.darkModeSwitch);
-        darkSwitchRef = new WeakReference<>(darkSwitch);
-        attachSwitchToSetting(darkSwitch,
-                Settings.KEY_DARK_MODE, Settings.DEFAULT_DARK_MODE,
-                value -> {
-                    LauncherActivity.darkMode = value;
-                    a.launcherService.forEachActivity(a -> {
-                        a.resetAdapters();
-                        a.updateToolBars();
-                    });
-                }, false);
+        // Refresh button
+        dialog.findViewById(R.id.refreshButton).setOnClickListener(view -> {
+            view.setEnabled(false);
+            LauncherActivity fi = LauncherActivity.getForegroundInstance();
+            if (fi != null) Compat.clearIconCacheNoRefresh(fi);
+            a.launcherService.forEachActivity(LauncherActivity::forceRefreshPackages);
+            a.launcherService.forEachActivity(LauncherActivity::refreshInterface);
+
+            Compat.restartFully();
+        });
+    }
+
+    void bindAppearance(View dialog) {
         ImageView[] views = {
                 dialog.findViewById(R.id.background0),
                 dialog.findViewById(R.id.background1),
@@ -218,7 +169,7 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
                 Platform.isTv()
                         ? Settings.DEFAULT_BACKGROUND_TV
                         : Settings.DEFAULT_BACKGROUND_VR);
-        if (background < 0) background = views.length - 1;
+        if (background < 0 || background >= views.length) background = views.length - 1;
 
         for (ImageView image : views) {
             image.setClipToOutline(true);
@@ -270,13 +221,12 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
                 // Set the background
                 a.setBackground(index);
 
-                // Set if darkSwitch mode is switch was automatically en/disabled
-                if (index != views.length-1) darkSwitch.setChecked(LauncherActivity.darkMode);
             });
         }
 
         // Icons & Layout
         SeekBar scale = dialog.findViewById(R.id.scaleSeekBar);
+        IconPreview preview = new IconPreview(a, dialog);
 
         Runnable updateScale = () -> {
             int scaleValue = a.getDataStoreEditor().getInt(
@@ -293,6 +243,7 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
                         ? Settings.KEY_SCALE_HORIZONTAL
                         : Settings.KEY_SCALE_VERTICAL, value);
                 LauncherActivity.iconScale = value;
+                preview.update();
                 AppBackgroundHelper.invalidateIconCornerRadius(a);
                 a.refreshAdapters();
             }
@@ -329,6 +280,7 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
                         ? Settings.KEY_MARGIN_HORIZONTAL
                         : Settings.KEY_MARGIN_VERTICAL, value);
                 LauncherActivity.iconMargin = value;
+                preview.update();
                 a.refreshAdapters();
             }
 
@@ -365,6 +317,7 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
                             LauncherActivity.layoutHorizontal ?
                                     Settings.KEY_ICON_CORNER_RADIUS_HORIZONTAL :
                                     Settings.KEY_ICON_CORNER_RADIUS_VERTICAL, value);
+                    preview.update();
                     AppBackgroundHelper.invalidateIconCornerRadius(a);
                     a.postDelayed(() -> AppBackgroundHelper.invalidateIconCornerRadius(a), 250);
                 }
@@ -381,6 +334,7 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
             cornerRadius.setMax(30);
         }
 
+        preview.update();
         Runnable finalUpdateCornerRadius = updateCornerRadius;
         attachSwitchToSetting(dialog.findViewById(R.id.iconHorizontalSwitch),
                 Settings.KEY_LIST_HORIZONTAL, Settings.DEFAULT_LIST_HORIZONTAL,
@@ -390,59 +344,12 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
                     finalUpdateCornerRadius.run();
                     updateScale.run();
                     updateMargin.run();
+                    preview.update();
                 }, false);
 
-        // Variants button
-        if (VariantHelper.hasVariants(a)) {
-            dialog.findViewById(R.id.manageVariantsButton).setOnClickListener(view -> new VariantManagerDialog(a).show());
-        } else {
-            dialog.findViewById(R.id.manageVariantsButton).setVisibility(View.GONE);
-        }
-
-        // Widgets
-        dialog.findViewById(R.id.widgetsButton).setOnClickListener(view -> {
-            new WidgetsDialog(a).show();
-            dialog.dismiss();
-        });
-
-        // Top bar settings
-        dialog.findViewById(R.id.editTopBarButton).setOnClickListener(view -> {
-            new EditTopBarDialog(a).show();
-            dialog.dismiss();
-        });
-
-        // Advanced button
-        dialog.findViewById(R.id.advancedSettingsButton).setOnClickListener(view -> {
-            showAdvancedSettings();
-            dialog.dismiss();
-        });
-
-        // Refresh button
-        dialog.findViewById(R.id.refreshButton).setOnClickListener(view -> {
-            view.setEnabled(false);
-            LauncherActivity fi = LauncherActivity.getForegroundInstance();
-            if (fi != null) Compat.clearIconCacheNoRefresh(fi);
-            a.launcherService.forEachActivity(LauncherActivity::forceRefreshPackages);
-            a.launcherService.forEachActivity(LauncherActivity::refreshInterface);
-
-            Compat.restartFully();
-        });
-        return dialog;
     }
 
-    @SuppressLint("UseSwitchCompatOrMaterialCode")
-    public void showAdvancedSettings() {
-        if (advancedInstance != null && advancedInstance.get() != null) try {
-            advancedInstance.get().dismiss();
-        } catch (Exception ignored) {}
-
-        AlertDialog dialog = new LcDialog<>(a, R.layout.dialog_settings_advanced).show();
-        if (dialog == null) return;
-        applyModernWindow(dialog);
-        advancedInstance = new WeakReference<>(dialog);
-
-        dialog.findViewById(R.id.dismissButton).setOnClickListener(view -> dialog.dismiss());
-
+    void bindAdvanced(View dialog) {
         dialog.findViewById(R.id.alphaGroup)
                 .setVisibility(Platform.isQuest() ? View.VISIBLE : View.GONE);
 
@@ -453,13 +360,6 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
                 @Override
                 public void onProgressChanged(SeekBar seekBar, int value, boolean b) {
                     a.getDataStoreEditor().putInt(Settings.KEY_BACKGROUND_ALPHA, 255 - value);
-                    // Automatically turn on dark mode if we're settings transparency above 50%
-                    // (the user can turn it back on themselves after, if they want)
-                    if (value > 128) {
-                        try {
-                            darkSwitchRef.get().setChecked(true);
-                        } catch (Exception ignored) {}
-                    }
                     a.post(a::refreshBackground);
                 }
 
@@ -551,7 +451,7 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
         final int defaultBrowserSelection = a.getDataStoreEditor().getInt(
                 Settings.KEY_DEFAULT_BROWSER,
                 SettingsManager.getDefaultBrowser());
-        initSpinner(defaultBrowserSpinner,
+        LcDialog.initSpinner(defaultBrowserSpinner,
                 Platform.isQuest()
                         ? R.array.advanced_launch_browsers_quest
                         : R.array.advanced_launch_browsers,
@@ -586,10 +486,10 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
         loadSettings.setAlpha(SettingsSaver.canLoad(a) ? 1F : 0.5F);
         loadSettings.setOnClickListener((view) -> {
             if (SettingsSaver.canLoad(a)) {
-                dialog.dismiss();
+                screen.close();
                 SettingsSaver.load(a);
             } else {
-                LcDialog.toast("Failed to find file!");
+                LcDialog.toast(a.getString(R.string.pref_missing_backup));
             }
         });
 
@@ -604,10 +504,10 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
         loadGroupings.setAlpha(SettingsSaver.canLoadSort(a) ? 1F : 0.5F);
         loadGroupings.setOnClickListener((view) -> {
             if (SettingsSaver.canLoadSort(a)) {
-                dialog.dismiss();
+                screen.close();
                 SettingsSaver.loadSort(a);
             } else {
-                LcDialog.toast("Failed to find file!");
+                LcDialog.toast(a.getString(R.string.pref_missing_backup));
             }
         });
 
@@ -665,10 +565,10 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
             }
         });
         View iconSettings = dialog.findViewById(R.id.iconSettingsButton);
-        iconSettings.setOnClickListener(view -> showIconSettings(a));
+        iconSettings.setOnClickListener(view -> screen.open(SettingsScreen.Page.ICONS));
 
         View groupSettings = dialog.findViewById(R.id.groupDefaultsInfoButton);
-        groupSettings.setOnClickListener(view -> showGroupSettings());
+        groupSettings.setOnClickListener(view -> screen.open(SettingsScreen.Page.GROUPS));
 
     }
 
@@ -713,12 +613,11 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
         });
     }
 
-    private void showGroupSettings() {
+    void showGroupSettings() {
         clearedSort = false;
         clearedGroups = false;
 
-        AlertDialog dialog = new LcDialog<>(a, R.layout.dialog_setting_reset_groups).show();
-        if (dialog == null) return;
+        View dialog = screen.inflate(R.layout.dialog_setting_reset_groups);
 
         View clearSort = dialog.findViewById(R.id.resortOnly);
         clearSort.setOnClickListener(view -> {
@@ -737,7 +636,7 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
         for (App.Type type : PlatformExt.getSupportedAppTypes()) {
             builder.append(AppExt.getTypeString(a, type))
                     .append(" : ")
-                    .append(SettingsManager.getDefaultGroupFor(type))
+                    .append(SettingsManager.groupLabel(a, SettingsManager.getDefaultGroupFor(type)))
                     .append("\n");
         }
 
@@ -762,7 +661,7 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
                 for (App.Type type : PlatformExt.getSupportedAppTypes()) {
                     builder2.append(AppExt.getTypeString(a, type))
                             .append(" : ")
-                            .append(SettingsManager.getDefaultGroupFor(type))
+                            .append(SettingsManager.groupLabel(a, SettingsManager.getDefaultGroupFor(type)))
                             .append("\n");
                 }
 
@@ -770,14 +669,13 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
             }
         });
 
-        dialog.findViewById(R.id.cancel).setOnClickListener(v -> dialog.dismiss());
+        dialog.findViewById(R.id.cancel).setOnClickListener(v -> screen.back());
     }
     public void showIconSettings(LauncherActivity a) {
         clearedIconCache = false;
         clearedIconCustom = false;
 
-        AlertDialog dialog = new LcDialog<>(a, R.layout.dialog_setting_reset_icons).show();
-        if (dialog == null) return;
+        View dialog = screen.inflate(R.layout.dialog_setting_reset_icons);
 
         View clearCache = dialog.findViewById(R.id.clearCache);
         clearCache.setOnClickListener(view -> {
@@ -803,7 +701,7 @@ public class SettingsDialog extends LcDialog<LauncherActivity> {
             }
         });
 
-        dialog.findViewById(R.id.cancel).setOnClickListener(v -> dialog.dismiss());
+        dialog.findViewById(R.id.cancel).setOnClickListener(v -> screen.back());
     }
 
 

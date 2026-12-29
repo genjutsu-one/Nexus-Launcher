@@ -111,7 +111,7 @@ public class WallpaperLoader {
             // Apply
             BitmapDrawable finalWallpaperDrawable = wallpaperDrawable;
             owner.runOnUiThread(() -> {
-                    owner.getWindow().setBackgroundDrawable(finalWallpaperDrawable);
+                    if (!owner.isPrivateSpace()) owner.getWindow().setBackgroundDrawable(finalWallpaperDrawable);
                     owner.getWindow().getDecorView().invalidate();
                     LcBlurCanvas.invalidateAll();
             });

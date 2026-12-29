@@ -1,0 +1,15 @@
+<resources>
+    <string name="pref_general">通用</string>
+    <string name="pref_style">外观</string>
+    <string name="pref_nav">导航器</string>
+    <string name="pref_language">语言</string>
+    <string name="pref_more">高级</string>
+    <string name="pref_search">搜索设置</string>
+    <string name="pref_empty">无结果</string>
+    <string name="pref_updates">更新与版本记录</string>
+    <string name="pref_system">跟随系统</string>
+    <string name="pref_widget_terms">照片 控制器 游戏时间</string>
+    <string name="settings_title">设置</string>
+    <string name="widgets_title">小组件</string>
+    <string name="pref_missing_backup">找不到备份文件</string>
+</resources>

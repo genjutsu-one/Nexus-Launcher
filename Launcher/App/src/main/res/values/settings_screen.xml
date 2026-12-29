@@ -1,0 +1,23 @@
+<resources>
+    <string name="pref_general">General</string>
+    <string name="pref_style">Appearance</string>
+    <string name="pref_nav">Navigator</string>
+    <string name="pref_language">Language</string>
+    <string name="pref_more">Advanced</string>
+    <string name="pref_search">Search settings</string>
+    <string name="pref_empty">No matching sections</string>
+    <string name="pref_updates">Release history on GitHub</string>
+    <string name="pref_system">System default</string>
+    <string name="pref_widget_terms">Photo Controllers Game activity</string>
+    <string name="pref_missing_backup">Backup file not found</string>
+    <string name="pref_back">Back</string>
+    <string name="pref_check">Check for updates</string>
+    <string name="pref_checking">Checking for updates…</string>
+    <string name="pref_found">Update available</string>
+    <string name="pref_current">Up to date</string>
+    <string name="pref_retry">Check failed. Tap to retry</string>
+    <string name="pref_no_browser">No browser found</string>
+    <string name="pref_close">Close settings</string>
+    <string name="edit_done">Done</string>
+    <string name="edit_selected">Selected: %1$d · Clear</string>
+</resources>

@@ -35,7 +35,6 @@ import com.threethan.launcher.activity.support.FolderManager;
 import com.threethan.launcher.activity.support.SettingsManager;
 import com.threethan.launcher.helper.LaunchExt;
 import com.threethan.launchercore.metadata.IconLoader;
-import com.threethan.launchercore.util.CustomDialog;
 import com.threethan.launchercore.util.Keyboard;
 
 import java.util.ArrayList;
@@ -139,7 +138,10 @@ public class FolderOverlay extends FrameLayout {
         grid.setLayoutManager(new GridLayoutManager(a, 4));
         grid.setAdapter(adapter);
         grid.setOverScrollMode(OVER_SCROLL_NEVER);
-        grid.setItemAnimator(null);
+        var moves = new androidx.recyclerview.widget.DefaultItemAnimator();
+        moves.setMoveDuration(175);
+        moves.setSupportsChangeAnimations(false);
+        grid.setItemAnimator(moves);
         card.addView(grid, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, a.dp(108)));
 
@@ -249,6 +251,51 @@ public class FolderOverlay extends FrameLayout {
     }
 
     
+    private boolean previewMove;
+
+    public void clearDropTarget() {
+        if (previewMove) {
+            previewMove = false;
+            refresh();
+        }
+    }
+
+    public void dragMember(String pkg, float x, float y, boolean drop) {
+        int[] origin = new int[2], offset = new int[2];
+        getLocationInWindow(origin);
+        grid.getLocationInWindow(offset);
+        x += origin[0] - offset[0];
+        y += origin[1] - offset[1];
+        if (!drop && y < a.dp(24)) grid.scrollBy(0, -a.dp(8));
+        if (!drop && y > grid.getHeight() - a.dp(24)) grid.scrollBy(0, a.dp(8));
+        // Use final layout bounds, so an animating neighbour cannot steal the target.
+        int target = RecyclerView.NO_POSITION;
+        for (int i = 0; i < grid.getChildCount(); i++) {
+            View cell = grid.getChildAt(i);
+            if (x >= cell.getLeft() && x < cell.getRight() && y >= cell.getTop() && y < cell.getBottom())
+                target = grid.getChildAdapterPosition(cell);
+        }
+        if (target < 0 && y >= 0 && y <= grid.getHeight() && grid.getChildCount() > 0) {
+            View last = grid.getChildAt(grid.getChildCount() - 1);
+            if (y >= last.getTop() && x >= last.getRight()) target = items.size() - 1;
+        }
+        int from = 0;
+        while (from < items.size() && !items.get(from).packageName.equals(pkg)) from++;
+        if (from == items.size()) return;
+        if (target < 0 || target >= items.size()) target = from;
+        if (target != from && !grid.isComputingLayout()) {
+            items.add(target, items.remove(from));
+            adapter.notifyItemMoved(from, target);
+            from = target;
+            previewMove = true;
+        }
+        if (drop && previewMove) {
+            previewMove = false;
+            FolderManager.reorder(folderId, pkg, from);
+            if (a.getAppAdapter() != null) a.getAppAdapter().notifySelectionChange(folderId);
+        }
+    }
+
     public boolean cardContains(float x, float y) {
         return x >= card.getLeft() && x <= card.getRight()
                 && y >= card.getTop() && y <= card.getBottom();
@@ -396,22 +443,6 @@ public class FolderOverlay extends FrameLayout {
         LaunchExt.launchApp(a, app);
     }
 
-    private void confirmRemove(ApplicationInfo app) {
-        final String id = folderId;
-        if (id == null) return;
-        final String label = SettingsManager.getAppLabel(app);
-        new CustomDialog.Builder(a)
-                .setTitle(R.string.folder_remove_title)
-                .setMessage(a.getString(R.string.folder_remove_message, label))
-                .setPositiveButton(R.string.folder_remove_confirm, (d, w) -> {
-                    FolderManager.removeApp(id, app.packageName);
-                    a.refreshAllAppLists();
-                    refresh();
-                })
-                .setNegativeButton(R.string.cancel, (d, w) -> d.dismiss())
-                .show();
-    }
-
     private static final class ItemHolder extends RecyclerView.ViewHolder {
         final ImageView icon;
         final TextView label;
@@ -486,8 +517,7 @@ public class FolderOverlay extends FrameLayout {
                 final int pos = holder.getBindingAdapterPosition();
                 if (pos == RecyclerView.NO_POSITION || folderId == null) return false;
                 final ApplicationInfo app = items.get(pos);
-                a.startFolderItemDrag(v, folderId, app.packageName, () -> confirmRemove(app));
-                return true;
+                return a.startFolderItemDrag(v, folderId, app.packageName);
             });
             return holder;
         }

@@ -128,8 +128,10 @@ public class LauncherService extends Service {
      * Checks if we can get an already existing inactive launcher view instead of making a new one
      * @return true if we will be given an existing view
      */
-    public boolean checkForExistingView() {
-        return viewByIndex.containsKey(getNewActivityIndex());
+    public boolean checkForExistingView(LauncherActivity activity) {
+        View cached = viewByIndex.get(getNewActivityIndex());
+        return cached != null && cached.getResources().getConfiguration().getLocales()
+                .equals(activity.getResources().getConfiguration().getLocales());
     }
     protected int getNewActivityIndex() {
         int i = 0;
@@ -141,7 +143,8 @@ public class LauncherService extends Service {
      * Called on destroy to remove the launcher activity from our list
      */
     public void destroyed(LauncherActivity activity) {
-        activityByIndex.remove(activity);
+        Integer index = activityByIndex.remove(activity);
+        if (index != null && !activity.isFinishing()) viewByIndex.remove(index);
     }
 
     /**

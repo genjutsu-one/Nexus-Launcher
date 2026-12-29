@@ -62,8 +62,8 @@ public class MetaMetadata {
             android.net.TrafficStats.setThreadStatsTag(3);
             URL url = new URL(String.format(COMMON_URL, packageName));
             URLConnection request = url.openConnection();
-            request.setConnectTimeout(1000); // 1 seconds timeout
-            request.setReadTimeout(1000);    // 1 seconds read timeout
+            request.setConnectTimeout(3500);
+            request.setReadTimeout(5000);
             request.connect();
 
             Type type = new TypeToken<Map<String, String>>(){}.getType();

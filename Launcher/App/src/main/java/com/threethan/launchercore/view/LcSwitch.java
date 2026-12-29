@@ -59,17 +59,12 @@ public class LcSwitch extends Switch {
                 a.recycle();
             }
         }
-        LcToolTipHelper.init(this, attrs);
+        setForeground(getContext().getDrawable(com.threethan.launcher.R.drawable.lc_fg_focusable));
     }
 
 
     private Drawable getDrawable(@DrawableRes int res) {
         return ResourcesCompat.getDrawable(getResources(), res, getContext().getTheme());
-    }
-
-    @Override
-    public void setTooltipText(@Nullable CharSequence tooltipText) {
-        LcToolTipHelper.init(this, tooltipText);
     }
 
     @Override

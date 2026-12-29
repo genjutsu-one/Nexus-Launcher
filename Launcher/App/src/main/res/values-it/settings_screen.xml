@@ -1,0 +1,15 @@
+<resources>
+    <string name="pref_general">Generali</string>
+    <string name="pref_style">Aspetto</string>
+    <string name="pref_nav">Navigatore</string>
+    <string name="pref_language">Lingua</string>
+    <string name="pref_more">Avanzate</string>
+    <string name="pref_search">Cerca impostazioni</string>
+    <string name="pref_empty">Nessun risultato</string>
+    <string name="pref_updates">Aggiornamenti e novità</string>
+    <string name="pref_system">Lingua di sistema</string>
+    <string name="pref_widget_terms">Foto Controller Attività</string>
+    <string name="settings_title">Impostazioni</string>
+    <string name="widgets_title">Widget</string>
+    <string name="pref_missing_backup">Backup non trovato</string>
+</resources>

@@ -2,4 +2,4 @@
 <paths><external-cache-path
         name="DownloadedApks"
         path="downloadedApk"/>
-</paths>
+<cache-path name="Toolkit" path="toolkit/" /></paths>

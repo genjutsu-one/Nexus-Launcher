@@ -9,7 +9,6 @@ import android.widget.SeekBar;
 
 import androidx.annotation.Nullable;
 
-import com.threethan.launchercore.view.LcToolTipHelper;
 
 public class LcSliderLinearLayout extends LinearLayout {
     public LcSliderLinearLayout(Context context) {
@@ -18,20 +17,20 @@ public class LcSliderLinearLayout extends LinearLayout {
 
     public LcSliderLinearLayout(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
-        LcToolTipHelper.init(this, attrs);
+        setForeground(getContext().getDrawable(com.threethan.launcher.R.drawable.lc_fg_focusable));
         init();
     }
 
     public LcSliderLinearLayout(Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        LcToolTipHelper.init(this, attrs);
+        setForeground(getContext().getDrawable(com.threethan.launcher.R.drawable.lc_fg_focusable));
         init();
     }
 
     /** @noinspection unused*/
     public LcSliderLinearLayout(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
-        LcToolTipHelper.init(this, attrs);
+        setForeground(getContext().getDrawable(com.threethan.launcher.R.drawable.lc_fg_focusable));
         init();
     }
 

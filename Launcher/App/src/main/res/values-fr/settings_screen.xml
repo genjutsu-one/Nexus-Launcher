@@ -1,0 +1,15 @@
+<resources>
+    <string name="pref_general">Général</string>
+    <string name="pref_style">Apparence</string>
+    <string name="pref_nav">Navigateur</string>
+    <string name="pref_language">Langue</string>
+    <string name="pref_more">Avancé</string>
+    <string name="pref_search">Rechercher</string>
+    <string name="pref_empty">Aucun résultat</string>
+    <string name="pref_updates">Mises à jour et nouveautés</string>
+    <string name="pref_system">Langue du système</string>
+    <string name="pref_widget_terms">Photo Manettes Activité</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="widgets_title">Widgets</string>
+    <string name="pref_missing_backup">Sauvegarde introuvable</string>
+</resources>

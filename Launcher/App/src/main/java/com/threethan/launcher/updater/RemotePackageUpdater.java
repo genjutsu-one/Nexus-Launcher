@@ -141,12 +141,15 @@ public class RemotePackageUpdater {
 
         // Registers a one-off receiver to install the downloaded package
         // Android will prompt the user if they actually want to install
+        final long[] ticket = {-1L};
         BroadcastReceiver receiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
-                if (downloadingDialog != null) downloadingDialog.dismiss();
-                installApk(apkFile);
+                if (ticket[0] < 0 || intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID,-1) != ticket[0]) return;
                 activity.unregisterReceiver(this);
+                if (downloadingDialog != null) downloadingDialog.dismiss();
+                if (manager.getUriForDownloadedFile(ticket[0]) != null) installApk(apkFile);
+                else LcDialog.toast(activity.getString(R.string.update_failed_title));
             }
         };
 
@@ -161,7 +164,7 @@ public class RemotePackageUpdater {
         }
 
         // Start the download
-        manager.enqueue(request);
+        ticket[0] = manager.enqueue(request);
     }
 
     /**

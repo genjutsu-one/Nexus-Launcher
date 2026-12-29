@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.LinearGradient;
@@ -35,7 +34,9 @@ public abstract class LauncherWidgetView extends View {
     /** Size of one grid cell, and the space between cells */
     public static final int CELL_DP = 100;
     public static final int GAP_DP = 10;
-    private static final float CORNER_DP = 26;
+    private float cornerRadius() {
+        return dp(20);
+    }
 
     /** Material "gamepad" glyph, 24x24 */
     protected static final String GLYPH_GAMEPAD = "M15,7.5V2H9v5.5l3,3 3,-3zM7.5,9H2v6h5.5l3,-3 -3,-3zM9,16.5V22h6v-5.5l-3,-3 -3,3zM16.5,9l-3,3 3,3H22V9h-5.5z";
@@ -48,7 +49,7 @@ public abstract class LauncherWidgetView extends View {
 
     protected final WidgetConfig config;
     protected final float density;
-    /** If set, shows made-up example data instead of real data */
+    /** Disable interaction in settings, but use the same live data. */
     protected boolean preview = false;
 
     private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -58,8 +59,8 @@ public abstract class LauncherWidgetView extends View {
     private final RectF tmpRect = new RectF();
     private final Path glyphPath = new Path();
     private final android.graphics.Matrix glyphMatrix = new android.graphics.Matrix();
-    private Shader gradientShader;
-    private Shader glowShader;
+    // Content and hover effects change fillPaint's alpha. Keep the surface fully opaque.
+    private final Paint surface = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private static Typeface regularFace;
     private static Typeface boldFace;
@@ -85,7 +86,7 @@ public abstract class LauncherWidgetView extends View {
         setOutlineProvider(new ViewOutlineProvider() {
             @Override
             public void getOutline(View view, Outline outline) {
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), dp(CORNER_DP));
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), cornerRadius());
             }
         });
         setClipToOutline(true);
@@ -99,12 +100,11 @@ public abstract class LauncherWidgetView extends View {
         return config;
     }
 
-    /** Shows example data and ignores taps, for the picker in settings */
+    /** Ignore taps in the picker. Each widget loads on attachment. */
     public void setPreview(boolean preview) {
         this.preview = preview;
         setClickable(!preview);
         setFocusable(!preview);
-        refreshData();
     }
 
     /** Reloads whatever the widget displays. Safe to call at any time. */
@@ -155,10 +155,9 @@ public abstract class LauncherWidgetView extends View {
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
-        gradientShader = new LinearGradient(0, 0, w, h,
-                config.colorStart(), config.colorEnd(), Shader.TileMode.CLAMP);
-        glowShader = new RadialGradient(w * 0.15f, h * 0.05f, Math.max(w, h) * 0.95f,
-                0x55FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP);
+        if (config.type == WidgetConfig.TYPE_PHOTO) surface.setColor(0xFF252832);
+        else surface.setShader(new LinearGradient(0, 0, w, h,
+                config.colorStart(), config.colorEnd(), Shader.TileMode.CLAMP));
         invalidateOutline();
     }
 
@@ -180,20 +179,18 @@ public abstract class LauncherWidgetView extends View {
         final float w = getWidth();
         final float h = getHeight();
 
-        // Background (the rounded corners come from clip-to-outline)
-        fillPaint.setShader(gradientShader);
-        canvas.drawRect(0, 0, w, h, fillPaint);
-        fillPaint.setShader(glowShader);
-        canvas.drawRect(0, 0, w, h, fillPaint);
-        fillPaint.setShader(null);
-
-        // Soft decorative circles
-        fillPaint.setColor(0x14FFFFFF);
-        canvas.drawCircle(w * 0.95f, h * 1.02f, Math.min(w, h) * 0.66f, fillPaint);
-        fillPaint.setColor(0x0DFFFFFF);
-        canvas.drawCircle(w * 1.02f, h * 0.74f, Math.min(w, h) * 0.36f, fillPaint);
-
-        drawContent(canvas, w, h);
+        canvas.drawRect(0, 0, w, h, surface);
+        // Preserve the text and bar layout when the user reduces the app icon scale.
+        float scale = Math.min(1f, Math.min(w / widthPx(getContext(), config.cols),
+                h / heightPx(getContext(), config.rows)));
+        if (scale > 0 && scale < 1 && config.type != WidgetConfig.TYPE_PHOTO) {
+            canvas.save();
+            canvas.scale(scale, scale);
+            drawContent(canvas, w / scale, h / scale);
+            canvas.restore();
+        } else {
+            drawContent(canvas, w, h);
+        }
 
         if (isPressed()) {
             fillPaint.setColor(0x1FFFFFFF);
@@ -203,14 +200,13 @@ public abstract class LauncherWidgetView extends View {
             canvas.drawRect(0, 0, w, h, fillPaint);
         }
 
-        // Border: always a faint rim, a bright ring when focused
-        boolean ring = isFocused() && !preview;
-        float strokeWidth = dp(ring ? 2.5f : 1f);
+        if (!isFocused() || preview) return;
+        float strokeWidth = dp(2.5f);
         strokePaint.setStrokeWidth(strokeWidth);
-        strokePaint.setColor(ring ? 0xFFFFFFFF : 0x38FFFFFF);
+        strokePaint.setColor(0xFFFFFFFF);
         float inset = strokeWidth / 2f;
         tmpRect.set(inset, inset, w - inset, h - inset);
-        canvas.drawRoundRect(tmpRect, dp(CORNER_DP) - inset, dp(CORNER_DP) - inset, strokePaint);
+        canvas.drawRoundRect(tmpRect, cornerRadius() - inset, cornerRadius() - inset, strokePaint);
     }
 
     /** Draws the widget's own content. Coordinates cover the whole widget. */
@@ -299,10 +295,12 @@ public abstract class LauncherWidgetView extends View {
     /** Draws the translucent round badge with a glyph in it, used in widget headers */
     protected void drawBadge(Canvas canvas, String pathData, float x, float y, float diameterDp) {
         float d = dp(diameterDp);
-        fillPaint.setColor(0x2EFFFFFF);
-        canvas.drawCircle(x + d / 2f, y + d / 2f, d / 2f, fillPaint);
+        if (config.style == WidgetConfig.GRADIENT) {
+            fillPaint.setColor(0x2EFFFFFF);
+            canvas.drawCircle(x + d / 2f, y + d / 2f, d / 2f, fillPaint);
+        }
         float glyph = diameterDp * 0.58f;
-        drawGlyph(canvas, pathData, x + (d - dp(glyph)) / 2f, y + (d - dp(glyph)) / 2f, glyph, 0xFFFFFFFF);
+        drawGlyph(canvas, pathData, x + (d - dp(glyph)) / 2f, y + (d - dp(glyph)) / 2f, glyph, config.style == WidgetConfig.OUTLINE ? config.colorAccent() : 0xFFFFFFFF);
     }
 
     /** Fills a rounded rectangle with a flat color */

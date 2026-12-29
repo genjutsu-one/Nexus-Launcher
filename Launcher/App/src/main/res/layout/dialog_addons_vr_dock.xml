@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:clipChildren="true"
     android:orientation="vertical"
@@ -10,23 +10,10 @@
 
     <LinearLayout
         android:id="@+id/itemLaunch"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="20dp">
-
-        <View
-            android:id="@+id/view"
-            android:layout_width="500dp"
-            android:layout_height="wrap_content" />
-
-        <TextView
-            style="@style/SettingTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingBottom="2dp"
-            android:text="@string/addons_main_vr" />
-
 
         <include
             layout="@layout/dialog_addons_vr_variant_switch_container" />

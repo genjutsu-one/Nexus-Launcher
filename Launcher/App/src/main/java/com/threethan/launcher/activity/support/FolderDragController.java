@@ -53,6 +53,36 @@ public class FolderDragController implements DockBar.GridDropTarget {
         this.a = activity;
     }
 
+    public boolean handleItemDrag(android.view.DragEvent event) {
+        FolderOverlay overlay = a.getFolderOverlay();
+        if (event.getAction() == android.view.DragEvent.ACTION_DRAG_ENDED) {
+            if (overlay != null) overlay.clearDropTarget();
+            onGridDragEnd();
+            return true;
+        }
+        if (sourceFolder == null || overlay == null || !overlay.isOpen()) return false;
+        if (event.getAction() == android.view.DragEvent.ACTION_DRAG_STARTED) return true;
+        float x = event.getX(), y = event.getY();
+        if (event.getAction() == android.view.DragEvent.ACTION_DRAG_LOCATION) {
+            onGridDragMove(lastPkg, x, y);
+            if (overlay.cardContains(x, y)) overlay.dragMember(lastPkg, x, y, false);
+            else overlay.clearDropTarget();
+        } else if (event.getAction() == android.view.DragEvent.ACTION_DROP) {
+            String pkg = event.getClipData().getItemAt(0).getText().toString();
+            if (overlay.cardContains(x, y)) overlay.dragMember(pkg, x, y, true);
+            else {
+                onGridDragMove(pkg, x, y);
+                return onGridDrop(pkg, x, y);
+            }
+        }
+        return true;
+    }
+
+    public void startMember(String folder, String pkg) {
+        sourceFolder = folder;
+        lastPkg = pkg;
+    }
+
     public void setSourceFolder(@Nullable String folderId) {
         sourceFolder = folderId;
     }
@@ -195,6 +225,7 @@ public class FolderDragController implements DockBar.GridDropTarget {
                 if (pos != RecyclerView.NO_POSITION && pos < adapter.getItemCount()) {
                     final ApplicationInfo item = adapter.getItem(pos);
                     if (item != null && item.packageName != null
+                            && !LauncherAppsAdapter.isInjectedKey(item.packageName)
                             && !item.packageName.equals(draggedPkg)
                             && !item.packageName.equals(sourceFolder))
                         target = item.packageName;

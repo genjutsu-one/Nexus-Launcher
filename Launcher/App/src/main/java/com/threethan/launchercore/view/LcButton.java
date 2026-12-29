@@ -29,7 +29,7 @@ public class LcButton extends Button {
     }
 
     protected void init(AttributeSet attrs) {
-        LcToolTipHelper.init(this, attrs);
+        setForeground(getContext().getDrawable(com.threethan.launcher.R.drawable.lc_fg_focusable));
         if (attrs != null) {
             //noinspection resource
             TypedArray a = getContext().getTheme().obtainStyledAttributes(
@@ -52,10 +52,5 @@ public class LcButton extends Button {
                 a.recycle();
             }
         }
-    }
-
-    @Override
-    public void setTooltipText(@Nullable CharSequence tooltipText) {
-        LcToolTipHelper.init(this, tooltipText);
     }
 }

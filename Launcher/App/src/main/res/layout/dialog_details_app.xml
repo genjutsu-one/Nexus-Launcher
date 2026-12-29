@@ -53,7 +53,6 @@
                     android:background="@drawable/st_btn_icon_bg"
                     android:padding="11dp"
                     android:src="@drawable/ic_star_off"
-                    android:tooltipText="@string/favorite_enable"
                     tools:ignore="UnusedAttribute" />
 
                 <com.threethan.launchercore.view.LcImageView
@@ -64,7 +63,6 @@
                     android:background="@drawable/st_btn_icon_bg"
                     android:padding="11dp"
                     android:src="@drawable/ic_star_on"
-                    android:tooltipText="@string/favorite_disable"
                     tools:ignore="UnusedAttribute" />
 
                 <EditText
@@ -413,7 +411,8 @@
 
         <com.threethan.launchercore.view.LcButton
             android:id="@+id/tuningButton"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
+            android:layout_weight="1"
             android:layout_height="48dp"
             android:layout_marginEnd="10dp"
             android:background="@drawable/st_btn_tonal"
@@ -424,18 +423,19 @@
             android:text="@string/open_tuning"
             android:textColor="#FFFFFF"
             android:textSize="15sp"
-            android:tooltipText="@string/open_tuning_tip"
             android:visibility="gone"
             tools:ignore="UnusedAttribute" />
 
         <com.threethan.launchercore.view.LcButton
             android:id="@+id/confirm"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="48dp"
-            android:layout_weight="1"
             android:background="@drawable/st_btn_accent"
             android:stateListAnimator="@null"
             android:text="@string/confirm"
+            android:singleLine="true"
+            android:minWidth="90dp"
+            android:paddingHorizontal="8dp"
             android:textColor="#FFFFFF"
             android:textSize="16sp"
             tools:ignore="UnusedAttribute" />

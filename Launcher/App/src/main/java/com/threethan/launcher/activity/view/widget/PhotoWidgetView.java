@@ -5,7 +5,6 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.DashPathEffect;
-import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.RectF;
@@ -23,7 +22,7 @@ import com.threethan.launchercore.lib.ImageLib;
 import java.io.File;
 
 /**
- * A frame for any picture. Empty until a photo is picked: tapping the empty frame opens the picker.
+ * Tap the frame to choose a photo, or hold it to move the widget.
  */
 public class PhotoWidgetView extends LauncherWidgetView {
     private static final int WHITE = 0xFFFFFFFF;
@@ -35,7 +34,6 @@ public class PhotoWidgetView extends LauncherWidgetView {
 
     private final Paint photoPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Paint dashPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint scrimPaint = new Paint();
     private final Matrix matrix = new Matrix();
     private final RectF rect = new RectF();
 
@@ -71,6 +69,10 @@ public class PhotoWidgetView extends LauncherWidgetView {
             post(() -> {
                 loading = false;
                 bitmap = loaded;
+                if (stamp != file.lastModified()) {
+                    refreshData();
+                    return;
+                }
                 loadedStamp = stamp;
                 updatePhotoShader();
                 invalidate();
@@ -81,38 +83,32 @@ public class PhotoWidgetView extends LauncherWidgetView {
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
-        scrimPaint.setShader(new LinearGradient(0, h * 0.55f, 0, h,
-                0x00000000, 0x59000000, Shader.TileMode.CLAMP));
         updatePhotoShader();
     }
 
-    /** Scales the picture to fill the widget, cropping the overflow equally on both sides */
+    /** Match the crop editor at the actual grid size */
     private void updatePhotoShader() {
         if (bitmap == null || getWidth() == 0 || getHeight() == 0) {
             photoPaint.setShader(null);
             return;
         }
         BitmapShader shader = new BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
-        float scale = Math.max((float) getWidth() / bitmap.getWidth(), (float) getHeight() / bitmap.getHeight());
-        matrix.setScale(scale, scale);
-        matrix.postTranslate((getWidth() - bitmap.getWidth() * scale) / 2f,
-                (getHeight() - bitmap.getHeight() * scale) / 2f);
+        PhotoFrame.read(getContext(), config.id).transform(matrix,
+                getWidth(), getHeight(), bitmap.getWidth(), bitmap.getHeight());
         shader.setLocalMatrix(matrix);
         photoPaint.setShader(shader);
     }
 
     @Override
     protected void onTap() {
-        if (bitmap != null) return;
         LauncherActivity activity = LauncherActivity.getForegroundInstance();
-        if (activity != null) activity.pickWidgetPhoto(config.id);
+        if (activity != null) activity.pickWidgetPhoto(config);
     }
 
     @Override
     protected void drawContent(@NonNull Canvas canvas, float w, float h) {
         if (bitmap != null && photoPaint.getShader() != null) {
             canvas.drawRect(0, 0, w, h, photoPaint);
-            canvas.drawRect(0, 0, w, h, scrimPaint);
             return;
         }
 

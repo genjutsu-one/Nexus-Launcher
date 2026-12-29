@@ -1,0 +1,15 @@
+<resources>
+    <string name="pref_general">Yleiset</string>
+    <string name="pref_style">Ulkoasu</string>
+    <string name="pref_nav">Navigaattori</string>
+    <string name="pref_language">Kieli</string>
+    <string name="pref_more">Lisäasetukset</string>
+    <string name="pref_search">Hae asetuksia</string>
+    <string name="pref_empty">Ei tuloksia</string>
+    <string name="pref_updates">Päivitykset ja muutokset</string>
+    <string name="pref_system">Järjestelmän kieli</string>
+    <string name="pref_widget_terms">Kuva Ohjaimet Peliaika</string>
+    <string name="settings_title">Asetukset</string>
+    <string name="widgets_title">Widgetit</string>
+    <string name="pref_missing_backup">Varmuuskopiota ei löytynyt</string>
+</resources>

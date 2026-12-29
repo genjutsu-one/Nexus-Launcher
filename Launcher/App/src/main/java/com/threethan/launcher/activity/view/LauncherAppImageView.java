@@ -30,6 +30,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public class LauncherAppImageView extends ImageView {
     private Drawable drawable;
+    private long renderId;
 
     
     private static final class BitmapKey {
@@ -78,6 +79,7 @@ public class LauncherAppImageView extends ImageView {
 
     @Override
     public synchronized void setImageDrawable(@Nullable Drawable drawable) {
+        if (super.getDrawable() != null) super.setImageDrawable(null);
         this.drawable = drawable;
         updateAsyncCache();
     }
@@ -86,7 +88,13 @@ public class LauncherAppImageView extends ImageView {
 
     /** Updates the cached bitmap asynchronously. */
     private synchronized void updateAsyncCache() {
-        if (drawable == null) return;
+        final long request = ++renderId;
+        if (drawable == null) {
+            cacheBitmap = null;
+            awaitingUpdate.set(false);
+            invalidate();
+            return;
+        }
         if (isPhone) setBackground(null);
 
         final int viewWidth = getMeasuredWidth();
@@ -110,59 +118,78 @@ public class LauncherAppImageView extends ImageView {
 
         cacheBitmap = null;
         awaitingUpdate.set(true);
+        invalidate();
         Core.EXECUTOR.submit(() -> {
-            if (drawable != null) {
-                int drawableWidth = drawable.getIntrinsicWidth();
-                int drawableHeight = drawable.getIntrinsicHeight();
-
-                float scale = Math.max(
-                        (float) viewWidth / (float) drawableWidth,
-                        (float) viewHeight / (float) drawableHeight
-                );
-
-                int scaledWidth = Math.round(drawableWidth * scale);
-                int scaledHeight = Math.round(drawableHeight * scale);
-
-                int left = (viewWidth - scaledWidth) / 2;
-                int top = (viewHeight - scaledHeight) / 2;
-                int right = left + scaledWidth + 1;
-                int bottom = top + scaledHeight + 1;
-
-                drawable.setBounds(left, top, right, bottom);
-
-                // Draw drawable to a bitmap
-                Bitmap bitmap = Bitmap.createBitmap(viewWidth, viewHeight, Bitmap.Config.ARGB_8888);
-
-                Canvas bitmapCanvas = new Canvas(bitmap);
-                boolean drawPhoneMaskBg = isPhone
-                        && viewWidth - viewHeight < 5
-                        && getBackgroundForPhone() != null;
-                if (drawPhoneMaskBg) {
-                    backgroundForPhone.setBounds(0, 0, viewWidth, viewHeight);
-                    backgroundForPhone.draw(bitmapCanvas);
-                }
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && drawPhoneMaskBg) {
-                    bitmapCanvas.saveLayer(0, 0, viewWidth, viewHeight, bitmapPaint);
-                    drawable.draw(bitmapCanvas);
-                    bitmapCanvas.restore();
-                } else {
-                    drawable.draw(bitmapCanvas);
-                }
-
-                if (drawable == sourceDrawable) BITMAP_CACHE.put(cacheKey, bitmap);
+            try {
+                render(sourceDrawable, viewWidth, viewHeight, cacheKey, request);
+            } catch (RuntimeException e) {
+                android.util.Log.w("LauncherImage", "Cannot render package artwork", e);
                 post(() -> {
-                    // This must be run on the UI thread to prevent race conditions
-                    cacheBitmap = bitmap;
+                    if (renderId != request) return;
                     awaitingUpdate.set(false);
-                    invalidate();
+                    drawable = null;
+                    super.setImageDrawable(getContext().getPackageManager().getDefaultActivityIcon());
                 });
             }
         });
     }
 
-    @Override
-    protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
+    private void render(Drawable sourceDrawable, int viewWidth, int viewHeight,
+                        BitmapKey cacheKey, long request) {
+        Drawable.ConstantState state = sourceDrawable.getConstantState();
+        Drawable icon = state == null ? sourceDrawable : state.newDrawable(getResources()).mutate();
+        synchronized (icon) {
+            int drawableWidth = Math.max(1, icon.getIntrinsicWidth());
+            int drawableHeight = Math.max(1, icon.getIntrinsicHeight());
+
+            float sx = (float) viewWidth / drawableWidth;
+            float sy = (float) viewHeight / drawableHeight;
+            boolean wide = viewWidth > viewHeight * 1.3f;
+            // Only crop tiny aspect-ratio differences. Never zoom a square icon into a banner.
+            boolean fit = wide && Math.max(sx, sy) > 1.08f * Math.min(sx, sy);
+            float scale = fit ? Math.min(sx, sy) : Math.max(sx, sy);
+            if (fit && drawableWidth <= drawableHeight) scale *= 0.78f;
+            int scaledWidth = Math.max(1, Math.round(drawableWidth * scale));
+            int scaledHeight = Math.max(1, Math.round(drawableHeight * scale));
+            int left = (viewWidth - scaledWidth) / 2;
+            int top = (viewHeight - scaledHeight) / 2;
+            int right = left + scaledWidth;
+            int bottom = top + scaledHeight;
+            if (icon instanceof BitmapDrawable bitmapIcon) bitmapIcon.setFilterBitmap(true);
+
+            icon.setBounds(left, top, right, bottom);
+
+            // Draw drawable to a bitmap
+            Bitmap bitmap = Bitmap.createBitmap(viewWidth, viewHeight, Bitmap.Config.ARGB_8888);
+
+            Canvas bitmapCanvas = new Canvas(bitmap);
+            boolean drawPhoneMaskBg = isPhone
+                    && viewWidth - viewHeight < 5
+                    && getBackgroundForPhone() != null;
+            if (drawPhoneMaskBg) {
+                backgroundForPhone.setBounds(0, 0, viewWidth, viewHeight);
+                backgroundForPhone.draw(bitmapCanvas);
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && drawPhoneMaskBg) {
+                bitmapCanvas.saveLayer(0, 0, viewWidth, viewHeight, bitmapPaint);
+                icon.draw(bitmapCanvas);
+                bitmapCanvas.restore();
+            } else {
+                icon.draw(bitmapCanvas);
+            }
+
+            BITMAP_CACHE.put(cacheKey, bitmap);
+            post(() -> {
+                if (renderId != request || drawable != sourceDrawable) return;
+                if (viewWidth != getMeasuredWidth() || viewHeight != getMeasuredHeight()) {
+                    updateAsyncCache();
+                    return;
+                }
+                cacheBitmap = bitmap;
+                awaitingUpdate.set(false);
+                invalidate();
+            });
+        }
     }
 
     private boolean hasMeasured = false;
@@ -226,7 +253,7 @@ public class LauncherAppImageView extends ImageView {
     @Override
     public void onDraw(@NonNull Canvas canvas) {
         super.onDraw(canvas);
-        if (awaitingUpdate.get()) return;
+        if (drawable == null || awaitingUpdate.get()) return;
         if (cacheBitmap == null) {
             // Re-apply bounds if needed
             updateAsyncCache();
@@ -270,7 +297,7 @@ public class LauncherAppImageView extends ImageView {
     protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
         if (
                 changed && (cacheBitmap == null
-                || Math.abs(cacheBitmap.getWidth() - (right-left)) > 0)
+                || cacheBitmap.getWidth() != right - left || cacheBitmap.getHeight() != bottom - top)
         ) {
             post(this::updateAsyncCache);
         }

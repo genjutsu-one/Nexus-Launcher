@@ -74,6 +74,7 @@ public class AppsAdapter<VH extends AppsAdapter.AppViewHolder>
         public ImageView imageView;
         public TextView textView;
         public ApplicationInfo app;
+        long bindingId;
         public boolean banner = false;
         public boolean darkMode = true;
         public int createdType;
@@ -163,34 +164,19 @@ public class AppsAdapter<VH extends AppsAdapter.AppViewHolder>
     public void onBindViewHolder(@NonNull VH holder, int position) {
         ApplicationInfo app = getItem(position);
 
-        // Conditionally clear the view
-        boolean clearImmediate = holder.app != null && appList.size() > 100
-                && !Objects.equals(app.packageName, holder.app.packageName);
-
-        final boolean packageChanged = holder.app != null
-                && !Objects.equals(app.packageName, holder.app.packageName);
-
+        final long binding = ++holder.bindingId;
+        final boolean changed = holder.app == null || !Objects.equals(app.packageName, holder.app.packageName);
         holder.app = app;
         holder.whenReady(() -> {
-            if (clearImmediate) {
-                holder.imageView.setImageDrawable(null);
-                holder.textView.setText("", TextView.BufferType.NORMAL);
-            }
-
-            
-            
+            if (binding != holder.bindingId) return;
             final Drawable fastIcon = IconLoader.peekIcon(app);
-            if (fastIcon != null) onIconChanged(holder, fastIcon, app.packageName);
+            if (changed || fastIcon != null) holder.imageView.setImageDrawable(fastIcon);
+            if (changed) holder.textView.setText("", TextView.BufferType.NORMAL);
             String cachedLabel = null;
             if (SettingsManager.appLabelCache.containsKey(app.packageName))
                 cachedLabel = SettingsManager.appLabelCache.get(app.packageName);
             final boolean hasFastLabel = cachedLabel != null && !cachedLabel.isEmpty();
             if (hasFastLabel) holder.textView.setText(cachedLabel, TextView.BufferType.NORMAL);
-            else if (packageChanged && !clearImmediate) {
-                // Не показываем название предыдущего приложения, пока не пришло новое
-                holder.textView.setText("", TextView.BufferType.NORMAL);
-            }
-
             // Offload everything possible to background thread
             executorService.submit(() -> {
                 final boolean darkMode = LauncherActivity.darkMode;
@@ -211,39 +197,28 @@ public class AppsAdapter<VH extends AppsAdapter.AppViewHolder>
                     holder.showName = showName;
                 }
 
-                if (!hasFastLabel) App.getLabel(app, label -> {
-                    if (holder.textView != null) onLabelChanged(holder, label, app.packageName);
-                });
-                if (fastIcon == null) IconLoader.loadIcon(holder.app, drawable -> {
-                    if (holder.imageView != null)
-                        onIconChanged(holder, drawable, app.packageName);
-                });
+                if (!hasFastLabel) App.getLabel(app, label -> holder.textView.post(() -> {
+                    if (holder.bindingId == binding) holder.textView.setText(label, TextView.BufferType.NORMAL);
+                }));
+                if (fastIcon == null) IconLoader.loadIcon(app, icon -> holder.imageView.post(() -> {
+                    if (holder.bindingId == binding) holder.imageView.setImageDrawable(icon);
+                }));
             });
             onViewHolderReady(holder);
         });
     }
 
+    @Override
+    public void onViewRecycled(@NonNull VH holder) {
+        holder.bindingId++;
+        if (holder.imageView != null) holder.imageView.setImageDrawable(null);
+        holder.app = null;
+        super.onViewRecycled(holder);
+    }
+
     protected void onViewHolderReady(VH holder) {}
 
     private static final ExecutorService executorService = Core.EXECUTOR;
-    protected void onIconChanged(VH holder, Drawable icon, String packageName) {
-        holder.imageView.post(() -> {
-            if (Objects.equals(holder.app.packageName, packageName))
-                holder.imageView.setImageDrawable(icon);
-        });
-    }
-    /**
-     * Название приходит асинхронно, а ViewHolder к этому моменту может быть уже переиспользован
-     * для другого приложения. Поэтому применяем его, только если holder всё ещё показывает
-     * то же самое приложение (так же, как это сделано для иконок).
-     */
-    protected void onLabelChanged(VH holder, String label, String packageName) {
-        holder.textView.post(() -> {
-            if (holder.app == null || !Objects.equals(holder.app.packageName, packageName)) return;
-            if (!holder.textView.getText().toString().equals(label))
-                holder.textView.setText(label, TextView.BufferType.NORMAL);
-        });
-    }
 
     public void notifyAllChanged() {
         try {

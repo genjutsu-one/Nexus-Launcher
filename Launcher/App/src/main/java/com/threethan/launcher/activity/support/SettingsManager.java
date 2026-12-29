@@ -52,16 +52,6 @@ public class SettingsManager extends Settings {
 
     public static final String META_LABEL_SUFFIX = ":META";
 
-    /**
-     * Return a list of versions where wallpapers were reordered in some way, for Compat
-     */
-    public static List<Integer> getVersionsWithBackgroundChanges() {
-        List<Integer> out = new ArrayList<>();
-        out.add(1);
-        out.add(2);
-        return out;
-    }
-
     //storage
     private static DataStoreEditor dataStoreEditor = null;
     private static DataStoreEditor dataStoreEditorSort = null;
@@ -70,7 +60,7 @@ public class SettingsManager extends Settings {
     private static ConcurrentHashMap<String, Set<String>> groupAppsMap = new ConcurrentHashMap<>();
     private static Set<String> appGroupsSet = Collections.synchronizedSet(new HashSet<>());
     private Set<String> selectedGroupsSet = Collections.synchronizedSet(new HashSet<>());
-    private static final Map<Context, SettingsManager> instanceByContext = Collections.synchronizedMap(new HashMap<>());
+    private static final Map<Context, SettingsManager> instanceByContext = Collections.synchronizedMap(new java.util.WeakHashMap<>());
     private SettingsManager(LauncherActivity activity) {
         myLauncherActivityRef = new WeakReference<>(activity);
         dataStoreEditor = activity.getDataStoreEditor();
@@ -734,11 +724,27 @@ public class SettingsManager extends Settings {
         normalGroupsSet.remove(Settings.HIDDEN_GROUP);
         normalGroupsSet.remove(Settings.UNSUPPORTED_GROUP);
         if (!normalGroupsSet.contains(group)) {
+            // Group keys written by older versions can be in a different system language.
+            for (String tag : Settings.LANGUAGE_TAGS) {
+                android.content.res.Configuration config = new android.content.res.Configuration();
+                config.setLocale(java.util.Locale.forLanguageTag(tag));
+                String legacy = Settings.getDefaultGroupForType(
+                        Core.context().createConfigurationContext(config), type);
+                if (normalGroupsSet.contains(legacy)) return legacy;
+            }
             if (normalGroupsSet.isEmpty()) group = def;
             else group = normalGroupsSet.iterator().next();
         }
         return group;
     }
+    public static String groupLabel(android.content.Context context, String key) {
+        for (App.Type type : new App.Type[]{App.Type.PHONE, App.Type.VR, App.Type.TV}) {
+            if (key.equals(defaultFallbackGroupFor(type)))
+                return Settings.getDefaultGroupForType(context, type);
+        }
+        return key;
+    }
+
     private static String defaultFallbackGroupFor(App.Type type) {
         return Settings.getDefaultGroupForType(Core.context(), type);
     }

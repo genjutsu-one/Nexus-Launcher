@@ -1,0 +1,18 @@
+<resources>
+    <string name="crop_title">Кадрирование</string>
+    <string name="crop_zoom">Масштаб</string>
+    <string name="crop_done">Готово</string>
+    <string name="crop_cancel">Отмена</string>
+    <string name="crop_reset">Сбросить</string>
+    <string name="bar_status">Строка состояния</string>
+    <string name="bar_clock">Часы</string>
+    <string name="bar_battery">Заряд</string>
+    <string name="bar_tabs">Вкладки</string>
+    <string name="bar_wide">Широкие вкладки</string>
+    <string name="bar_sort">Сортировка</string>
+    <string name="bar_search">Поиск</string>
+    <string name="bar_settings">Настройки</string>
+    <string name="bar_actions">Элементы верхней панели</string>
+    <string name="bar_show">Показывать строку состояния</string>
+    <string name="crop_error">Не удалось сохранить фото</string>
+</resources>

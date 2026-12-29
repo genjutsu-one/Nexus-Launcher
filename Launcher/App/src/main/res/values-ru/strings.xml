@@ -5,60 +5,60 @@
     <string name="migrated">Старые настройки были перенесены</string>
     <string name="force_untranslated">Используйте английский язык</string>
     <string name="force_untranslated_tip">Принудительно переведите Nexus Launcher на английский язык.\\n(Не переводите на свой язык.)</string>
-    <string name="edit_mode">Режим редактирования</string>
+    <string name="edit_mode">Редактировать приложения</string>
     <string name="edit_mode_tip">Меняйте группы, добавляйте веб-сайты и многое другое.</string>
-    <string name="new_multitasking">Закрытие окна Launcher после открытия приложений</string>
+    <string name="new_multitasking">Закрывать лаунчер после запуска приложения</string>
     <string name="new_multitasking_tip">Если эта функция включена, Nexus Launcher будет закрываться сам, когда вы открываете приложение.</string>
     <string name="allow_chain_launch">Используйте нативный запуск квестов</string>
     <string name="allow_chain_launch_tip">Запуск приложений методом, аналогичным стандартной пусковой установке Quest\.
         \nОтключение этой функции изменит организацию окон и может вызвать проблемы.</string>
-    <string name="icon_size">Масштаб</string>
+    <string name="icon_size">Размер значков</string>
     <string name="icon_size_tip">Целевой размер значков/баннеров.\nМожет зависеть от размера окна.</string>
-    <string name="icon_margin">Маржа</string>
+    <string name="icon_margin">Расстояние между значками</string>
     <string name="icon_margin_tip">Расстояние между значками/баннерами может зависеть от размера окна.</string>
-    <string name="icon_corners">Уголки</string>
+    <string name="icon_corners">Скругление углов</string>
     <string name="icon_corners_tip">Скругленность углов приложения</string>
 
     <string name="icon_horizontal_tip">Перечисляйте приложения вертикально или горизонтально</string>
 
-    <string name="apps_vr">Приложения VR</string>
-    <string name="apps_phone">Приложения для телефона</string>
+    <string name="apps_vr">Игры и приложения VR</string>
+    <string name="apps_phone">Мобильные приложения</string>
     <string name="apps_tv">ТВ-приложения</string>
-    <string name="apps_panel">Приложения для панелей</string>
+    <string name="apps_panel">Панели</string>
     <string name="apps_web">Сайты</string>
-    <string name="default_group">Используйте группу по умолчанию для новых:</string>
-    <string name="app_name_icon">Иконки приложений</string>
-    <string name="app_name_wide">Баннеры ниже приложения</string>
+    <string name="default_group">Группа по умолчанию для новых приложений</string>
+    <string name="app_name_icon">Показывать под значками</string>
+    <string name="app_name_wide">Показывать под баннерами</string>
     <string name="settings_main">Пусковая установка "Молния</string>
     <string name="settings_addons_attract">Ярлыки</string>
-    <string name="settings_addons">Ярлыки</string>
+    <string name="settings_addons">Кнопка «Навигатор»</string>
     <string name="settings_addons_tip">Упростите доступ к Nexus Launcher.</string>
-    <string name="settings_update">Загрузите и установите последнее обновление</string>
-    <string name="settings_enable_updates">Уведомлять меня о новых обновлениях</string>
+    <string name="settings_update">Установить обновление</string>
+    <string name="settings_enable_updates">Включить уведомления об обновлениях</string>
     <string name="settings_enable_updates_tip">Нажмите, чтобы показать уведомления о новых обновлениях.
     \n Ранее вы отключали эту функцию при пропуске обновления.</string>
-    <string name="behavior_header">Поведение</string>
-    <string name="background_header">Обои и стиль</string>
-    <string name="disp_wide">Отображение в виде баннера</string>
+    <string name="behavior_header">Запуск и редактирование</string>
+    <string name="background_header">Фон</string>
+    <string name="disp_wide">Показывать баннеры вместо значков</string>
     <string name="disp_icon">Отображение в виде значка</string>
-    <string name="disp_name">Всегда показывайте имена</string>
+    <string name="disp_name">Названия приложений</string>
     <string name="more_options">Другие варианты</string>
     <string name="favorite_enable">Отметить как избранное</string>
     <string name="favorite_disable">Снять отметку с избранного</string>
     <string name="advanced_header">Дополнительные настройки</string>
-    <string name="refresh_button">Обновить</string>
+    <string name="refresh_button">Обновить список приложений и перезапустить лаунчер</string>
     <string name="advanced_interface">Интерфейс</string>
-    <string name="advanced_reset">Обновление и перезагрузка</string>
+    <string name="advanced_reset">Сброс и перезапуск</string>
     <string name="advanced_launching">Параметры запуска</string>
-    <string name="advanced_search">Настройки поиска</string>
-    <string name="advanced_backup">Резервное копирование настроек</string>
+    <string name="advanced_search">Поиск</string>
+    <string name="advanced_backup">Резервные копии</string>
     <string name="advanced_alpha">Прозрачность фона</string>
-    <string name="advanced_alpha_preserve">Сохранить детали</string>
+    <string name="advanced_alpha_preserve">Сохранять детализацию фона</string>
     <string name="advanced_alpha_preserve_tip">Сохраняйте детали фона, когда сквозное пропускание отключено, и используйте полупрозрачность секций, когда оно включено.</string>
     <string name="advanced_alpha_tip">Делает фон Nexus Launcher полупрозрачным в режиме passthrough.</string>
-    <string name="advanced_alpha_clamp">Quest 3 сквозная прозрачность размытие</string>
+    <string name="advanced_alpha_clamp">Размывать фон в режиме сквозного обзора (Quest 3)</string>
     <string name="advanced_alpha_clamp_tip">Позволяет использовать размытый фон при сквозном прохождении. <i>Ограничивает степень полупрозрачности.</i></string>
-    <string name="advanced_alpha_blocked_message">Здесь можно настроить дополнительные параметры прозрачности, если вы установили другие обои.</string>
+    <string name="advanced_alpha_blocked_message">Чтобы настроить прозрачность, выберите другие обои.</string>
 
     <string name="dark_mode">Темный режим</string>
     <string name="dark_mode_tip">Если включено, то этикетки будут выглядеть белыми на темном фоне.</string>
@@ -66,15 +66,15 @@
     <string name="enable_groups_tip">Выключите эту функцию, чтобы показать все приложения сразу, без группировки.</string>
     <string name="group_wider">Более широкие группы</string>
     <string name="group_wider_tip">Увеличивает ширину групповых кнопок</string>
-    <string name="clear_labels">Сбросьте все ярлыки приложений по умолчанию</string>
+    <string name="clear_labels">Восстановить исходные названия приложений</string>
     <string name="group_defaults_button">Группы по умолчанию</string>
-    <string name="icons_settings_button">Обновить значки</string>
-    <string name="show_playtimes">Показать время воспроизведения</string>
+    <string name="icons_settings_button">Сброс значков</string>
+    <string name="show_playtimes">Показывать время в играх</string>
     <string name="show_playtimes_desc">Показывайте время воспроизведения на баннерах приложений.
     \n\nТребуется доступ к данным об использовании</string>
-    <string name="open_usage">Доступ к данным об использовании</string>
+    <string name="open_usage">Разрешить доступ к статистике использования</string>
     <string name="open_usage_desc">Откройте страницу настроек, где можно включить или отключить возможность просмотра данных о времени воспроизведения и использовании приложениями, такими как Nexus Launcher.</string>
-    <string name="close_fully">Полностью закрыть пусковую установку для молний</string>
+    <string name="close_fully">Полностью закрыть Nexus Launcher</string>
     <string name="close_fully_desc">Полностью закрывает Nexus Launcher.  (Затем вы можете открыть его снова)
         \n\nЭто позволяет устранять неполадки без перезагрузки.</string>
     <string name="playtime_charts_warn">Установите Quest Game Tuner для просмотра графиков игрового времени</string>
@@ -85,20 +85,20 @@
         \nЕсли также установлен Quest Game Tuner, при нажатии на время игры откроется ежедневный или ежемесячный график.
         \n
         \nВы можете скрыть кнопку времени воспроизведения в расширенных настройках.</string>
-    <string name="long_press">Длительное нажатие для редактирования</string>
+    <string name="long_press">Включать редактирование долгим нажатием</string>
     <string name="long_press_tip">При включении долгое нажатие на приложение переводит его в режим редактирования и позволяет выбрать его.
     \nВ выключенном состоянии при длительном нажатии на приложение отображаются подробные сведения.</string>
-    <string name="reduce_motion">Уменьшить движение</string>
+    <string name="reduce_motion">Сократить анимации</string>
     <string name="reduce_motion_tip">Отключение анимации в списке приложений.</string>
     
-    <string name="search_web">Показывать поисковые системы в поисковых запросах</string>
+    <string name="search_web">Предлагать поиск в интернете</string>
     <string name="search_hidden">Показывать скрытые приложения в поиске</string>
-    <string name="settings_save">Настройки экспорта</string>
-    <string name="settings_load">Настройки импорта</string>
-    <string name="groupings_save">Группы экспорта</string>
-    <string name="groupings_load">Группировки импорта</string>
-    <string name="reload_icon">Значок сброса</string>
-    <string name="open_tuning">Настройтесь на</string>
+    <string name="settings_save">Экспортировать настройки</string>
+    <string name="settings_load">Импортировать настройки</string>
+    <string name="groupings_save">Экспортировать группы</string>
+    <string name="groupings_load">Импортировать группы</string>
+    <string name="reload_icon">Восстановить значок</string>
+    <string name="open_tuning">Открыть в</string>
     <string name="open_tuning_tip">Quest Game Tuner позволяет настроить разрешение, FPS и многое другое!</string>
     <string name="tuner_options">⚙</string>
     <string name="hidden_groups_message">Если отключить эту опцию, верхняя панель будет скрыта, когда вы не находитесь в режиме редактирования. \n
@@ -128,26 +128,19 @@
     <string name="add_website_used_url">Этот сайт уже находится в %1$s</string>
     <string name="add_website_audio_info">Добавлены сайты, которые могут воспроизводить фоновое аудио</string>
     <string name="add_website_group">Добавить в %s</string>
-    <string name="service_title">Услуги быстрого доступа</string>
-    <string name="service_info_section_1_title">Легкий доступ к Nexus Launcher</string>
+    <string name="service_title">Быстрый запуск</string>
+    <string name="service_info_section_1_title">Быстрый запуск Nexus Launcher</string>
     <string name="addon_dock_infoline">Если включить службу ярлыков, Nexus Launcher будет открываться при наведении курсора на выбранный значок в доке.</string>
-    <string name="service_info_section_2_title">Включите службу ярлыков</string>
-    <string name="service_info_section_2_content">1. Используйте кнопку ниже, чтобы открыть настройки доступности Android\.
-        \n2. Выберите услугу, которую вы хотите включить.
-        \n3. Включите услугу с помощью верхнего переключателя.
-        \n4. Нажмите кнопку "Разрешить", когда появится запрос.</string>
-    <string name="service_info_section_3_title">Видите всплывающее окно <b>Ограниченные настройки</b>?</string>
-    <string name="service_info_section_3_content"><b>ПОСЛЕ</b> нажатия кнопки ОК во всплывающем окне:
-    \n5. Нажмите «О приложении» ниже.
-    \n6. Нажмите <b>(⋮)</b>, затем <i>Разрешить ограниченные настройки</i>.
-    \n7. Закройте окно настроек и повторите попытку, начиная с шага 1.
-    </string>
-    <string name="service_open_accessibility">Перейдите к настройкам доступности</string>
+    <string name="service_info_section_2_title">Включите службу запуска</string>
+    <string name="service_info_section_2_content">1. Откройте настройки специальных возможностей Android.\n2. Выберите службу запуска.\n3. Включите её верхним переключателем.\n4. Нажмите «Разрешить».</string>
+    <string name="service_info_section_3_title">Если Android ограничивает доступ</string>
+    <string name="service_info_section_3_content">Нажмите «ОК», затем «О приложении». В меню ⋮ выберите «Разрешить ограниченные настройки». Вернитесь к первому шагу.</string>
+    <string name="service_open_accessibility">Открыть специальные возможности</string>
     <string name="warning">Важная информация</string>
     <string name="cancel">Отмена</string>
     <string name="understood">Есть!</string>
     <string name="understood_long">Я понимаю, продолжайте.</string>
-    <string name="confirm">Подтвердите</string>
+    <string name="confirm">Готово</string>
     <string name="size_own">Открыть в собственном окне App\</string>
     <string name="size_phone">Открыть в окне в стиле телефона</string>
     <string name="size_small">Открыть в маленьком окне 4:3</string>
@@ -155,79 +148,67 @@
     <string name="size_large">Открыть в большом окне 16:9</string>
     <string name="size_huge">Открыть в огромном окне 16:9</string>
     <string name="size_wide">Широкоформатное окно 21:9</string>
-    <string name="browser_default_setting">По умолчанию для веб-сайтов:</string>
+    <string name="browser_default_setting">Браузер по умолчанию</string>
     <string name="browser_default_in">Открыть в браузере Lightning</string>
     <string name="browser_quest">Открыть вкладку браузера Quest</string>
     <string name="browser_quest_shortcut">Открыть как веб-приложение Quest Browser</string>
-    <string name="browser_system">Попробуйте открыть в системе по умолчанию</string>
+    <string name="browser_system">Системный браузер</string>
     <string name="browser_default_tip">Выберите приложение, которое будет открывать веб-сайты, добавленные вами в Nexus Launcher.</string>
-    <string name="new_label_duration_setting">Указать ►Приложения:</string>
+    <string name="new_label_duration_setting">Как долго отмечать новые приложения</string>
     <string name="new_label_duration_tip">Показывайте временный\ \ ► индикатор на только что добавленных приложениях и перемещайте их в начало стандартной сортировки.</string>
     <string name="new_label_duration_zero">Не показывать</string>
-    <string name="new_label_duration_template">В течение %d минут</string>
+    <string name="new_label_duration_template">%d мин</string>
     <string name="edit_move">Переместить</string>
     <string name="edit_copy">Копировать</string>
-    <string name="selection_hint_none">Нажмите на приложение, чтобы выбрать его, или нажмите здесь, чтобы выбрать все</string>
+    <string name="selection_hint_none">Выбрать все</string>
     <string name="selection_hint_single_move">выбрано 1 приложение, нажмите на группу, чтобы переместить ее</string>
     <string name="selection_hint_single_copy">выбрано 1 приложение, щелкните группу, чтобы сделать копию</string>
     <string name="selection_hint_multiple_move">выделено %d приложений, нажмите на группу, чтобы переместить их</string>
     <string name="selection_hint_multiple_copy">выбрано %d приложений, щелкните группу, чтобы сделать копии</string>
-    <string name="selection_moved_single">Переместите приложение на %1$s</string>
-    <string name="selection_copied_single">Скопировал приложение на %1$s</string>
-    <string name="selection_moved_multiple">Переместите %1$d приложений в %2$s</string>
-    <string name="selection_copied_multiple">Скопировано %1$d приложений на %2$s</string>
+    <string name="selection_moved_single">Перемещено в «%1$s»</string>
+    <string name="selection_copied_single">Скопировано в «%1$s»</string>
+    <string name="selection_moved_multiple">Перемещено в «%2$s» — %1$d</string>
+    <string name="selection_copied_multiple">Скопировано в «%2$s» — %1$d</string>
     <string name="selection_hint_cleared">Очищенный выбор</string>
     <string name="selection_hint_all">Выбраны все видимые приложения</string>
-    <string name="update_title">Обновление доступно!</string>
-    <string name="update_content">Вы можете обновить версию %1$s до %2$s, полностью на устройстве.</string>
-    <string name="update_button">Продолжить</string>
-    <string name="update_skip_button">Пропустить это обновление</string>
-    <string name="update_skip_toast">Пропущенная версия</string>
-    <string name="update_skip_all_toast">Все обновления скрыты</string>
-    <string name="update_downloading_title">Загрузка последней версии %s</string>
-    <string name="update_downloading_content">Вскоре вы получите приглашение к установке.\n
-    \nЕсли вы случайно отклонили его, не дали разрешения или получили ошибку,
-    вы можете повторить попытку в настройках.</string>
+    <string name="update_title">Доступно обновление</string>
+    <string name="update_content">Установлена версия %1$s. Обновить до %2$s?</string>
+    <string name="update_button">Обновить</string>
+    <string name="update_skip_button">Пропустить</string>
+    <string name="update_skip_toast">Версия пропущена</string>
+    <string name="update_skip_all_toast">Уведомления об обновлениях отключены</string>
+    <string name="update_downloading_title">Скачиваем версию %s</string>
+    <string name="update_downloading_content">После загрузки подтвердите установку. Если окно закроется, запустите обновление ещё раз в настройках.</string>
     <string name="update_hide_button">Скрыть</string>
-    <string name="update_failed_title">Не удалось загрузить пакет!</string>
-    <string name="update_failed_content">Убедитесь, что у вас хорошее интернет-соединение, и повторите попытку позже.</string>
-    <string name="update_skip_title">Пропустить обновление до версии %1$s?</string>
-    <string name="update_skip_content">Обновления настоятельно рекомендуются и могут содержать важные исправления.
-        \n
-        \nЕсли вы избегаете этого обновления из-за проблем, пожалуйста, сообщите об этом на github.com/genjutsu-one/Nexus-Launcher
-        \n
-        \nНезависимо от вашего выбора, вы можете обновиться позже из настроек.</string>
-    <string name="update_skip_all_button">Пропустить это и будущие обновления</string>
-    <string name="update_skip_confirm_button">Пропустите это обновление</string>
-    <string name="update_skip_cancel_button">Увольте</string>
+    <string name="update_failed_title">Не удалось скачать обновление</string>
+    <string name="update_failed_content">Проверьте подключение к интернету и попробуйте ещё раз.</string>
+    <string name="update_skip_title">Пропустить версию %1$s?</string>
+    <string name="update_skip_content">Можно пропустить только эту версию или отключить уведомления обо всех обновлениях.\n\nПроверить обновления вручную можно в настройках.</string>
+    <string name="update_skip_all_button">Отключить уведомления</string>
+    <string name="update_skip_confirm_button">Пропустить эту версию</string>
+    <string name="update_skip_cancel_button">Отмена</string>
     <string name="saved_settings">Сохранение конфигурации в</string>
     <string name="saved_settings_loading">Импорт, пожалуйста, подождите..</string>
     <string name="saved_settings_error">Ошибка при копировании файла!</string>
-    <string name="default_groups_title">Настройки группы по умолчанию</string>
-    <string name="default_groups_info">Текущие группы по умолчанию:\n
-        \n%1$s\n
-        \nВы можете изменить их, отредактировав группу в режиме редактирования.
-        \n
-        \nЧто бы вы хотели сделать сейчас?</string>
-    <string name="default_groups_reset_groups">Сброс всех групп и сортировки по умолчанию</string>
-    <string name="default_groups_resort_only">Переместите все в группу по умолчанию</string>
-    <string name="default_groups_cancel">Вернуться, ничего не делать</string>
-    <string name="default_groups_reset_groups_toast_main">Сброс групп</string>
-    <string name="default_groups_reset_groups_toast_bold">полностью!</string>
-    <string name="default_groups_resort_only_toast_main">Приложения были перемещены в</string>
-    <string name="default_groups_resort_only_toast_bold">выбранные вами группы по умолчанию</string>
+    <string name="default_groups_title">Группы по умолчанию</string>
+    <string name="default_groups_info">Распределение новых приложений по группам\n\n%1$s\n\nНазначить другую группу можно в режиме редактирования.</string>
+    <string name="default_groups_reset_groups">Сбросить группы и порядок приложений</string>
+    <string name="default_groups_resort_only">Распределить приложения по группам по умолчанию</string>
+    <string name="default_groups_cancel">Назад</string>
+    <string name="default_groups_reset_groups_toast_main">Группы и порядок приложений</string>
+    <string name="default_groups_reset_groups_toast_bold">сброшены</string>
+    <string name="default_groups_resort_only_toast_main">Приложения перемещены в</string>
+    <string name="default_groups_resort_only_toast_bold">группы по умолчанию</string>
     <string name="toast_cant_unset_group">Установите другую группу по умолчанию, чтобы отменить установку этой группы</string>
-    <string name="clear_icons_title">Настройки значков по умолчанию</string>
-    <string name="clear_icons_info">Nexus Launcher кэширует иконки и баннеры приложений для ускорения загрузки.</string>
-    <string name="clear_icons_info_quest">Nexus Launcher загружает иконки для приложений и игр Quest из интернета.
-        \nОчистив кэш иконок, вы также загрузите их заново.</string>
-    <string name="clear_icons_info_custom">Вы можете установить пользовательские значки для приложений, нажав на значок во всплывающем окне информации о приложении.
-        \nЕсли хотите, вы также можете сбросить их.</string>
+    <string name="clear_icons_title">Сброс значков</string>
+    <string name="clear_icons_info">Лаунчер хранит значки и баннеры в кэше, чтобы быстрее открывать библиотеку.</string>
+    <string name="clear_icons_info_quest">После очистки кэша лаунчер заново загрузит значки игр и приложений Quest из интернета.</string>
+    <string name="clear_icons_info_custom">Чтобы заменить значок, нажмите на него в окне сведений о приложении.</string>
     <string name="clear_icons_clear_cache">Очистить кэш значков</string>
-    <string name="clear_icons_clear_all">Очистить пользовательские значки</string>
-    <string name="clear_icons_cancel">Вернуться, ничего не делать</string>
-    <string name="toast_cleared_icon_cache">Кэш значков был очищен</string>
-    <string name="toast_cleared_icon_all">Все иконки были сброшены к значениям по умолчанию</string>
+    <string name="clear_icons_clear_all">Сбросить пользовательские значки</string>
+    <string name="clear_icons_cancel">Назад</string>
+    <string name="toast_cleared_icon_cache">Кэш значков очищен</string>
+    <string name="toast_cleared_icon_all">Исходные значки восстановлены</string>
     <string name="tip_info_website">О добавлении веб-сайтов</string>
     <string name="tip_uninstall">Деинсталляция / удаление</string>
     <string name="tip_info">Информация о приложении для Android</string>
@@ -239,7 +220,7 @@
     <string name="moved_hidden">Перемещено в</string>
     <string name="moved_hidden_bold">Скрытая группа</string>
     <string name="moved_shown">Перемещено в</string>
-    <string name="addons_main_vr">Ярлыки</string>
+    <string name="addons_main_vr">Быстрый запуск</string>
     <string name="addons_main_tv">Параметры быстрого доступа</string>
     <string name="addons_tv_info">К сожалению, Android TV ограничивает функциональность сервисов доступности и сторонних пусковых установок.</string>
     <string name="addons_exit">Вернуться к настройкам</string>
@@ -254,23 +235,23 @@
     \nНажатие кнопки "назад" после перехода в программу запуска просто переключит режим редактирования, чтобы вы случайно не вернулись в программу запуска по умолчанию.</string>
     <string name="addons_preamble">Перенаправляет на открытие Nexus Launcher при наведении на значок дока.
         \nКаждое перенаправление должно быть установлено отдельно, а затем активировано.</string>
-    <string name="addons_preamble_dock">Вы можете добавить Nexus Launcher прямо в док!</string>
-    <string name="addons_dock_button">Как добавить Nexus Launcher в док-станцию Quest Dock</string>
-    <string name="addons_dock_title">Добавление LL в док</string>
+    <string name="addons_preamble_dock">Закрепите Nexus Launcher на панели Quest.</string>
+    <string name="addons_dock_button">Как закрепить Nexus Launcher на панели Quest</string>
+    <string name="addons_dock_title">Закрепление на панели Quest</string>
     <string name="addons_dock_section_1_title">Удалить существующий значок</string>
     <string name="addons_dock_section_1_content">1. Закройте все остальные приложения 2D и VR.
         \n2. Выберите значок для удаления. (Камера или Браузер)
         \n3. Нажмите и удерживайте значок.
         \n4. Перетащите его вниз, пока не появится надпись \'Unpin\', затем отпустите.</string>
-    <string name="addons_dock_section_1_below">Корм, магазин и люди не могут быть удалены.</string>
-    <string name="addons_dock_section_2_title">Добавить иконку Nexus Launcher\</string>
+    <string name="addons_dock_section_1_below">Значки ленты, магазина и контактов удалить нельзя.</string>
+    <string name="addons_dock_section_2_title">Добавьте значок Nexus Launcher</string>
     <string name="addons_dock_section_2_content">1. Найдите Nexus Launcher в недавних приложениях.
         \n\t\t(правая часть дока)
         \n2. Перетащите Nexus Launcher на левую сторону.
         \n3. Отпустите, чтобы закрепить его в доке.</string>
     <string name="addons_dock_section_2_below">Вы можете прикрепить не более пяти приложений.</string>
-    <string name="addons_add">Добавить значок дока</string>
-    <string name="addons_redirect">Встроенные иконки перенаправления</string>
+    <string name="addons_add">Добавить на панель</string>
+    <string name="addons_redirect">Запуск через системные значки</string>
     <string name="addons_explore">Перенаправление ленты</string>
     <string name="addons_explore_desc">Установите, а затем активируйте открытие Nexus Launcher при нажатии кнопки Horizon Feed в доке.</string>
     <string name="addons_library">Перенаправление библиотеки</string>
@@ -279,25 +260,25 @@
     <string name="addons_store_desc">Установите, а затем активируйте, чтобы Nexus Launcher открывался при наведении на кнопку Store в доке.</string>
     <string name="addons_people">Перенаправление людей</string>
     <string name="addons_people_desc">Установите, а затем активируйте, чтобы Nexus Launcher открывался при наведении на кнопку People в доке.</string>
-    <string name="addons_dock_suggest_title">Ярлыки для интерфейса Dock</string>
+    <string name="addons_dock_suggest_title">Панель Quest</string>
     <string name="addons_dock_suggest_0">Dock — это панель со временем и рядом значков приложений, <b>которая всегда находится под 2D-окнами</b>.</string>
     <string name="addons_dock_suggest_1">Dock был частью пользовательского интерфейса Quest с самого начала, но теперь его заменяет Navigator.</string>
-    <string name="addons_dock_goto_button">У меня есть Dock</string>
-    <string name="addons_navigator_suggest_title">Ярлыки для интерфейса Navigator</string>
+    <string name="addons_dock_goto_button">У меня панель Quest</string>
+    <string name="addons_navigator_suggest_title">Навигатор</string>
     <string name="addons_navigator_suggest_0">Navigator — это специальный оверлей, который открывается перед вашими 2D-окнами и позволяет запускать официальные приложения.</string>
     <string name="addons_navigator_suggest_1">Meta внедряет этот новый пользовательский интерфейс на некоторые устройства Quest.</string>
     <string name="addons_navigator_suggest_2">Если у вас есть Navigator, <b>у вас не будет Dock.</b></string>
-    <string name="addons_navigator_goto_button">У меня есть Navigator</string>
-    <string name="addons_navigator_title">Открытие Nexus Launcher с помощью кнопки Navigator</string>
-    <string name="addons_navigator_preamble">Необходимо установить приложение-службу, <b>а затем активировать его.</b></string>
-    <string name="addons_navigator">Служба перенаправления кнопок Navigator</string>
-    <string name="addons_navigator_desc">Установите, а затем активируйте, чтобы открыть Nexus Launcher при нажатии кнопки <b>Meta / Navigator</b>.</string>
+    <string name="addons_navigator_goto_button">У меня Навигатор</string>
+    <string name="addons_navigator_title">Запуск Nexus Launcher кнопкой «Навигатор»</string>
+    <string name="addons_navigator_preamble">Установите службу и включите её в настройках специальных возможностей.</string>
+    <string name="addons_navigator">Служба кнопки «Навигатор»</string>
+    <string name="addons_navigator_desc">После активации кнопка Meta будет открывать Nexus Launcher.</string>
     <string name="addons_navigator_postamble">Вы по-прежнему сможете открыть Navigator, нажав кнопку еще раз — после открытия Nexus Launcher</string>
-    <string name="addons_install">Установите</string>
-    <string name="addons_update">Обновление</string>
-    <string name="addons_activate">Активируйте</string>
-    <string name="addons_open">Запуск</string>
-    <string name="addons_deactivate">Деактивировать</string>
+    <string name="addons_install">Установить</string>
+    <string name="addons_update">Обновить</string>
+    <string name="addons_activate">Включить</string>
+    <string name="addons_open">Открыть</string>
+    <string name="addons_deactivate">Отключить</string>
     <string name="addons_uninstall">Удалить</string>
     <string name="installing">Установка..</string>
     <string name="installed_successfully">Установлено успешно</string>
@@ -313,11 +294,11 @@
     <string name="tuner_info_get">Получите Quest Game Tuner на itch.io!</string>
     <string name="apk_installer_tip">Выберите APK-файл для установки</string>
     <string name="settings_workaround">Нажмите «Открыть» в информационном окне, чтобы открыть настройки Android.</string>
-<string name="shortcuts_open_this_variant">Ярлыки открывают этот вариант Nexus Launcher</string>
+<string name="shortcuts_open_this_variant">Запускать эту версию Nexus Launcher</string>
     <string name="shortcuts_open_this_variant_details">Если вы отключите эту функцию, службы быстрого доступа будут пытаться открыть другую установку Lighning Launcher.</string>
-    <string name="manage_variants">Управление установленными вариантами и передача настроек</string>
-    <string name="customize_top_bar">Настройка панели инструментов</string>
-    <string name="quest_settings">Настройки квеста</string>
+    <string name="manage_variants">Установленные версии</string>
+    <string name="customize_top_bar">Верхняя панель</string>
+    <string name="quest_settings">Настройки Quest</string>
     <string name="quest_people">Люди</string>
     <string name="quest_chats">Чаты</string>
     <string name="quest_files">Файлы квестов</string>
@@ -331,22 +312,22 @@
     <string name="variant_sideload">LL: Версия с боковой загрузкой</string>
     <string name="variant_metastore">LL: Quest Store Version</string>
     <string name="variant_playstore">LL: Версия для Google Play</string>
-    <string name="transfer_to_variant">Перенесите настройки запуска на этот вариант</string>
+    <string name="transfer_to_variant">Перенести настройки в эту версию</string>
     <string name="variant_metastore_details">Эта версия появится в библиотеке приложений вашего Quest\, но в ней отсутствуют некоторые специальные функции.</string>
     <string name="variant_playstore_details">Эту версию можно установить и обновить через Google Play на устройствах Google TV.</string>
     <string name="variant_sideload_details">Эта версия была установлена из APK или SideQuest. Она может отображаться только в разделе \"Неофициальные источники.\"</string>
-    <string name="manage_variants_details">У вас установлено несколько вариантов Nexus Launcher. Вы можете управлять ими из этого меню.</string>
+    <string name="manage_variants_details">Здесь можно открыть другую версию Nexus Launcher или перенести в неё настройки.</string>
 
     
-    <string name="transfer_dialog_title">Перенос настроек пусковой установки</string>
+    <string name="transfer_dialog_title">Перенос настроек</string>
     <string name="transfer_dialog_details">Все настройки, <u>включая группы и сортировку</u>, будут скопированы из источника (сверху) в пункт назначения (снизу).        
 \n<b>Это нельзя отменить</b></string>
-    <string name="transfer_dialog_destination_disclaimer">⚠️ Текущие настройки этого варианта\ будут потеряны!</string>
+    <string name="transfer_dialog_destination_disclaimer">Текущие настройки выбранной версии будут заменены.</string>
     <string name="transfer_dialog_confirm">⚠️ Настройки передачи</string>
 
     <string name="transfer_issue_generic">Возникла проблема, и настройки не удалось передать!</string>
-    <string name="transfer_issue_other_older">Сначала обновите целевой вариант!</string>
-    <string name="transfer_issue_other_newer">Обновите этот вариант первым!</string>
+    <string name="transfer_issue_other_older">Сначала обновите выбранную версию.</string>
+    <string name="transfer_issue_other_newer">Сначала обновите текущую версию.</string>
 
     
     <string name="default_group_2d">Приложения</string>
@@ -389,5 +370,6 @@
     <string name="folder_added">Добавлено в «%s»</string>
     <string name="folder_created">Папка создана</string>
     <string name="folder_need_two">Сначала выберите минимум два приложения</string>
-    <string name="create_folder">Папка</string>
+    <string name="create_folder">Создать папку</string>
+    <string name="controller_labels">Подписи «Левый» и «Правый»</string>
 </resources>

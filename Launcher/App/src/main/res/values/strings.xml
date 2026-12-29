@@ -221,7 +221,7 @@
     <string name="edit_move">Move</string>
     <string name="edit_copy">Copy</string>
 
-    <string name="selection_hint_none">Click an app to select it or click here to select all</string>
+    <string name="selection_hint_none">Select all</string>
     <string name="selection_hint_single_move">1 app selected, click a group to move it</string>
     <string name="selection_hint_single_copy">1 app selected, click a group to make a copy</string>
     <string name="selection_hint_multiple_move" tools:ignore="PluralsCandidate">%d apps selected, click a group to move them</string>
@@ -510,4 +510,5 @@
     <string name="folder_created" tools:ignore="MissingTranslation">Folder created</string>
     <string name="folder_need_two" tools:ignore="MissingTranslation">Select at least two apps first</string>
     <string name="create_folder" tools:ignore="MissingTranslation">Folder</string>
+    <string name="controller_labels">Left and right labels</string>
 </resources>

@@ -1,9 +1,7 @@
 package com.threethan.launcher.activity.dialog;
 
 import android.annotation.SuppressLint;
-import android.app.AlertDialog;
 import android.graphics.drawable.GradientDrawable;
-import android.os.Build;
 import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -14,7 +12,6 @@ import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 
-import androidx.annotation.Nullable;
 
 import com.threethan.launcher.R;
 import com.threethan.launcher.activity.LauncherActivity;
@@ -23,21 +20,20 @@ import com.threethan.launcher.activity.view.widget.WidgetViewFactory;
 import com.threethan.launcher.data.Settings;
 import com.threethan.launcher.data.WidgetConfig;
 import com.threethan.launcher.helper.WidgetStore;
-import com.threethan.launchercore.util.LcDialog;
 
 import java.lang.ref.WeakReference;
 import java.util.List;
 
 /**
- * Dialog for adding, editing, ordering and removing home screen widgets.
+ * Each photo has its own widget. Activity and controller widgets are unique.
  * Changes to existing widgets apply immediately; a new widget is added with the Add button.
  */
 @SuppressLint("UseSwitchCompatOrMaterialCode")
-public class WidgetsDialog extends LcDialog<LauncherActivity> {
-    private static WeakReference<AlertDialog> instance;
+public class WidgetsDialog {
+    private final LauncherActivity a;
     private static WeakReference<WidgetsDialog> current;
 
-    private AlertDialog dialog;
+    private View dialog;
     private List<WidgetConfig> widgets;
     /** The widget shown in the editor, or null if the editor is closed */
     private WidgetConfig editing;
@@ -45,10 +41,12 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
 
     private TextView[] typeChips;
     private TextView[] sizeChips;
+    private TextView hands;
+    private TextView[] styleChips;
     private View[] swatches;
 
     public WidgetsDialog(LauncherActivity activity) {
-        super(activity, R.layout.dialog_widgets);
+        a = activity;
     }
 
     /** Called when a photo widget's picture was changed, to update previews */
@@ -57,52 +55,25 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
         if (dialog != null) dialog.a.runOnUiThread(dialog::refreshAll);
     }
 
-    @Nullable
-    @Override
-    public AlertDialog show() {
-        if (instance != null && instance.get() != null) try {
-            instance.get().dismiss();
-        } catch (Exception ignored) {}
+    void dispose() {
+        discardDraft();
+        if (current != null && current.get() == this) current = null;
+        dialog = null;
+    }
 
-        dialog = super.show();
-        if (dialog == null) return null;
-        SettingsDialog.applyModernWindow(dialog);
-        instance = new WeakReference<>(dialog);
+    void bind(View page) {
+        dialog = page;
         current = new WeakReference<>(this);
-        dialog.setOnDismissListener(d -> {
-            discardDraft();
-            if (current != null && current.get() == this) current = null;
-        });
-
-        View dismiss = dialog.findViewById(R.id.dismissButton);
-        dismiss.post(dismiss::requestFocus);
-
         widgets = WidgetStore.load(a.getDataStoreEditor());
 
         Switch enabledSwitch = dialog.findViewById(R.id.widgetsEnabledSwitch);
         enabledSwitch.setChecked(WidgetStore.isEnabled(a.getDataStoreEditor()));
         enabledSwitch.setOnCheckedChangeListener((b, checked) -> {
-            a.getDataStoreEditor().putBoolean(Settings.KEY_WIDGETS_ENABLED, checked);
-            notifyLauncher();
-        });
-
-        TextView sourceInfo = dialog.findViewById(R.id.widgetSourceInfo);
-        dialog.findViewById(R.id.widgetSourceCheck).setOnClickListener(v -> {
-            sourceInfo.setText(R.string.widgets_source_checking);
-            final android.content.Context app = a.getApplicationContext();
-            new Thread(() -> {
-                final String text = com.threethan.launcher.helper.ControllerBatteryHelper.diagnose(app);
-                sourceInfo.post(() -> sourceInfo.setText(text));
-            }).start();
+            a.getDataStoreEditor().putThenRefresh(Settings.KEY_WIDGETS_ENABLED, checked, this::notifyLauncher);
         });
 
         buildChips();
         dialog.findViewById(R.id.widgetAddButton).setOnClickListener(v -> startNew());
-        dialog.findViewById(R.id.widgetPhotoButton).setOnClickListener(v -> {
-            if (editing != null) a.pickWidgetPhoto(editing.id);
-        });
-        dialog.findViewById(R.id.widgetMoveUp).setOnClickListener(v -> move(-1));
-        dialog.findViewById(R.id.widgetMoveDown).setOnClickListener(v -> move(1));
         dialog.findViewById(R.id.widgetRemove).setOnClickListener(v -> removeEditing());
         dialog.findViewById(R.id.widgetCancel).setOnClickListener(v -> {
             discardDraft();
@@ -111,7 +82,6 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
         dialog.findViewById(R.id.widgetConfirm).setOnClickListener(v -> confirmNew());
 
         refreshAll();
-        return dialog;
     }
 
     // Building the pickers
@@ -122,7 +92,7 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
             final int type = WidgetConfig.TYPES[i];
             typeChips[i] = makeChip(a.getString(WidgetConfig.TYPE_NAMES[i]), i < typeChips.length - 1);
             typeChips[i].setOnClickListener(v -> {
-                if (editing == null || !editingIsNew) return;
+                if (editing == null || !editingIsNew || !WidgetStore.canAdd(widgets, type)) return;
                 editing.type = type;
                 if (type == WidgetConfig.TYPE_CONTROLLERS) AdbSetupDialog.showIfNeeded(a);
                 refreshEditor();
@@ -136,14 +106,44 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
             final int[] size = WidgetConfig.SIZES[i];
             sizeChips[i] = makeChip(size[0] + ":" + size[1], i < sizeChips.length - 1);
             sizeChips[i].setOnClickListener(v -> {
-                if (editing == null) return;
-                editing.cols = size[0];
-                editing.rows = size[1];
-                onEdited();
+                WidgetConfig widget = editing;
+                if (widget == null || (widget.cols == size[0] && widget.rows == size[1])) return;
+                Runnable apply = () -> {
+                    if (editing != widget || dialog == null || !dialog.isAttachedToWindow()) return;
+                    widget.cols = size[0];
+                    widget.rows = size[1];
+                    onEdited();
+                };
+                if (widget.type == WidgetConfig.TYPE_PHOTO && WidgetStore.hasPhoto(a, widget.id))
+                    PhotoCropDialog.resize(a, widget, size[0], size[1], apply);
+                else apply.run();
             });
             sizeRow.addView(sizeChips[i]);
         }
 
+        LinearLayout styleRow = dialog.findViewById(R.id.widgetStyleChips);
+        styleChips = new TextView[WidgetConfig.STYLE_NAMES.length];
+        for (int i = 0; i < styleChips.length; i++) {
+            final int style = i;
+            TextView chip = makeChip(a.getString(WidgetConfig.STYLE_NAMES[i]), i < styleChips.length - 1);
+            chip.setOnClickListener(v -> {
+                if (editing == null) return;
+                editing.style = style;
+                onEdited();
+            });
+            styleChips[i] = chip;
+            styleRow.addView(chip);
+        }
+
+        hands = makeChip(a.getString(R.string.controller_labels), false);
+        LinearLayout.LayoutParams row = new LinearLayout.LayoutParams(-1, dp(42));
+        row.topMargin = dp(10);
+        ((LinearLayout) dialog.findViewById(R.id.widgetAppearance)).addView(hands, row);
+        hands.setOnClickListener(v -> {
+            if (editing == null) return;
+            editing.showHands = !editing.showHands;
+            onEdited();
+        });
         LinearLayout colorRow = dialog.findViewById(R.id.widgetColorSwatches);
         swatches = new View[WidgetConfig.THEME_COLORS.length];
         for (int i = 0; i < swatches.length; i++) {
@@ -161,7 +161,6 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
             swatch.setClickable(true);
             String name = a.getString(WidgetConfig.THEME_NAMES[i]);
             swatch.setContentDescription(name);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) swatch.setTooltipText(name);
             swatch.setOnClickListener(v -> {
                 if (editing == null) return;
                 editing.theme = theme;
@@ -179,7 +178,7 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
         chip.setTextColor(0xFFFFFFFF);
         chip.setTextSize(13);
         chip.setGravity(Gravity.CENTER);
-        chip.setSingleLine();
+        chip.setMaxLines(2);
         chip.setEllipsize(TextUtils.TruncateAt.END);
         chip.setPadding(dp(6), 0, dp(6), 0);
         chip.setBackgroundResource(R.drawable.st_chip_bg);
@@ -193,12 +192,15 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
 
     // Actions
     private void startNew() {
-        if (widgets.size() >= WidgetConfig.MAX_WIDGETS) {
-            LcDialog.toast(a.getString(R.string.widgets_limit, WidgetConfig.MAX_WIDGETS));
-            return;
-        }
         discardDraft();
-        editing = WidgetConfig.createNew(WidgetConfig.TYPE_ACTIVITY);
+        int type = WidgetConfig.TYPE_PHOTO;
+        for (int candidate : WidgetConfig.TYPES) {
+            if (WidgetStore.canAdd(widgets, candidate)) {
+                type = candidate;
+                break;
+            }
+        }
+        editing = WidgetConfig.createNew(type);
         editingIsNew = true;
         refreshAll();
         scrollToEditor();
@@ -214,6 +216,7 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
 
     private void confirmNew() {
         if (editing == null || !editingIsNew) return;
+        if (!WidgetStore.canAdd(widgets, editing.type)) return;
         widgets.add(editing);
         editingIsNew = false;
         save();
@@ -225,17 +228,6 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
         widgets.remove(editing);
         WidgetStore.deletePhoto(a, editing.id);
         editing = null;
-        save();
-        refreshAll();
-    }
-
-    private void move(int direction) {
-        if (editing == null || editingIsNew) return;
-        int from = widgets.indexOf(editing);
-        int to = from + direction;
-        if (from < 0 || to < 0 || to >= widgets.size()) return;
-        widgets.remove(from);
-        widgets.add(to, editing);
         save();
         refreshAll();
     }
@@ -254,12 +246,12 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
     }
 
     private void save() {
-        WidgetStore.save(a.getDataStoreEditor(), widgets);
-        notifyLauncher();
+        WidgetStore.save(a.getDataStoreEditor(), widgets, this::notifyLauncher);
     }
 
     private void notifyLauncher() {
-        a.launcherService.forEachActivity(LauncherActivity::refreshWidgets);
+        if (a.launcherService != null) a.launcherService.forEachActivity(LauncherActivity::refreshWidgets);
+        else if (!a.isDestroyed()) a.refreshWidgets();
     }
 
     private void scrollToEditor() {
@@ -278,6 +270,8 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
     private void refreshList() {
         LinearLayout list = dialog.findViewById(R.id.widgetList);
         list.removeAllViews();
+        dialog.findViewById(R.id.widgetAddButton).setVisibility(
+                editingIsNew ? View.GONE : View.VISIBLE);
         LayoutInflater inflater = LayoutInflater.from(a);
 
         for (WidgetConfig widget : widgets) {
@@ -287,14 +281,19 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
 
             ((TextView) row.findViewById(R.id.rowTitle))
                     .setText(WidgetConfig.TYPE_NAMES[widget.type]);
-            ((TextView) row.findViewById(R.id.rowSubtitle)).setText(a.getString(
-                    R.string.widgets_row_subtitle, widget.sizeLabel(),
-                    a.getString(WidgetConfig.THEME_NAMES[widget.theme])));
+            boolean photo = widget.type == WidgetConfig.TYPE_PHOTO;
+            ((TextView) row.findViewById(R.id.rowSubtitle)).setText(photo ? widget.sizeLabel()
+                    : a.getString(R.string.widgets_row_subtitle, widget.sizeLabel(),
+                            a.getString(WidgetConfig.THEME_NAMES[widget.theme])));
 
             FrameLayout holder = row.findViewById(R.id.rowPreview);
             float scale = Math.min(dp(112) / (float) LauncherWidgetView.widthPx(a, widget.cols),
                     dp(80) / (float) LauncherWidgetView.heightPx(a, widget.rows));
             addScaledPreview(holder, widget, scale);
+            if (photo) {
+                holder.setContentDescription(a.getString(R.string.widgets_choose_photo));
+                holder.setOnClickListener(v -> a.pickWidgetPhoto(widget));
+            }
             list.addView(row);
         }
 
@@ -314,17 +313,29 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
 
         // Only a new widget can change type
         dialog.findViewById(R.id.widgetTypeGroup).setVisibility(editingIsNew ? View.VISIBLE : View.GONE);
-        for (int i = 0; i < typeChips.length; i++)
+        for (int i = 0; i < typeChips.length; i++) {
+            boolean available = WidgetStore.canAdd(widgets, WidgetConfig.TYPES[i]);
+            typeChips[i].setEnabled(available);
+            typeChips[i].setAlpha(available ? 1f : 0.4f);
             typeChips[i].setSelected(WidgetConfig.TYPES[i] == editing.type);
+        }
         for (int i = 0; i < sizeChips.length; i++)
             sizeChips[i].setSelected(WidgetConfig.SIZES[i][0] == editing.cols
                     && WidgetConfig.SIZES[i][1] == editing.rows);
+        int[] names = editing.type == WidgetConfig.TYPE_CONTROLLERS
+                ? WidgetConfig.CHARGE_STYLES : editing.type == WidgetConfig.TYPE_ACTIVITY
+                ? WidgetConfig.ACTIVITY_STYLES : WidgetConfig.STYLE_NAMES;
+        for (int i = 0; i < styleChips.length; i++) {
+            styleChips[i].setText(names[i]);
+            styleChips[i].setSelected(i == editing.style);
+        }
         for (int i = 0; i < swatches.length; i++) swatches[i].setSelected(i == editing.theme);
 
-        TextView photoButton = dialog.findViewById(R.id.widgetPhotoButton);
-        photoButton.setVisibility(editing.type == WidgetConfig.TYPE_PHOTO ? View.VISIBLE : View.GONE);
-        photoButton.setText(WidgetStore.hasPhoto(a, editing.id)
-                ? R.string.widgets_change_photo : R.string.widgets_choose_photo);
+        hands.setVisibility(editing.type == WidgetConfig.TYPE_CONTROLLERS ? View.VISIBLE : View.GONE);
+        hands.setSelected(editing.showHands);
+        hands.setText((editing.showHands ? "✓  " : "") + a.getString(R.string.controller_labels));
+        boolean photo = editing.type == WidgetConfig.TYPE_PHOTO;
+        dialog.findViewById(R.id.widgetAppearance).setVisibility(photo ? View.GONE : View.VISIBLE);
 
         dialog.findViewById(R.id.widgetEditActions).setVisibility(editingIsNew ? View.GONE : View.VISIBLE);
         dialog.findViewById(R.id.widgetNewActions).setVisibility(editingIsNew ? View.VISIBLE : View.GONE);
@@ -334,9 +345,13 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
         float scale = Math.min(1f, Math.min(dp(370) / (float) LauncherWidgetView.widthPx(a, editing.cols),
                 dp(240) / (float) LauncherWidgetView.heightPx(a, editing.rows)));
         addScaledPreview(holder, editing, scale);
+        holder.setOnClickListener(photo ? v -> a.pickWidgetPhoto(editing) : null);
+        holder.setClickable(photo);
+        holder.setFocusable(photo);
+        holder.setContentDescription(photo ? a.getString(R.string.widgets_choose_photo) : null);
     }
 
-    /** Puts a non-interactive example of the widget into a holder, scaled down to fit */
+    /** Puts a non-interactive preview of the widget into a holder, scaled down to fit */
     private void addScaledPreview(FrameLayout holder, WidgetConfig widget, float scale) {
         int nativeW = LauncherWidgetView.widthPx(a, widget.cols);
         int nativeH = LauncherWidgetView.heightPx(a, widget.rows);
@@ -351,6 +366,26 @@ public class WidgetsDialog extends LcDialog<LauncherActivity> {
         holder.removeAllViews();
         ViewGroupParams.apply(holder, Math.round(nativeW * scale), Math.round(nativeH * scale));
         holder.addView(view, new FrameLayout.LayoutParams(nativeW, nativeH));
+        if (holder.getId() == R.id.widgetPreviewHolder) {
+            View parent = (View) holder.getParent();
+            parent.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override public void onLayoutChange(View card, int l, int t, int r, int b,
+                        int oldL, int oldT, int oldR, int oldB) {
+                    if (view.getParent() != holder) {
+                        card.removeOnLayoutChangeListener(this);
+                        return;
+                    }
+                    int available = card.getWidth() - card.getPaddingLeft() - card.getPaddingRight();
+                    if (available <= 0) return;
+                    float fit = Math.min(scale, available / (float) nativeW);
+                    if (fit == view.getScaleX()) return;
+                    view.setScaleX(fit);
+                    view.setScaleY(fit);
+                    ViewGroupParams.apply(holder, Math.round(nativeW * fit), Math.round(nativeH * fit));
+                }
+            });
+            parent.requestLayout();
+        }
     }
 
     /** Sets the size of a holder, keeping its other layout params */

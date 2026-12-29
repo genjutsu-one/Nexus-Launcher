@@ -88,18 +88,6 @@ public abstract class Compat {
                 Log.e(TAG, "Previous version greater than current!");
             // If updated
             for (int version = 0; version <= Compat.CURRENT_COMPATIBILITY_VERSION; version++) {
-                if (SettingsManager.getVersionsWithBackgroundChanges().contains(version)) {
-                    int backgroundIndex = dataStoreEditor.getInt(Settings.KEY_BACKGROUND,
-                            Platform.isTv()
-                                    ? Settings.DEFAULT_BACKGROUND_TV
-                                    : Settings.DEFAULT_BACKGROUND_VR);
-
-                    if (backgroundIndex >= 0 && backgroundIndex < SettingsManager.BACKGROUND_DARK.length)
-                        dataStoreEditor.putBoolean(Settings.KEY_DARK_MODE, SettingsManager.BACKGROUND_DARK[backgroundIndex]);
-                    else if (storedVersion == 0)
-                        dataStoreEditor.putBoolean(Settings.KEY_DARK_MODE, Settings.DEFAULT_DARK_MODE);
-                }
-
                 switch (version) {
                     case (0):
                         if (dataStoreEditor.getInt(Settings.KEY_BACKGROUND,
@@ -282,8 +270,7 @@ public abstract class Compat {
     }
 
     public static void resetIcon(ApplicationInfo app, Consumer<Drawable> callback) {
-        IconLoader.cachedIcons.remove(app.packageName);
-        IconUpdater.nextCheckByPackageMs.remove(app.packageName);
+        IconLoader.invalidate(app);
 
         File cFile = IconLoader.iconCustomFileForApp(app);
         if (cFile.exists()) //noinspection ResultOfMethodCallIgnored

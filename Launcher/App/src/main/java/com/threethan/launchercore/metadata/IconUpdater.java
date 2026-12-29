@@ -1,7 +1,6 @@
 package com.threethan.launchercore.metadata;
 
 import android.content.pm.ApplicationInfo;
-import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.BitmapDrawable;
@@ -18,7 +17,8 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
-import java.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.function.Consumer;
@@ -46,18 +46,18 @@ public abstract class IconUpdater {
     // Each URL will be tried in order: the first with a file matching the package name will be used
     private static final String[] FALLBACK_URLS_SQUARE = {
             "https://raw.githubusercontent.com/veticia/binaries/main/icons/%s.png",
-            "https://files.cocaine.trade/LauncherIcons/oculus_landscape/%s.png"
+            "https://files.cocaine.trade/LauncherIcons/oculus_icon/%s.png"
     };
     private static final String[] FALLBACK_URLS_BANNER = {
             "https://raw.githubusercontent.com/veticia/binaries/main/banners/%s.png",
-            "https://files.cocaine.trade/LauncherIcons/oculus_icon/%s.png"
+            "https://files.cocaine.trade/LauncherIcons/oculus_landscape/%s.png"
     };
     // Instead of matching a package name, websites match their TLD
     private static final String[] ICON_URLS_WEB = {
             "https://www.google.com/s2/favicons?domain=%s&sz=256", // Provides high-res icons
             "https://%s/favicon.ico", // The standard directory for a website's icon to be placed
     };
-    private static final ConcurrentHashMap<String, Object> locks = new ConcurrentHashMap<>();
+    private static final java.util.Map<String, List<Consumer<Drawable>>> pending = new java.util.HashMap<>();
 
     /**
      * Stores the time when we're next allowed to try to download an icon for a package.
@@ -72,92 +72,87 @@ public abstract class IconUpdater {
 
     // How many minutes before we can recheck/redownload an icon
     private static final long ICON_CHECK_TIME_MINUTES = 3;
-    public static final ExecutorService executorService = Core.EXECUTOR;
+    public static final ExecutorService executorService = java.util.concurrent.Executors.newFixedThreadPool(5);
 
-    /**
-     * Check if an icon should be downloaded for a particular app
-     * @param app Application info of the app (currently only requires packageName)
-     * @return True if the icon should be downloaded
-     */
-    private static synchronized boolean shouldDownload(ApplicationInfo app) {
-        if (IconLoader.iconCustomFileForApp(app).exists()) return false;
-        String packageName = App.isWebsite(app.packageName) ?
-                StringLib.baseUrl(app.packageName) : app.packageName;
-        if (!nextCheckByPackageMs.containsKey(packageName)) return true;
-        final long nextCheckMs = Objects.requireNonNull(nextCheckByPackageMs.get(packageName));
-        return System.currentTimeMillis() > nextCheckMs;
-    }
-
-    /**
-     * Starts the download of an icon, if one should be downloaded for that app
-     * @param app App for which to download an icon image
-     * @param callback Called when the download completes successfully and the icon is changed
-     */
-    public static void check(ApplicationInfo app, final Consumer<Drawable> callback) {
+    // A re-bound tile and the details window must both receive the same completed request.
+    public static void check(ApplicationInfo app, Consumer<Drawable> callback) {
         if (StringLib.isSearchUrl(app.packageName)) return;
-        executorService.submit(() -> {
-            if (!shouldDownload(app)) return;
-
-            final boolean isWebsite = App.isWebsite(app.packageName);
-            final String packageName = isWebsite ? StringLib.baseUrl(app.packageName) : app.packageName;
-
-            final int delayMs = (int) (ICON_CHECK_TIME_MINUTES *1000*60);
-            nextCheckByPackageMs.put(packageName, System.currentTimeMillis() + delayMs);
-
-            final boolean isBanner = App.isBanner(app);
-            final File iconFile = IconLoader.iconCacheFileForApp(app);
-
-            Object lock = locks.putIfAbsent(packageName, new Object());
-            if (lock == null) lock = locks.get(packageName);
-            synchronized (Objects.requireNonNull(lock)) {
-                try {
-                    final String dlPkg = getDownloadString(app);
-
-                    Resources res = Core.context().getResources();
-
-                    // Priority repos
-                    for (final String url : (isBanner ? PRIORITY_URLS_BANNER : PRIORITY_URLS_SQUARE)) {
-                        Bitmap b = downloadIconFromUrl(String.format(url, dlPkg), iconFile);
-                        if (b != null) {
-                            callback.accept(new BitmapDrawable(res, b));
-                            return;
-                        }
-                    }
-
-                    // New Metadata method
-                    if (Platform.isVr()) {
-                        final MetaMetadata.App appMeta = MetaMetadata.getForPackage(dlPkg);
-                        if (appMeta != null) {
-                            Bitmap b = appMeta.downloadImage(
-                                    isBanner ? IMAGE_TYPE_BANNER : IMAGE_TYPE_SQUARE, iconFile);
-                            if (b != null) {
-                                callback.accept(new BitmapDrawable(res, b));
-                                return;
-                            }
-                        }
-                    }
-
-                    // Fallback repos
-                    for (final String url : ( isWebsite ? ICON_URLS_WEB :
-                            (isBanner ? FALLBACK_URLS_BANNER : FALLBACK_URLS_SQUARE))) {
-                        Bitmap b = downloadIconFromUrl(String.format(url, dlPkg), iconFile);
-                        if (b != null) {
-                            callback.accept(new BitmapDrawable(res, b));
-                            return;
-                        }
-                    }
-                } catch (Exception e) {
-                    //noinspection CallToPrintStackTrace
-                    e.printStackTrace();
-                } finally {
-                    // Set the icon to now download if we either successfully downloaded it,
-                    // or the download tried and failed
-                    locks.remove(packageName);
+        final boolean banner = App.isBanner(app);
+        final String key = IconLoader.iconCacheKey(app);
+        final File iconFile = IconLoader.iconCacheFileForApp(app);
+        final File custom = IconLoader.iconCustomFileForApp(app);
+        synchronized (pending) {
+            if (custom.exists()) return;
+            List<Consumer<Drawable>> waiting = pending.get(key);
+            if (waiting != null) {
+                waiting.add(callback);
+                return;
+            }
+            if (System.currentTimeMillis() < nextCheckByPackageMs.getOrDefault(key, 0L)) return;
+            waiting = new ArrayList<>();
+            waiting.add(callback);
+            pending.put(key, waiting);
+        }
+        executorService.execute(() -> {
+            Bitmap result = null;
+            try {
+                result = download(app, banner, iconFile);
+            } catch (RuntimeException e) {
+                android.util.Log.w("IconUpdater", "Could not load artwork for " + key, e);
+            } finally {
+                List<Consumer<Drawable>> waiting;
+                synchronized (pending) {
+                    waiting = pending.remove(key);
+                    if (result == null)
+                        nextCheckByPackageMs.put(key, System.currentTimeMillis() + ICON_CHECK_TIME_MINUTES * 60000);
+                }
+                if (result != null && !custom.exists() && key.equals(IconLoader.iconCacheKey(app))) {
+                    Drawable image = new BitmapDrawable(Core.context().getResources(), result);
+                    for (Consumer<Drawable> listener : waiting) listener.accept(image);
                 }
             }
         });
     }
 
+    private static @Nullable Bitmap download(ApplicationInfo app, boolean banner, File file) {
+        final String name = getDownloadString(app);
+        final boolean web = App.isWebsite(app.packageName);
+        if (!web) {
+            if (banner && Platform.isVr()) {
+                if ("com.zoync.RoomScanExporterPro".equalsIgnoreCase(name)) {
+                    Bitmap cover = downloadIconFromUrl(
+                            "https://img.itch.zone/aW1nLzI5NTg3MzA4LnBuZw==/508x254%23b/t6vJeF.png", file);
+                    if (cover != null) return cover;
+                }
+                String id = storeId(app, name);
+                if (id != null) {
+                    Bitmap cover = downloadIconFromUrl("https://queststoredb.com/media/"
+                            + id + "_cover_landscape.webp", file);
+                    if (cover != null) return cover;
+                }
+            }
+            for (String url : banner ? PRIORITY_URLS_BANNER : PRIORITY_URLS_SQUARE) {
+                Bitmap b = downloadIconFromUrl(String.format(url, name), file);
+                if (b != null) return b;
+            }
+            if (Platform.isVr()) {
+                MetaMetadata.App meta = MetaMetadata.getForPackage(name);
+                if (meta != null) {
+                    Bitmap b = meta.downloadImage(banner ? IMAGE_TYPE_BANNER : IMAGE_TYPE_SQUARE, file);
+                    if (b != null) return b;
+                    if (banner) {
+                        b = meta.downloadImage("hero", file);
+                        if (b != null) return b;
+                    }
+                }
+            }
+        }
+        for (String url : web ? ICON_URLS_WEB : (banner ? FALLBACK_URLS_BANNER : FALLBACK_URLS_SQUARE)) {
+            Bitmap b = downloadIconFromUrl(String.format(url, name), file);
+            if (b != null) return b;
+        }
+        return null;
+    }
 
     /**
      * Gets the package name as it should be used for download purposes,
@@ -166,6 +161,46 @@ public abstract class IconUpdater {
      * @param app ApplicationInfo of the app
      * @return PackageID of the app, optionally modified in some way
      */
+    private static @Nullable String storeId(ApplicationInfo app, String pkg) {
+        // Some system and sideloaded packages have no public metadata entry.
+        String label = StringLib.withoutPreChars(App.getLabel(app)).trim().toLowerCase(java.util.Locale.ROOT);
+        String known = switch (label) {
+            case "first encounters" -> "6236169136472090";
+            case "metro awakening" -> "5096918017089406";
+            case "gilla" -> "1440338659156877";
+            case "lidar lobsters" -> "23993703916966056";
+            case "deskucchi" -> "5872942456118694";
+            case "flight unlimited - flight simulator" -> "10048506838538799";
+            default -> null;
+        };
+        if (known != null) return known;
+        if (!pkg.matches("[A-Za-z0-9._-]+")) return null;
+        java.net.HttpURLConnection connection = null;
+        try {
+            URL url = new URL("https://raw.githubusercontent.com/threethan/MetaMetadata/main/data/oculus_public/"
+                    + pkg + ".json");
+            connection = (java.net.HttpURLConnection) url.openConnection();
+            connection.setConnectTimeout(3500);
+            connection.setReadTimeout(5000);
+            try (android.util.JsonReader reader = new android.util.JsonReader(
+                    new java.io.InputStreamReader(connection.getInputStream(), java.nio.charset.StandardCharsets.UTF_8))) {
+                reader.beginObject();
+                while (reader.hasNext()) {
+                    if ("id".equals(reader.nextName())) {
+                        String id = reader.nextString();
+                        return id.matches("[0-9]{8,22}") ? id : null;
+                    }
+                    reader.skipValue();
+                }
+            }
+        } catch (IOException | IllegalStateException ignored) {
+            // Continue with the other artwork sources.
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
+        return null;
+    }
+
     private static String getDownloadString(ApplicationInfo app) {
         if (App.isWebsite(app.packageName)) return StringLib.baseUrl(app.packageName);
         return app.packageName.replace(".mrf.", ".").replace("://", "");
@@ -181,7 +216,7 @@ public abstract class IconUpdater {
             android.net.TrafficStats.setThreadStatsTag(1);
             connection = (java.net.HttpURLConnection) new URL(url).openConnection();
             connection.setInstanceFollowRedirects(true);
-            connection.setConnectTimeout(500);
+            connection.setConnectTimeout(3500);
             connection.setReadTimeout(10000);
 
             Bitmap bitmap;
@@ -206,8 +241,10 @@ public abstract class IconUpdater {
             if (bitmap == null || bitmap.getHeight() < 10) {
                 return null;
             }
-            IconLoader.compressAndSaveBitmap(outputFile, bitmap);
-            return bitmap;
+            boolean banner = outputFile.getName().endsWith("-banner-v2.webp");
+            if (banner && (bitmap.getWidth() < bitmap.getHeight() * 1.3f || bitmap.getWidth() < 160))
+                return null;
+            return IconLoader.compressAndSaveBitmap(outputFile, bitmap);
         } catch (Exception e) {
             //noinspection CallToPrintStackTrace
             e.printStackTrace();

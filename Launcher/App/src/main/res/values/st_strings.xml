@@ -17,7 +17,6 @@
     <!-- Widgets -->
     <string name="widgets_title">Widgets</string>
     <string name="widgets_enable">Show widgets</string>
-    <string name="widgets_hint">Widgets sit in the app grid, in front of your apps. A size is columns:rows of app icons. Not shown while searching, editing or in the horizontal layout.</string>
     <string name="widgets_section_list">Your widgets</string>
     <string name="widgets_empty">No widgets yet</string>
     <string name="widgets_add">Add widget</string>
@@ -25,6 +24,18 @@
     <string name="widgets_editor_edit">Edit widget</string>
     <string name="widgets_label_type">Type</string>
     <string name="widgets_label_size">Size</string>
+    <string name="widgets_label_style">Style</string>
+    <string name="widget_charge_bar">Bar</string>
+    <string name="widget_charge_ring">Ring</string>
+    <string name="widget_charge_ring_percent">Ring with %</string>
+    <string name="widget_charge_segments">Segments</string>
+    <string name="widget_chart_bars">Bars</string>
+    <string name="widget_chart_line">Line</string>
+    <string name="widget_chart_dots">Dots</string>
+    <string name="widget_style_gradient">Gradient</string>
+    <string name="widget_style_minimal">Minimal</string>
+    <string name="widget_style_outline">Outline</string>
+    <string name="widget_style_meter">Meter</string>
     <string name="widgets_label_color">Color</string>
     <string name="widgets_confirm_add">Add</string>
     <string name="widgets_cancel">Cancel</string>
@@ -32,8 +43,6 @@
     <string name="widgets_move_up">Move up</string>
     <string name="widgets_move_down">Move down</string>
     <string name="widgets_choose_photo">Choose photo</string>
-    <string name="widgets_change_photo">Change photo</string>
-    <string name="widgets_limit">You can have up to %1$d widgets</string>
     <string name="widgets_row_subtitle">%1$s · %2$s</string>
     <string name="widget_type_activity">Game activity</string>
     <string name="widget_type_controllers">Controllers</string>
@@ -78,8 +87,4 @@
     <string name="adb_status_connect_failed">Paired, but the connection failed. Make sure Wireless debugging is still on.</string>
     <string name="adb_status_grant_failed">Connected, but the system refused the permission.</string>
     <string name="adb_close">Close</string>
-    <string name="widgets_source_section">Controller battery source</string>
-    <string name="widgets_source_hint">Shows which source gives the controller charge</string>
-    <string name="widgets_source_check">Check now</string>
-    <string name="widgets_source_checking">Checking…</string>
 </resources>

@@ -120,7 +120,7 @@ public abstract class FolderManager {
         store.putStringSet(KEY_IDS, new HashSet<>(folders.keySet()));
     }
 
-    private static void changed() {
+    public static synchronized void changed() {
         version++;
         iconCache.clear();
         AppListCache.invalidate();
@@ -337,6 +337,20 @@ public abstract class FolderManager {
         saveIds();
     }
 
+    public static synchronized void reorder(String id, String pkg, int target) {
+        ensureLoaded();
+        Entry entry = folders.get(id);
+        if (entry == null || !entry.apps.remove(pkg)) return;
+        int slot = 0;
+        while (slot < entry.apps.size() && target > 0) {
+            if (!com.threethan.launcher.activity.SafeSpace.hidden(entry.apps.get(slot))) target--;
+            slot++;
+        }
+        entry.apps.add(slot, pkg);
+        save(entry);
+        changed();
+    }
+
     public static synchronized void rename(String id, String name) {
         ensureLoaded();
         final Entry entry = folders.get(id);
@@ -400,6 +414,7 @@ public abstract class FolderManager {
         }
         final List<ApplicationInfo> out = new ArrayList<>();
         for (String pkg : packages) {
+            if (com.threethan.launcher.activity.SafeSpace.hidden(pkg)) continue;
             final ApplicationInfo info = byName.get(pkg);
             out.add(info != null ? info : App.infoFor(pkg));
         }

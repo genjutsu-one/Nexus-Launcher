@@ -55,8 +55,8 @@ import com.threethan.launcher.activity.adapter.LauncherStaggeredGridLayoutManage
 import com.threethan.launcher.activity.dialog.AppDetailsDialog;
 import com.threethan.launcher.activity.dialog.MQSDialog;
 import com.threethan.launcher.activity.dialog.SettingsDialog;
-import com.threethan.launcher.activity.dialog.WidgetsDialog;
-import com.threethan.launcher.helper.WidgetStore;
+import com.threethan.launcher.activity.dialog.PhotoCropDialog;
+import com.threethan.launcher.data.WidgetConfig;
 import com.threethan.launcher.activity.support.SortHandler;
 import com.threethan.launcher.activity.support.WallpaperLoader;
 import com.threethan.launcher.activity.support.DataStoreEditor;
@@ -69,7 +69,7 @@ import com.threethan.launcher.activity.view.SortCycler;
 import com.threethan.launcher.data.sync.SyncCoordinator;
 import com.threethan.launcher.helper.LaunchExt;
 import com.threethan.launcher.activity.view.status.StatusAdaptableView;
-import com.threethan.launcher.activity.view.status.VpnStatusIndicator;
+import com.threethan.launcher.activity.view.status.StatusOrder;
 import com.threethan.launchercore.util.CustomDialog;
 import com.threethan.launchercore.util.LcDialog;
 import com.threethan.launchercore.view.LcBlurCanvas;
@@ -129,12 +129,11 @@ public class LauncherActivity extends Launch.LaunchingActivity {
         });
     }
 
-    public static Boolean darkMode = null;
+    public static final Boolean darkMode = true;
     public static Boolean groupsEnabled = true;
     private static Boolean groupsWide = false;
     private static boolean reduceMotion = Settings.DEFAULT_REDUCE_MOTION;
     public static boolean needsForceRefresh = false;
-    public boolean queueOpenSettings = false;
     protected RecyclerView appsRecycler;
     protected RecyclerView groupsRecycler;
     
@@ -160,7 +159,7 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     public View mainView;
     public View topBar;
     private int prevViewWidth;
-    private String pendingWidgetPhotoId;
+    private WidgetConfig pendingWidgetPhoto;
     public boolean needsUpdateCleanup = false;
     // Settings
     public SettingsManager settingsManager;
@@ -170,6 +169,10 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     protected static final String TAG = "Nexus Launcher";
     private MarginDecoration marginDecoration;
     private DockBar dockBar;
+
+    public boolean isOnDock(String packageName) {
+        return dockBar != null && dockBar.showsPackage(packageName);
+    }
     public static int iconMargin = -1;
     public static int iconScale = -1;
 
@@ -179,7 +182,6 @@ public class LauncherActivity extends Launch.LaunchingActivity {
 
     private static WeakReference<LauncherActivity> foregroundInstance = null;
 
-    public static Locale implicitLocale = null;
     public boolean isActive = false;
 
     public LauncherActivity () {
@@ -229,16 +231,59 @@ public class LauncherActivity extends Launch.LaunchingActivity {
         else refreshAppList();
     }
 
-    /** Starts dragging an app out of an open folder */
-    public boolean startFolderItemDrag(View source, String folderId, String packageName, Runnable fallback) {
-        if (folderDrag == null || dockBar == null) return false;
-        folderDrag.setSourceFolder(folderId);
-        if (dockBar.beginDrag(source, packageName, false, fallback)) return true;
+    SafeSpace space;
+    public boolean isPrivateSpace() { return space != null && space.unlocked(); }
+    public void privateMenu() { if (isPrivateSpace()) space.menu(); }
+    final ActivityResultLauncher<Intent> safePicker =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (space != null) space.result(result.getResultCode(), result.getData());
+            });
+
+    void switchSpace() {
+        boolean active = isPrivateSpace();
+        if (isSearching() && this instanceof LauncherActivitySearchable searchable) searchable.hideSearchBar();
+        if (isEditing()) setEditMode(false);
+        if (active) {
+            getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+            getWindow().setBackgroundDrawable(new ColorDrawable(Color.BLACK));
+        } else {
+            getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+            refreshBackground();
+        }
+        if (folderOverlay != null) folderOverlay.close();
+        if (appsRecycler != null) {
+            appsRecycler.setItemAnimator(null);
+            if (getAppAdapter() != null) getAppAdapter().submitList(null);
+            appsRecycler.postDelayed(() -> setReduceMotionAfterSwitch(),300);
+        }
+        refreshPrivateApps();
+    }
+
+    private void setReduceMotionAfterSwitch() {
+        if (appsRecycler != null && !reduceMotion && appsRecycler.getItemAnimator() == null)
+            appsRecycler.setItemAnimator(new CustomItemAnimator());
+    }
+
+    void refreshPrivateApps() {
+        java.util.function.Consumer<LauncherActivity> update = activity -> {
+            activity.refreshInterface();
+            LauncherAppsAdapter apps = activity.getAppAdapter();
+            if (apps != null) apps.refreshPrivateApps();
+            activity.refreshWidgetData();
+        };
+        if (launcherService == null) update.accept(this);
+        else launcherService.forEachActivity(activity -> update.accept(activity));
+    }
+
+    public boolean startFolderItemDrag(View source, String folderId, String packageName) {
+        if (folderDrag == null || folderOverlay == null) return false;
+        folderDrag.startMember(folderId, packageName);
+        if (source.startDragAndDrop(android.content.ClipData.newPlainText("folder-item", packageName),
+                new View.DragShadowBuilder(source), folderDrag, 0)) return true;
         folderDrag.setSourceFolder(null);
         return false;
     }
 
-    /** Overridden in the editable activity */
     public boolean hasSelectedApps() {
         return false;
     }
@@ -257,28 +302,22 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     }
 
     @Override
-    public Resources getResources() {
-        try {
-            implicitLocale = Locale.getDefault();
-            // If system language != english:
-            if (!implicitLocale.getLanguage().startsWith(Settings.UNTRANSLATED_LANGUAGE)) {
-                Configuration config = super.getResources().getConfiguration();
-                Locale currentLocale = config.getLocales().get(0);
-
-                // Check if user wants to force english
-                boolean forceUntranslated
-                        = getDataStoreEditor().getBoolean(Settings.KEY_FORCE_UNTRANSLATED, false);
-                Locale targetLocale = forceUntranslated ? Locale.ENGLISH : implicitLocale;
-
-                // Override as necessary
-                if (targetLocale != currentLocale) {
-                    config.setLocale(targetLocale);
-                    super.getResources().updateConfiguration(config, super.getResources().getDisplayMetrics());
-                }
-            }
-        } catch (Exception ignored) {}
-        return super.getResources();
+    protected void attachBaseContext(Context base) {
+        String tag = base.getSharedPreferences("interface", MODE_PRIVATE).getString("language", "");
+        if (!tag.isEmpty()) {
+            Configuration config = new Configuration();
+            config.setLocale(Locale.forLanguageTag(tag));
+            base = base.createConfigurationContext(config);
+        }
+        super.attachBaseContext(base);
     }
+
+    public void changeLanguage(String tag) {
+        getSharedPreferences("interface", MODE_PRIVATE).edit().putString("language", tag).apply();
+        getIntent().putExtra("openLanguageSettings", true);
+        recreate();
+    }
+
     private Insets barInsets = null;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -328,6 +367,7 @@ public class LauncherActivity extends Launch.LaunchingActivity {
         });
     }
     protected void handleBackPressed() {
+        if (isPrivateSpace()) { space.finish(); return; }
         if (folderOverlay != null && folderOverlay.isOpen()) {
             folderOverlay.close();
             return;
@@ -340,10 +380,16 @@ public class LauncherActivity extends Launch.LaunchingActivity {
 
         if (hasBound) return;
         hasBound = true;
-        final boolean hasView = launcherService.checkForExistingView();
+        final boolean hasView = launcherService.checkForExistingView(this);
 
         if (hasView) startWithExistingView();
         else startWithNewView();
+        if (getIntent().getBooleanExtra("openLanguageSettings", false)) {
+            getIntent().removeExtra("openLanguageSettings");
+            findViewById(R.id.container).post(() -> {
+                if (!isDestroyed() && !isFinishing()) new SettingsDialog(this).showLanguage();
+            });
+        }
 
     }
     protected void startWithNewView() {
@@ -404,7 +450,8 @@ public class LauncherActivity extends Launch.LaunchingActivity {
                 Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
         dockParams.bottomMargin = dp(DockBar.MARGIN_BOTTOM_DP);
         mainFrame.addView(dockBar, Math.max(0, mainFrame.getChildCount() - 1), dockParams);
-        mainFrame.setOnDragListener((v, e) -> dockBar.handleDrag(e));
+        mainFrame.setOnDragListener((v, e) -> e.getLocalState() == folderDrag
+                ? folderDrag.handleItemDrag(e) : dockBar.handleDrag(e));
 
         mainView.addOnLayoutChangeListener(this::onLayoutChanged);
         appsRecycler = rootView.findViewById(R.id.apps);
@@ -453,8 +500,11 @@ public class LauncherActivity extends Launch.LaunchingActivity {
 
         // Set logo button
         rootView.findViewById(R.id.blurViewSettingsIcon).setOnClickListener(view -> {
-            if (!settingsVisible) new SettingsDialog(this).show();
+            if (isPrivateSpace()) space.finish();
+            else if (!settingsVisible) new SettingsDialog(this).show();
         });
+
+        SafeSpace.bind(this, rootView.findViewById(R.id.blurViewSettingsIcon));
 
         // Sort modes
         SortCycler sortCycler = rootView.findViewById(R.id.sortCycler);
@@ -567,12 +617,12 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     protected void onDestroy() {
         Log.v(TAG, "Activity is being destroyed - "
                 + (isFinishing() ? "Finishing" : "Not Finishing"));
-        if (launcherService != null && isFinishing()) {
+        if (launcherService != null) {
             LcDialog.closeAll();
             launcherService.destroyed(this);
         }
 
-        if (isFinishing()) try {
+        try {
             unbindService(launcherServiceConnection); // Should rarely cause exception
             // For the GC & easier debugging
             settingsManager = null;
@@ -608,9 +658,9 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     }
 
     /** Opens the image picker to choose the picture of a photo widget */
-    public void pickWidgetPhoto(String widgetId) {
-        pendingWidgetPhotoId = widgetId;
-        showFilePicker(FilePickerTarget.WIDGET_PHOTO);
+    public void pickWidgetPhoto(WidgetConfig config) {
+        pendingWidgetPhoto = config;
+        if (!showFilePicker(FilePickerTarget.WIDGET_PHOTO)) pendingWidgetPhoto = null;
     }
 
     private ImageView selectedImageView;
@@ -621,11 +671,18 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     private final ActivityResultLauncher<Intent> filePicker =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
                     o -> {
-                        if (o.getData() != null)
+                        if (o.getResultCode() == RESULT_OK && o.getData() != null && o.getData().getData() != null)
                             pickFile(o.getData().getData());
+                        else pendingWidgetPhoto = null;
                     });
 
     private void pickFile(Uri uri) {
+        if (filePickerTarget == FilePickerTarget.WIDGET_PHOTO) {
+            WidgetConfig widget = pendingWidgetPhoto;
+            pendingWidgetPhoto = null;
+            if (widget != null) PhotoCropDialog.open(this, widget, uri);
+            return;
+        }
         if (filePickerTarget.equals(FilePickerTarget.APK)) {
             new RemotePackageUpdater(this).installApk(uri);
             return;
@@ -650,15 +707,6 @@ public class LauncherActivity extends Launch.LaunchingActivity {
                 bitmap.recycle();
                 refreshBackground();
             }
-            case WIDGET_PHOTO -> {
-                if (pendingWidgetPhotoId != null) {
-                    WidgetStore.savePhoto(this, pendingWidgetPhotoId, bitmap);
-                    pendingWidgetPhotoId = null;
-                    launcherService.forEachActivity(LauncherActivity::refreshWidgetData);
-                    WidgetsDialog.notifyPhotoChanged();
-                }
-                bitmap.recycle();
-            }
         }
 
     }
@@ -679,8 +727,20 @@ public class LauncherActivity extends Launch.LaunchingActivity {
             Keyboard.hide( mainView);
         } catch (Exception ignored) {} // Will fail if service hasn't started yet
 
-        postDelayed(() -> new LauncherUpdater(this).checkAppUpdateInteractive(), 1000);
+        getWindow().getDecorView().removeCallbacks(toolkitOffer);
+        getWindow().getDecorView().postDelayed(toolkitOffer, 900);
         refreshWidgetData();
+    }
+
+    private final Runnable toolkitOffer = this::offerToolkit;
+    private void offerToolkit() {
+        if (!isActive || isFinishing() || isDestroyed() || isPrivateSpace()) return;
+        if (mainView == null || !mainView.isShown() || !hasWindowFocus()) {
+            getWindow().getDecorView().postDelayed(toolkitOffer, 600);
+            return;
+        }
+        if (!com.threethan.launcher.activity.dialog.Toolkit.offer(this))
+            new LauncherUpdater(this).checkAppUpdateInteractive();
     }
 
     static final ExecutorService refreshPackagesService = Core.EXECUTOR;
@@ -762,15 +822,13 @@ public class LauncherActivity extends Launch.LaunchingActivity {
         // Item visibility
         View statusView = rootView.findViewById(R.id.blurViewStatus);
         statusView.setVisibility(getDataStoreEditor().getBoolean(Settings.KEY_SHOW_STATUS, Settings.DEFAULT_SHOW_STATUS) ? View.VISIBLE : View.GONE);
-        VpnStatusIndicator vpnIndicator = statusView.findViewById(R.id.vpnIndicator);
-        if (vpnIndicator != null) vpnIndicator.setAllowed(
-                getDataStoreEditor().getBoolean(Settings.KEY_SHOW_VPN, Settings.DEFAULT_SHOW_VPN));
+        StatusOrder.apply(statusView.findViewById(R.id.statusRow), getDataStoreEditor());
         View sortView = rootView.findViewById(R.id.blurViewSortIcon);
         sortView.setVisibility(getDataStoreEditor().getBoolean(Settings.KEY_SHOW_SORT, Settings.DEFAULT_SHOW_SORT) ? View.VISIBLE : View.GONE);
         View searchView = rootView.findViewById(R.id.blurViewSearchIcon);
         searchView.setVisibility(getDataStoreEditor().getBoolean(Settings.KEY_SHOW_SEARCH, Settings.DEFAULT_SHOW_SEARCH) ? View.VISIBLE : View.GONE);
         View settingsView = rootView.findViewById(R.id.blurViewSettingsIcon);
-        settingsView.setVisibility(getDataStoreEditor().getBoolean(Settings.KEY_SHOW_SETTINGS, Settings.DEFAULT_SHOW_SETTINGS) ? View.VISIBLE : View.GONE);
+        settingsView.setVisibility(View.VISIBLE);
 
         View searchBar = rootView.findViewById(R.id.blurViewSearchBar);
 
@@ -865,8 +923,7 @@ public class LauncherActivity extends Launch.LaunchingActivity {
         if (focused != null) focused.clearFocus();
         post(() -> {
             if (focused != null && getCurrentFocus() == null) focused.requestFocus();
-            if (queueOpenSettings) new SettingsDialog(this).show();
-            queueOpenSettings = false;
+
         });
         if (dockBar != null) dockBar.refresh();
         if (folderOverlay != null && folderOverlay.isOpen()) folderOverlay.refresh();
@@ -879,8 +936,6 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     public void refreshAdapters() {
         prevViewWidth = -1;
 
-        darkMode = getDataStoreEditor()
-                .getBoolean(Settings.KEY_DARK_MODE, Settings.DEFAULT_DARK_MODE);
         groupsEnabled = getDataStoreEditor()
                 .getBoolean(Settings.KEY_GROUPS_ENABLED, Settings.DEFAULT_GROUPS_ENABLED);
         groupsWide = getDataStoreEditor()
@@ -1265,12 +1320,11 @@ public class LauncherActivity extends Launch.LaunchingActivity {
     public static int backgroundIndex = -2; // -2 indicated the setting needs to be loaded
 
     /**
-     * Sets the background to the given index, automatically setting dark mode on/off if applicable
+     * Sets the background to the given index
      * @param index of the new background
      */
     public void setBackground(int index) {
         if (index >= SettingsManager.BACKGROUND_DRAWABLES.length || index < 0) index = -1;
-        else darkMode = SettingsManager.BACKGROUND_DARK[index];
         getDataStoreEditor().putInt(Settings.KEY_BACKGROUND, index);
         LauncherActivity.backgroundIndex = index;
         launcherService.forEachActivity(LauncherActivity::refreshBackground);
@@ -1465,6 +1519,8 @@ public class LauncherActivity extends Launch.LaunchingActivity {
 
     @Override
     protected void onStop() {
+        getWindow().getDecorView().removeCallbacks(toolkitOffer);
+        if (space != null) space.stop();
         super.onStop();
         isActive = false;
     }

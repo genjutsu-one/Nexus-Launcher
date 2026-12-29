@@ -26,21 +26,21 @@ import java.lang.ref.WeakReference;
     This class handles the addon manager, AKA shortcut settings
     It handles related popups, and updates buttons according to the state returned by Addon
  */
-public class AddonManagerDialog extends LcDialog<LauncherActivity> {
+public class AddonManagerDialog {
+    private final LauncherActivity a;
     private static WeakReference<AddonUpdater> updaterRef;
 
     /**
      * Constructs a new dialog from a context and resource.
-     * Use .show() to show and return an AlertDialog.
      *
      * @param activity LauncherActivity Context to show the dialog
      */
     public AddonManagerDialog(LauncherActivity activity) {
-        super(activity, determineLayoutRes(activity));
+        a = activity;
     }
 
     /** Determine the layout resource to use on current platform */
-    private static int determineLayoutRes(LauncherActivity activity) {
+    static int determineLayoutRes(LauncherActivity activity) {
         if (Platform.isVr()) {
             if (
                     !isUxDetermined()
@@ -65,11 +65,7 @@ public class AddonManagerDialog extends LcDialog<LauncherActivity> {
         }
     }
 
-    public AlertDialog show() {
-        if (Platform.isVr() && !PlatformExt.validateVariantWithNotify()) return null;
-        AlertDialog dialog = super.show();
-        if (dialog == null) return null;
-
+    void bind(View dialog, Runnable reload) {
         View addonFeed = dialog.findViewById(R.id.addonFeed);
         if (addonFeed!=null) updateAddonButton(a, addonFeed, AddonUpdater.TAG_FEED);
 
@@ -87,7 +83,7 @@ public class AddonManagerDialog extends LcDialog<LauncherActivity> {
 
         View addDockButton = dialog.findViewById(R.id.addToDockButton);
         if (addDockButton != null) addDockButton.setOnClickListener(v -> showDockDialog());
-        dialog.findViewById(R.id.exitButton).setOnClickListener(v -> dialog.dismiss());
+        dialog.findViewById(R.id.exitButton).setVisibility(View.GONE);
 
         View variantSwitchContainer = dialog.findViewById(R.id.variantSwitchContainer);
         if (variantSwitchContainer != null) {
@@ -120,24 +116,21 @@ public class AddonManagerDialog extends LcDialog<LauncherActivity> {
         if (navigatorGotoView != null) navigatorGotoView.setOnClickListener(v -> {
             a.getDataStoreEditor().putValue(Settings.KEY_ADDONS_VR_TYPE_KNOWN, true, true);
             a.getDataStoreEditor().putValue(Settings.KEY_ADDONS_VR_HAS_NAVIGATOR, true, true);
-            dialog.dismiss();
-            new AddonManagerDialog(a).show();
+            reload.run();
         });
 
         View dockGotoButton    = dialog.findViewById(R.id.addonDockGotoButton);
         if (dockGotoButton    != null) dockGotoButton   .setOnClickListener(v -> {
             a.getDataStoreEditor().putValue(Settings.KEY_ADDONS_VR_TYPE_KNOWN, true, true);
             a.getDataStoreEditor().putValue(Settings.KEY_ADDONS_VR_HAS_NAVIGATOR, false, true);
-            dialog.dismiss();
-            new AddonManagerDialog(a).show();
+            reload.run();
         });
 
         View indeterminateGotoView = dialog.findViewById(R.id.addonIndeterminateGotoButton);
         if (indeterminateGotoView != null) {
             indeterminateGotoView.setOnClickListener(v -> {
                 a.getDataStoreEditor().putValue(Settings.KEY_ADDONS_VR_TYPE_KNOWN, false, true);
-                dialog.dismiss();
-                new AddonManagerDialog(a).show();
+                reload.run();
             });
             if (isUxDetermined()) {
                 indeterminateGotoView.setVisibility(View.GONE);
@@ -150,7 +143,6 @@ public class AddonManagerDialog extends LcDialog<LauncherActivity> {
             a.getDataStoreEditor().putValue(Settings.KEY_SEEN_ADDONS, true);
         }
 
-        return dialog;
     }
 
     /** Determines if the UX type isn't changeable on this version */

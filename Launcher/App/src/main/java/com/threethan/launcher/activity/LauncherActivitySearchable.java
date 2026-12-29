@@ -7,17 +7,11 @@ import android.view.KeyEvent;
 import android.view.View;
 
 import com.threethan.launcher.R;
-import com.threethan.launcher.activity.support.SortHandler;
 import com.threethan.launcher.activity.view.EditTextWatched;
-import com.threethan.launcher.data.Settings;
 import com.threethan.launcher.helper.LaunchExt;
 import com.threethan.launchercore.Core;
 import com.threethan.launchercore.util.Keyboard;
 
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Timer;
-import java.util.TimerTask;
 
 /**
     The class handles the additional interface elements and properties related to searching.
@@ -36,65 +30,26 @@ public class LauncherActivitySearchable extends LauncherActivityEditable {
         super.onCreate(savedInstanceState);
     }
     private boolean searching = false;
-    private boolean isNewSearch = true;
-    private HashSet<String> groupSetRestore;
+    private final android.os.Handler searchHandler =
+            new android.os.Handler(android.os.Looper.getMainLooper());
 
-    protected void searchFor(String text) {
-        Objects.requireNonNull(getAppAdapter()).filterBy(text, isNewSearch);
-        isNewSearch = false;
-    }
-    Timer searchTimer = new Timer();
-    private boolean beenNonEmpty = false;
     protected void queueSearch(String text) {
-        int delay;
-        searchTimer.cancel();
-        switch (text.length()) {
-            case 0:
-                if (beenNonEmpty) hideSearchBar();
-                return;
-            case 1:
-                delay = 600;
-                break;
-            case 2:
-                delay = 300;
-                break;
-            case 3:
-                delay = 200;
-                break;
-            case 4:
-                delay = 150;
-                break;
-            default:
-                delay = 100;
-                break;
+        searchHandler.removeCallbacksAndMessages(null);
+        if (!searching) return;
+        if (text.isEmpty()) {
+            if (getAppAdapter() != null) getAppAdapter().filterBy("");
+            return;
         }
-        beenNonEmpty = true;
-        searchTimer = new Timer();
-        searchTimer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-                try {
-                    runOnUiThread(() -> searchFor(text));
-                } catch (Exception ignored) {}
-            }
-        }, delay);
+        searchHandler.postDelayed(() -> {
+            if (searching && getAppAdapter() != null) getAppAdapter().filterBy(text);
+        }, 150);
     }
+
     View searchBar;
 
     void showSearchBar() {
-        beenNonEmpty = false;
+        if (searching) return;
         searching = true;
-        groupSetRestore = new HashSet<>(settingsManager.getSelectedGroups());
-
-        // When opening the search bar, select all groups to search through everything
-        HashSet<String> groupSet = new HashSet<>(settingsManager.getAppGroupsSorted(false));
-        if (getDataStoreEditor().getBoolean(Settings.KEY_SEARCH_HIDDEN, Settings.DEFAULT_SEARCH_HIDDEN))
-            groupSet.add(Settings.HIDDEN_GROUP);
-
-        settingsManager.setSelectedGroups(groupSet);
-        if (getAppAdapter() != null) {
-            getAppAdapter().setSortMode(SortHandler.SortMode.SEARCH);
-        }
         try {
             searchBar.setAlpha(0F);
 
@@ -124,11 +79,7 @@ public class LauncherActivitySearchable extends LauncherActivityEditable {
 
     void hideSearchBar() {
         searching = false;
-        isNewSearch = true;
-        if (groupSetRestore != null) {
-            settingsManager.setSelectedGroups(groupSetRestore);
-            groupSetRestore = null;
-        }
+        searchHandler.removeCallbacksAndMessages(null);
         try {
             Keyboard.hide(mainView);
 
@@ -137,10 +88,9 @@ public class LauncherActivitySearchable extends LauncherActivityEditable {
             topBar.setVisibility(View.VISIBLE);
             topBar.setAlpha(1F);
             topBar.postDelayed(this::fixState, 500);
-            refreshAdapters();
+            if (getAppAdapter() != null) getAppAdapter().filterBy("");
 
         } catch (NullPointerException ignored) {}
-        searchFor("");
 
     }
     protected void fixState() {
@@ -155,7 +105,6 @@ public class LauncherActivitySearchable extends LauncherActivityEditable {
     @Override
     public void refreshInterface() {
         searching = false;
-        isNewSearch = true;
 
         if (searchBar.getVisibility() == View.VISIBLE) {
             hideSearchBar();
@@ -213,7 +162,6 @@ public class LauncherActivitySearchable extends LauncherActivityEditable {
         findViewById(R.id.searchCancelIcon).setOnClickListener(v -> hideSearchBar());
 
         searching = false;
-        isNewSearch = true;
     }
 
     @Override

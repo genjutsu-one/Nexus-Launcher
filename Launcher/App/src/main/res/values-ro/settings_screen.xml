@@ -1,0 +1,15 @@
+<resources>
+    <string name="pref_general">General</string>
+    <string name="pref_style">Aspect</string>
+    <string name="pref_nav">Navigator</string>
+    <string name="pref_language">Limbă</string>
+    <string name="pref_more">Avansat</string>
+    <string name="pref_search">Caută în setări</string>
+    <string name="pref_empty">Niciun rezultat</string>
+    <string name="pref_updates">Actualizări și modificări</string>
+    <string name="pref_system">Limba sistemului</string>
+    <string name="pref_widget_terms">Fotografie Controlere Activitate</string>
+    <string name="settings_title">Setări</string>
+    <string name="widgets_title">Widgeturi</string>
+    <string name="pref_missing_backup">Copia de rezervă nu a fost găsită</string>
+</resources>

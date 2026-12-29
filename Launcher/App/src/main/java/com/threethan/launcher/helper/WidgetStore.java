@@ -8,7 +8,10 @@ import androidx.annotation.NonNull;
 import com.threethan.launcher.activity.support.DataStoreEditor;
 import com.threethan.launcher.data.Settings;
 import com.threethan.launcher.data.WidgetConfig;
-import com.threethan.launchercore.lib.ImageLib;
+import android.util.AtomicFile;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import com.threethan.launcher.activity.view.widget.PhotoFrame;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -28,6 +31,14 @@ public abstract class WidgetStore {
         return dataStoreEditor.getBoolean(Settings.KEY_WIDGETS_ENABLED, Settings.DEFAULT_WIDGETS_ENABLED);
     }
 
+    public static boolean canAdd(List<WidgetConfig> widgets, int type) {
+        if (type == WidgetConfig.TYPE_PHOTO) return true;
+        for (WidgetConfig widget : widgets) {
+            if (widget.type == type) return false;
+        }
+        return true;
+    }
+
     /** Reads the saved widgets. Broken entries are skipped. */
     @NonNull
     public static List<WidgetConfig> load(DataStoreEditor dataStoreEditor) {
@@ -35,16 +46,16 @@ public abstract class WidgetStore {
         String json = dataStoreEditor.getString(Settings.KEY_WIDGETS, "[]");
         try {
             JSONArray array = new JSONArray(json);
-            for (int i = 0; i < array.length() && list.size() < WidgetConfig.MAX_WIDGETS; i++) {
+            for (int i = 0; i < array.length(); i++) {
                 WidgetConfig config = WidgetConfig.fromJson(array.getJSONObject(i));
-                if (config != null) list.add(config);
+                if (config != null && canAdd(list, config.type)) list.add(config);
             }
         } catch (JSONException ignored) {}
         return list;
     }
 
-    public static void save(DataStoreEditor dataStoreEditor, List<WidgetConfig> widgets) {
-        dataStoreEditor.putString(Settings.KEY_WIDGETS, toJson(widgets));
+    public static void save(DataStoreEditor dataStoreEditor, List<WidgetConfig> widgets, Runnable refresh) {
+        dataStoreEditor.putThenRefresh(Settings.KEY_WIDGETS, toJson(widgets), refresh);
     }
 
     /** Serialized form of the list. Also handy for checking if anything changed. */
@@ -66,13 +77,27 @@ public abstract class WidgetStore {
     }
 
     /** Saves a picked image for a photo widget. The given bitmap is not recycled. */
-    public static void savePhoto(Context context, String widgetId, Bitmap bitmap) {
-        Bitmap resized = ImageLib.getResizedBitmap(bitmap, PHOTO_MAX_SIZE);
-        ImageLib.saveBitmap(resized, photoFile(context, widgetId));
-        if (resized != bitmap) resized.recycle();
+    public static boolean savePhoto(Context context, String widgetId, Bitmap bitmap) {
+        AtomicFile file = new AtomicFile(photoFile(context, widgetId));
+        FileOutputStream out = null;
+        float scale = Math.min(1f, (float) PHOTO_MAX_SIZE / Math.max(bitmap.getWidth(), bitmap.getHeight()));
+        Bitmap resized = Bitmap.createScaledBitmap(bitmap, Math.max(1, Math.round(bitmap.getWidth() * scale)),
+                Math.max(1, Math.round(bitmap.getHeight() * scale)), true);
+        try {
+            out = file.startWrite();
+            if (!resized.compress(Bitmap.CompressFormat.PNG, 100, out)) throw new IOException();
+            file.finishWrite(out);
+            return true;
+        } catch (IOException e) {
+            if (out != null) file.failWrite(out);
+            return false;
+        } finally {
+            if (resized != bitmap) resized.recycle();
+        }
     }
 
     public static void deletePhoto(Context context, String widgetId) {
+        PhotoFrame.delete(context, widgetId);
         //noinspection ResultOfMethodCallIgnored
         photoFile(context, widgetId).delete();
     }

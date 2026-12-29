@@ -3,10 +3,8 @@ package com.threethan.launchercore.metadata;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
-import android.graphics.drawable.AdaptiveIconDrawable;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
 import android.util.Log;
 import android.util.LruCache;
 
@@ -43,12 +41,13 @@ import java.util.function.Consumer;
 
 public abstract class IconLoader {
     public static final int SAVED_ICON_HEIGHT = 256;
-    public static final int SAVED_ICON_QUALITY = 25;
+    public static final int SAVED_ICON_QUALITY = 90;
+    public static final int BANNER_WIDTH = 768;
     public static final String ICON_CACHE_FOLDER = "/icon-cache";
     public static final Map<String, SoftReference<Drawable>> cachedIcons = new ConcurrentHashMap<>();
     public static final Object ICON_CUSTOM_FOLDER = "/icon-custom";
 
-    private static final Drawable FALLBACK_DRAWABLE = null;
+
 
     
 
@@ -64,10 +63,16 @@ public abstract class IconLoader {
         }
     };
 
-    private static String iconCacheKey(ApplicationInfo app) {
-        return App.getType(app).equals(App.Type.WEB)
-                ? StringLib.baseUrl(app.packageName)
-                : app.packageName;
+    static String iconCacheKey(ApplicationInfo app) {
+        String name = App.isWebsite(app.packageName) ? StringLib.baseUrl(app.packageName) : app.packageName;
+        return name + (App.isBanner(app) ? ":banner" : ":icon");
+    }
+
+    public static void invalidate(ApplicationInfo app) {
+        String key = iconCacheKey(app);
+        cachedIcons.remove(key);
+        strongIcons.remove(key);
+        IconUpdater.nextCheckByPackageMs.remove(key);
     }
 
     
@@ -125,6 +130,10 @@ public abstract class IconLoader {
             final Drawable d = Drawable.createFromPath(custom.getAbsolutePath());
             if (d != null) return d;
         }
+        if ("systemux://settings".equals(app.packageName) || "com.oculus.panelapp.settings".equals(app.packageName))
+            return Core.context().getDrawable(R.drawable.nexus_quest_settings);
+        if ("com.android.settings".equals(app.packageName))
+            return Core.context().getDrawable(R.drawable.nexus_android_settings);
         final File cache = iconCacheFileForApp(app);
         if (cache.exists()) return Drawable.createFromPath(cache.getAbsolutePath());
         return null;
@@ -151,87 +160,95 @@ public abstract class IconLoader {
             } else if (app.packageName.startsWith("https://www.youtube.com/")) {
                 consumer.accept(Core.context().getDrawable(R.drawable.ai_youtube));
                 return;
-            } else if (app.packageName.startsWith("https://www.apkmirror.com/")) {
-                consumer.accept(Core.context().getDrawable(R.drawable.ai_apkmirror));
-                return;
             } else if (app.packageName.startsWith("https://play.google.com/")) {
                 consumer.accept(Core.context().getDrawable(R.drawable.ai_playstore));
                 return;
             }
         }
 
-        if (app instanceof UtilityApplicationInfo uApp)
+        if (app instanceof UtilityApplicationInfo uApp) {
             consumer.accept(uApp.getDrawable());
-        else {
-            if (IconLoader.cachedIcons.containsKey(app.packageName)) {
-                if (IconLoader.cachedIcons.get(app.packageName) != null) {
-                    SoftReference<Drawable> cached = IconLoader.cachedIcons.get(app.packageName);
-                    if (cached != null && cached.get() != null) {
-                        consumer.accept(cached.get());
-                        return;
-                    }
-                }
-            }
-            loadIcon(icon -> {
-                consumer.accept(icon);
-                if (icon != FALLBACK_DRAWABLE) {
-                    SoftReference<Drawable> c1 = cachedIcons.getOrDefault(app.packageName, null);
-                    Drawable cached = c1 == null ? null : c1.get();
-                    if (cached instanceof BitmapDrawable cachedBitmap && icon instanceof BitmapDrawable iconBitmap) {
-                        if (cachedBitmap.getBitmap().getHeight() > iconBitmap.getBitmap().getHeight())
-                            return;
-                    }
-                    final String cacheKey = iconCacheKey(app);
-                    cachedIcons.put(cacheKey, new SoftReference<>(icon));
-                    strongIcons.put(cacheKey, icon);
-                }
-            }, app);
+            return;
         }
+        final String key = iconCacheKey(app);
+        SoftReference<Drawable> ref = cachedIcons.get(key);
+        Drawable cached = ref == null ? null : ref.get();
+        if (cached != null) {
+            consumer.accept(cached);
+            return;
+        }
+        Consumer<Drawable> publish = image -> {
+            if (image == null || !key.equals(iconCacheKey(app))) return;
+            cachedIcons.put(key, new SoftReference<>(image));
+            strongIcons.put(key, image);
+            consumer.accept(image);
+        };
+        Drawable local = loadLocalIcon(app);
+        if (local != null) {
+            publish.accept(local);
+            return;
+        }
+
+        // Temporary Android icons must never prevent a later download or retry.
+        PackageManager pm = Core.context().getPackageManager();
+        boolean banner = App.isBanner(app);
+        Drawable image = null;
+        try {
+            if (banner) image = pm.getApplicationBanner(app);
+            if (image == null) image = pm.getApplicationIcon(app);
+        } catch (RuntimeException e) {
+            Log.w("Icon", "Missing package artwork: " + app.packageName, e);
+        }
+        if (image == null || image.getIntrinsicWidth() <= 0) image = pm.getDefaultActivityIcon();
+        if (banner && image.getIntrinsicWidth() < image.getIntrinsicHeight() * 1.3f) {
+            File previous = new File(Core.context().getApplicationInfo().dataDir + ICON_CACHE_FOLDER,
+                    cacheName(app) + "-banner.webp");
+            Drawable old = previous.exists() ? Drawable.createFromPath(previous.getPath()) : null;
+            image = old != null && old.getIntrinsicWidth() >= old.getIntrinsicHeight() * 1.3f
+                    ? old : fallbackBanner(app, image);
+        }
+        consumer.accept(image);
+        IconUpdater.check(app, publish);
     }
 
-    private static void loadIcon(Consumer<Drawable> callback, ApplicationInfo app) {
-        if (app instanceof UtilityApplicationInfo uApp) {
-            callback.accept(uApp.getDrawable());
-            return;
+    /** Keep a square package icon at a sensible size and identify games with generic engine icons. */
+    private static Drawable fallbackBanner(ApplicationInfo app, Drawable source) {
+        Bitmap bitmap = Bitmap.createBitmap(512, 288, Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas canvas = new android.graphics.Canvas(bitmap);
+        int accent = android.graphics.Color.HSVToColor(new float[] {
+                Math.floorMod(app.packageName.hashCode(), 360), 0.55f, 0.43f });
+        android.graphics.Paint wash = new android.graphics.Paint();
+        wash.setShader(new android.graphics.LinearGradient(0, 0, 448, 288, accent, 0xff161821,
+                android.graphics.Shader.TileMode.CLAMP));
+        canvas.drawPaint(wash);
+        Drawable.ConstantState state = source.getConstantState();
+        Drawable icon = state == null ? source : state.newDrawable(Core.context().getResources()).mutate();
+        int size = 148;
+        int left = (512 - size) / 2;
+        int top = (204 - size) / 2;
+        icon.setBounds(left, top, left + size, top + size);
+        canvas.save();
+        android.graphics.Path outline = new android.graphics.Path();
+        outline.addRoundRect(left, top, left + size, top + size, 30, 30, android.graphics.Path.Direction.CW);
+        canvas.clipPath(outline);
+        try {
+            icon.draw(canvas);
+        } catch (RuntimeException e) {
+            Log.w("Icon", "Cannot draw " + app.packageName, e);
         }
-
-        // Everything in the try will still attempt to download an icon
-        Drawable appIcon = null;
-
-        // Try to load from external custom icon file
-        final File iconCustomFile = iconCustomFileForApp(app);
-        if (iconCustomFile.exists())
-            appIcon = Drawable.createFromPath(iconCustomFile.getAbsolutePath());
-        if (appIcon != null) {
-            callback.accept(appIcon);
-            return;
-        }
-
-        // Try to load from cached icon file
-        final File iconCacheFile = iconCacheFileForApp(app);
-
-        if (iconCacheFile.exists())
-            appIcon = Drawable.createFromPath(iconCacheFile.getAbsolutePath());
-        if (appIcon != null) {
-            callback.accept(appIcon);
-            return;
-        }
-        // Try to load from package manager
-        PackageManager packageManager = Core.context().getPackageManager();
-        appIcon = app.banner != 0 && App.isBanner(app)
-                ? packageManager.getApplicationBanner(app)
-                : packageManager.getApplicationIcon(app);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                && appIcon instanceof AdaptiveIconDrawable adaptiveIcon
-                && adaptiveIcon.getIntrinsicWidth() == 0)
-            appIcon = null;
-
-        callback.accept(appIcon == null ? FALLBACK_DRAWABLE : appIcon);
-
-        // Attempt to download the icon for this app from an online repo
-        // Done AFTER saving the drawable version to prevent a race condition)
-        IconUpdater.check(app, callback);
+        canvas.restore();
+        android.text.TextPaint paint = new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        paint.setTextAlign(android.graphics.Paint.Align.CENTER);
+        paint.setColor(0xfff4f4f6);
+        paint.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        paint.setTextSize(32);
+        String label = StringLib.withoutPreChars(App.getLabel(app));
+        if (label.isEmpty()) label = app.packageName;
+        while (paint.getTextSize() > 23 && paint.measureText(label) > 468)
+            paint.setTextSize(paint.getTextSize() - 1);
+        canvas.drawText(android.text.TextUtils.ellipsize(label, paint, 468,
+                android.text.TextUtils.TruncateAt.END).toString(), 256, 244, paint);
+        return new BitmapDrawable(Core.context().getResources(), bitmap);
     }
 
     /** @return The file location which should be used for the applications cache file */
@@ -239,7 +256,7 @@ public abstract class IconLoader {
         String cacheName = cacheName(app);
         final boolean banner = App.isBanner(app);
         return new File(Core.context().getApplicationInfo().dataDir + ICON_CACHE_FOLDER,
-                cacheName + (banner ? "-banner" : "") + ".webp");
+                cacheName + (banner ? "-banner-v2" : "") + ".webp");
     }
     public static File iconCustomFileForApp(ApplicationInfo app) {
         String cacheName = cacheName(app);
@@ -270,16 +287,22 @@ public abstract class IconLoader {
             Log.i("Icon", "Exception while converting file " + app.packageName, e);
         }
     }
-    public static void compressAndSaveBitmap(File file, Bitmap bitmap) {
+    public static Bitmap compressAndSaveBitmap(File file, Bitmap bitmap) {
+        int limit = file.getName().contains("-banner") ? BANNER_WIDTH : SAVED_ICON_HEIGHT;
+        Bitmap resized = Math.max(bitmap.getWidth(), bitmap.getHeight()) > limit
+                ? ImageLib.getResizedBitmap(bitmap, limit) : bitmap;
+        android.util.AtomicFile destination = new android.util.AtomicFile(file);
+        FileOutputStream output = null;
         try {
-            //noinspection ResultOfMethodCallIgnored
             Objects.requireNonNull(file.getParentFile()).mkdirs();
-            Bitmap resizedBitmap = ImageLib.getResizedBitmap(bitmap, SAVED_ICON_HEIGHT);
-            try (FileOutputStream fileOutputStream = new FileOutputStream(file.getAbsolutePath(), false)) {
-                resizedBitmap.compress(Bitmap.CompressFormat.WEBP, SAVED_ICON_QUALITY, fileOutputStream);
-            }
+            output = destination.startWrite();
+            if (!resized.compress(Bitmap.CompressFormat.WEBP, SAVED_ICON_QUALITY, output))
+                throw new IOException("Image compression failed");
+            destination.finishWrite(output);
         } catch (IOException e) {
-            Log.e("Icon", "IOException during bitmap save", e);
+            destination.failWrite(output);
+            Log.e("Icon", "Could not cache artwork", e);
         }
+        return resized;
     }
 }

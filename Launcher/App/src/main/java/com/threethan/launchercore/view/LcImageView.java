@@ -16,11 +16,11 @@ public class LcImageView extends ImageView {
 
     public LcImageView(@NonNull Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
-        LcToolTipHelper.init(this, attrs);
+        setForeground(getContext().getDrawable(com.threethan.launcher.R.drawable.lc_fg_focusable));
     }
 
     public LcImageView(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        LcToolTipHelper.init(this, attrs);
+        setForeground(getContext().getDrawable(com.threethan.launcher.R.drawable.lc_fg_focusable));
     }
 }
