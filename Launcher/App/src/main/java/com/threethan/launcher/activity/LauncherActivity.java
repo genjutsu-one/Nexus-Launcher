@@ -732,6 +732,8 @@ public class LauncherActivity extends Launch.LaunchingActivity {
         refreshWidgetData();
     }
 
+    private boolean checkingRelease;
+    private int retryDelay = 15000;
     private final Runnable toolkitOffer = this::offerToolkit;
     private void offerToolkit() {
         if (!isActive || isFinishing() || isDestroyed() || isPrivateSpace()) return;
@@ -739,8 +741,31 @@ public class LauncherActivity extends Launch.LaunchingActivity {
             getWindow().getDecorView().postDelayed(toolkitOffer, 600);
             return;
         }
-        if (!com.threethan.launcher.activity.dialog.Toolkit.offer(this))
-            new LauncherUpdater(this).checkAppUpdateInteractive();
+        View decor = getWindow().getDecorView();
+        if (com.threethan.launcher.activity.dialog.Toolkit.offer(this)) {
+            // Wait for dismissal and focus to return before showing an update.
+            decor.postDelayed(toolkitOffer, 900);
+            return;
+        }
+        if (checkingRelease) return;
+        checkingRelease = true;
+        LauncherUpdater updater = new LauncherUpdater(this);
+        updater.checkAppLatestVersion(tag -> {
+            checkingRelease = false;
+            if (!isActive || isFinishing() || isDestroyed() || isPrivateSpace()) return;
+            if (!hasWindowFocus()) {
+                decor.postDelayed(toolkitOffer, 1500);
+                return;
+            }
+            retryDelay = 15000;
+            updater.promptIfNewer(tag);
+            decor.postDelayed(toolkitOffer, 6 * 60 * 60 * 1000L);
+        }, () -> {
+            checkingRelease = false;
+            if (!isActive || isFinishing() || isDestroyed()) return;
+            decor.postDelayed(toolkitOffer, retryDelay);
+            retryDelay = Math.min(15 * 60 * 1000, retryDelay * 2);
+        });
     }
 
     static final ExecutorService refreshPackagesService = Core.EXECUTOR;
@@ -1506,6 +1531,7 @@ public class LauncherActivity extends Launch.LaunchingActivity {
 
     @Override
     protected void onPause() {
+        getWindow().getDecorView().removeCallbacks(toolkitOffer);
         isActive = false;
         if (groupsSlider != null) groupsSlider.finishAnimation();
         super.onPause();

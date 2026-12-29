@@ -245,31 +245,113 @@ public final class SafeSpace extends ContextWrapper {
     public void menu() {
         Panel panel = new Panel(owner,"Safe Mode");
         panel.setOnCancelListener(d -> { if (manage) finish(); });
+        panel.list.addView(panel.text(t("В Safe Mode","In Safe Mode"),15,0xFFC9C2FF));
+        panel.row(t("Приложения","Apps") + " · " + state.getStringSet("apps",Collections.emptySet()).size(),
+                t("Открыть","Open"),this::storedApps);
+        panel.row(t("Фото и файлы","Photos and files") + " · " + files().length,
+                t("Открыть","Open"),this::storedFiles);
         if (!manage) {
-            panel.row(t("Приложения","Apps"),t("Добавить","Add"),this::chooseApp);
-            panel.row(t("Файлы","Files"),t("Добавить","Add"),() -> pick(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+            panel.list.addView(panel.text(t("Добавить в Safe Mode","Add to Safe Mode"),15,0xFFC9C2FF));
+            panel.row(t("Приложение","App"),t("Выбрать","Choose"),this::chooseApp);
+            panel.row(t("Фото или файл","Photo or file"),t("Выбрать","Choose"),() -> pick(new Intent(Intent.ACTION_OPEN_DOCUMENT)
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION),ADD));
         }
-        for (String id : state.getStringSet("apps",Collections.emptySet())) {
-            String name = id;
-            try { name = getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(id,0)).toString(); }
-            catch (Exception ignored) {}
-            panel.row(name,t("Вернуть","Restore"),() -> confirm(t("Вернуть приложение на главный экран?","Return app to home?"),() -> change(id,false)));
-        }
-        SafeVault reader = vault;
-        work(() -> {
-            Map<File,String> names = new LinkedHashMap<>();
-            for (File file : files()) names.put(file,reader.name(file));
-            return () -> names.forEach((file,name) -> panel.row(name,t("Вернуть","Export"),() -> {
-                exporting = file;
-                pick(new Intent(Intent.ACTION_CREATE_DOCUMENT).putExtra(Intent.EXTRA_TITLE,name),EXPORT);
-            }));
-        });
         if (manage) panel.footer.addView(panel.button(t("Отключить","Disable"),false,this::disable));
         else panel.footer.addView(panel.button(t("Выйти","Lock"),false,this::finish));
         panel.footer.addView(new View(this),new LinearLayout.LayoutParams(0,1,1));
         panel.footer.addView(panel.button("OK",true,() -> { if (manage) finish(); else panel.dismiss(); }));
         show(panel);
+    }
+
+    private Panel collection(String title) {
+        Panel panel = new Panel(owner,title);
+        panel.footer.addView(panel.button(t("Назад","Back"),false,this::menu));
+        panel.setOnCancelListener(d -> menu());
+        show(panel);
+        return panel;
+    }
+
+    private void storedApps() {
+        Panel panel = collection(t("Приложения","Apps"));
+        Set<String> ids = state.getStringSet("apps",Collections.emptySet());
+        if (ids.isEmpty()) panel.status(t("Нет приложений","No apps yet"));
+        for (String id : ids) {
+            String name = id;
+            try { name = getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(id,0)).toString(); }
+            catch (Exception ignored) {}
+            panel.row(name,t("Вернуть","Restore"),() -> confirm(t("Вернуть приложение на главный экран?","Return app to home?"),() -> change(id,false)));
+        }
+    }
+
+    private void storedFiles() {
+        Panel panel = collection(t("Фото и файлы","Photos and files"));
+        SafeVault reader = vault;
+        work(() -> {
+            File[] entries = files();
+            Arrays.sort(entries,Comparator.comparingLong(File::lastModified).reversed());
+            Map<File,String> names = new LinkedHashMap<>();
+            for (File file : entries) {
+                try { names.put(file,reader.name(file)); }
+                catch (Exception unreadable) { names.put(file,null); }
+            }
+            return () -> {
+                if (dialog != panel || !panel.isShowing()) return;
+                if (names.isEmpty()) panel.status(t("Нет файлов","No files yet"));
+                names.forEach((file,name) -> {
+                    if (name == null) {
+                        panel.list.addView(panel.text(t("Файл повреждён","Unreadable file"),15,0xFFFFAAAA));
+                        return;
+                    }
+                    Runnable export = () -> {
+                        exporting = file;
+                        pick(new Intent(Intent.ACTION_CREATE_DOCUMENT).putExtra(Intent.EXTRA_TITLE,name),EXPORT);
+                    };
+                    String mime = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(
+                            name.substring(name.lastIndexOf('.')+1).toLowerCase(Locale.ROOT));
+                    if (mime != null && mime.startsWith("image/")) {
+                        panel.row(name,t("Смотреть","View"),() -> preview(panel,file,name,export));
+                    } else panel.row(name,t("Вернуть","Export"),export);
+                });
+            };
+        });
+    }
+
+    private void preview(Panel style,File file,String name,Runnable export) {
+        Dialog viewer = new Dialog(owner,android.R.style.Theme_Material_Dialog_NoActionBar);
+        LinearLayout layout = new LinearLayout(owner);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setBackgroundColor(Color.BLACK);
+        ImageView photo = new ImageView(owner);
+        photo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        layout.addView(photo,new LinearLayout.LayoutParams(MATCH_PARENT,0,1));
+        LinearLayout bar = new LinearLayout(owner);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(dp(8),dp(8),dp(8),dp(8));
+        bar.addView(style.button(t("Назад","Back"),false,this::storedFiles));
+        TextView caption = style.text(name,15,Color.WHITE);
+        caption.setGravity(Gravity.CENTER);
+        caption.setMaxLines(2);
+        bar.addView(caption,new LinearLayout.LayoutParams(0,WRAP_CONTENT,1));
+        bar.addView(style.button(t("Вернуть","Export"),false,export));
+        layout.addView(bar);
+        viewer.setContentView(layout);
+        viewer.setOnCancelListener(d -> storedFiles());
+        viewer.setOnDismissListener(d -> photo.setImageDrawable(null));
+        show(viewer);
+        viewer.getWindow().setLayout(MATCH_PARENT,MATCH_PARENT);
+        SafeVault reader = vault;
+        work(() -> {
+            Bitmap bitmap;
+            try {
+                bitmap = SafePhoto.decode(reader,file);
+            } catch (Exception e) {
+                return () -> caption.setText(t("Не удалось открыть фото","Cannot display image"));
+            }
+            return () -> {
+                if (dialog == viewer && viewer.isShowing()) photo.setImageBitmap(bitmap);
+                else bitmap.recycle();
+            };
+        });
     }
 
     private void confirm(String question, Runnable yes) {
@@ -281,7 +363,7 @@ public final class SafeSpace extends ContextWrapper {
     private void disable() {
         if (transferring) return;
         if (dir.listFiles() == null || files().length != 0) {
-            status(t("Сначала верните файлы, нажав на их названия","Export all files first by clicking their names"));
+            status(t("Сначала верните все файлы из раздела «Фото и файлы»","Export all files from Photos and files first"));
             return;
         }
         confirm(t("Отключить пароль и вернуть приложения на главный экран?","Disable password and restore all apps?"),() -> {
@@ -296,7 +378,7 @@ public final class SafeSpace extends ContextWrapper {
         if (add) ids.add(id); else ids.remove(id);
         state.edit().putStringSet("apps",ids).apply();
         refreshLauncher();
-        menu();
+        if (add) menu(); else storedApps();
     }
 
     private void refreshLauncher() {
@@ -380,7 +462,7 @@ public final class SafeSpace extends ContextWrapper {
                 transferring = false;
                 confirm(t("Файл восстановлен. Удалить зашифрованную копию?","File restored. Delete encrypted copy?"),() -> {
                     boolean removed = file.delete();
-                    menu();
+                    storedFiles();
                     if (!removed) status(t("Копия сохранена","Copy retained"));
                 });
             };

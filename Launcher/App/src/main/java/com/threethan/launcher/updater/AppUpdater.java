@@ -108,7 +108,7 @@ public abstract class AppUpdater extends RemotePackageUpdater {
      * Checks for a main app update, and prompts the user if one is found
      */
     public void checkAppUpdateInteractive() {
-        checkAppLatestVersion(this::storeLatestVersionAndPromptUpdate);
+        checkAppLatestVersion(this::promptIfNewer);
     }
 
     /**
@@ -147,7 +147,7 @@ public abstract class AppUpdater extends RemotePackageUpdater {
      * Stores the latest app version to the datastore and prompts the user to update
      * @param newVersionName Version string of the version to update to
      */
-    private void storeLatestVersionAndPromptUpdate(String newVersionName) {
+    public void promptIfNewer(String newVersionName) {
         final String installedVersion = getInstalledVersion();
         if (isNewer(newVersionName, installedVersion)) {
             updateAvailable = true;
@@ -223,8 +223,9 @@ public abstract class AppUpdater extends RemotePackageUpdater {
                 android.net.TrafficStats.setThreadStatsTag(5);
                 java.net.URL url = new java.net.URL(String.format(URL_GITHUB_API_TEMPLATE, getGitRepo()));
                 conn = (java.net.HttpURLConnection) url.openConnection();
-                conn.setConnectTimeout(5000);
-                conn.setReadTimeout(5000);
+                conn.setRequestProperty("User-Agent", "NexusLauncher/" + BuildConfig.VERSION_NAME);
+                conn.setConnectTimeout(10000);
+                conn.setReadTimeout(10000);
                 conn.setUseCaches(false);
                 int status = conn.getResponseCode();
                 if (status != 200) throw new java.io.IOException("HTTP " + status);

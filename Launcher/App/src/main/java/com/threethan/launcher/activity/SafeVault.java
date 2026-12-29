@@ -38,6 +38,17 @@ final class SafeVault {
         try (DataInputStream in = open(file)) { return in.readUTF(); }
     }
 
+    InputStream content(File file) throws Exception {
+        DataInputStream in = open(file);
+        try {
+            in.readUTF();
+            return in;
+        } catch (IOException e) {
+            in.close();
+            throw e;
+        }
+    }
+
     static byte[] copy(InputStream input, OutputStream output) throws Exception {
         return copy(input, output, -1);
     }
@@ -57,8 +68,7 @@ final class SafeVault {
     }
 
     byte[] exportFile(File file, OutputStream out) throws Exception {
-        try (DataInputStream in = open(file)) {
-            in.readUTF();
+        try (InputStream in = content(file)) {
             return copy(in,out);
         }
     }
